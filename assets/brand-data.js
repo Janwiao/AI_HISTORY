@@ -5,6 +5,7 @@
   const OTHER = { id: 'other', label: '其他／未分類' };
   const rule = (id, label, pattern) => ({ id, label, pattern });
   const catalogs = new Map([
+    ['Sber', [rule('gigachat', 'GigaChat', /^GigaChat\d+-\d+B-A\d+B$/i)]],
     ['Mind Lab', [rule('macaron', 'Macaron', /^Macaron-V\d+(?:\.\d+)*$/i)]],
     ['Baseten', [rule('baseten-decision', 'Base Labs 決策模型', /^(?:bison|groundhog)-\d+$/i)]],
     ['Reson8', [rule('rumble', 'Rumble 語音轉寫', /^Rumble-\d+(?:-Flash)?$/i)]],
@@ -97,7 +98,7 @@
     ]],
     ['AI21 Labs', [rule('jamba', 'Jamba', /^Jamba(?:\d+)?(?:[- ][a-z\d.]+)*$/i)]],
     ['Perplexity', [rule('pplx-decider', 'Decider 決策模型', /^Decider(?: Flash)? v\d+(?:\.\d+)*$/i), rule('sonar', 'Sonar', /^Sonar(?: (?:Pro|API|Deep|Research|Reasoning))*$/i)]],
-    ['NVIDIA', [rule('nemotron', 'Nemotron', /^(?:Llama Nemotron Reasoning Family|Llama-\d+(?:\.\d+)*-Nemotron-[a-z\d-]+|Nemotron \d+(?:\.\d+)*(?: [a-z\d]+)*)$/i)]],
+    ['NVIDIA', [rule('nemotron-labs-image', 'Nemotron Labs 影像', /^Nemotron-Labs-Image-/i), rule('nemotron', 'Nemotron', /^(?:Llama Nemotron Reasoning Family|Llama-\d+(?:\.\d+)*-Nemotron-[a-z\d-]+|Nemotron \d+(?:\.\d+)*(?: [a-z\d]+)*)$/i)]],
     ['Amazon', [rule('nova', 'Amazon Nova', /^Amazon Nova (?:Micro \/ Lite \/ Pro|Premier)$/i)]],
     ['Microsoft', [rule('aion', 'Aion 端側模型', /^Aion-\d+(?:\.\d+)*-Instruct-\d+(?:\.\d+)*B$/i), rule('phi', 'Phi', /^Phi-\d+(?:\.\d+)*(?:-reasoning(?:-vision| \/ reasoning-plus)?)?$/i),
       rule('mai-code', 'MAI Code', /^MAI Code \d+(?:\.\d+)*(?: Flash)?$/i),

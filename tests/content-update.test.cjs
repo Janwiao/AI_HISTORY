@@ -13,8 +13,8 @@ test('Agent product stays separate, carries preview scope and safe source link',
 });
 test('changed runtime and manifest URLs use fresh cache revisions',()=>{
  const page=read('index.html');
- for(const asset of ['data.js','brand-data.js','explorer.js']) assert.ok(page.includes(`assets/${asset}?v=20261128-content1`));
- assert.ok(read('assets/explorer.js').includes('data/updates.json?v=20261128-content1'));
+ for(const asset of ['data.js','brand-data.js','explorer.js']) assert.ok(page.includes(`assets/${asset}?v=20261129-content1`));
+ assert.ok(read('assets/explorer.js').includes('data/updates.json?v=20261129-content1'));
 });
 
 
@@ -53,7 +53,7 @@ test('Hermes security and Meta specialization are dated events in existing Agent
   const hermes=d.getElementById('hermes-agent'),muse=d.getElementById('meta-muse');
   assert.equal(d.querySelectorAll('article.card').length,11);
   for(const card of [hermes,muse]){
-   assert.equal(card.dataset.k,'agent');assert.equal(card.dataset.checkedAt,'2026-11-09');
+   assert.equal(card.dataset.k,'agent');assert.equal(card.dataset.checkedAt,card===hermes?'2026-11-29':'2026-11-09');
    assert.ok([...card.querySelectorAll('a')].every(a=>a.protocol==='https:'&&a.rel.includes('noopener')&&a.rel.includes('noreferrer')));
   }
   assert.ok(hermes.querySelector('time[datetime="2026-11-08"]'));
@@ -80,5 +80,24 @@ test('Google Jules and Antigravity preserve separate milestones and Coding filte
    d.querySelector(`[data-f="${filter}"]`).click();
    for(const card of cards) assert.equal(card.hidden,!['coding','all'].includes(filter));
   }
+ }finally{dom.window.close()}
+});
+
+test('Hermes and OpenClaw milestones retain Agent classification, dates and sources',()=>{
+ const {JSDOM}=require('jsdom');
+ const dom=new JSDOM(read('agents.html'),{runScripts:'dangerously'});
+ try{
+  const d=dom.window.document;
+  for(const [id,dates] of [['hermes-agent',['2026-02-25','2026-11-08','2026-11-28']],['openclaw',['2025-11-24','2026-11-25']]]){
+   const card=d.getElementById(id);
+   assert.equal(card.dataset.k,'agent');
+   assert.deepEqual([...card.querySelectorAll('.event time')].map(el=>el.dateTime),dates);
+   assert.ok([...card.querySelectorAll('a')].every(a=>a.protocol==='https:'&&a.rel.includes('noopener')&&a.rel.includes('noreferrer')));
+   for(const filter of ['coding','agent','all']){
+    d.querySelector(`[data-f="${filter}"]`).click();
+    assert.equal(card.hidden,filter==='coding');
+   }
+  }
+  assert.equal(d.querySelectorAll('article.card').length,11);
  }finally{dom.window.close()}
 });

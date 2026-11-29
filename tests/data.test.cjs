@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-11-28');
-  assert.equal(updates.additions.length,123);
-  assert.equal(new Set(updates.additions.map(D.key)).size,123);
+  assert.equal(updates.checkedAt,'2026-11-29');
+  assert.equal(updates.additions.length,127);
+  assert.equal(new Set(updates.additions.map(D.key)).size,127);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,123);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,127);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -466,4 +466,18 @@ test('November 28 adds two image models and leaves the separate Layer preview ou
  assert.equal(niji[0].tags,'IMAGE');assert.equal(ming[0].tags,'IMAGE/OW');
  assert.match(niji[0].note,/Discord/);assert.match(ming[0].note,/MIT/);
  assert.ok(!manifest.additions.some(row=>row.model==='Ming-Image-0.2-Design-Layer'));
+});
+
+test('November 29 retains distinct model licenses and dates without adding Agent versions',()=>{
+ const rows=require('../data/updates.json').additions;
+ const names=['GigaChat4-708B-A41B','GigaChat4-37B-A4B','Nemotron-Labs-Image-30B-A3B','Ling-3.2-air'];
+ const added=names.map(name=>rows.filter(r=>r.model===name));
+ assert.deepEqual(added.map(matches=>matches.length),[1,1,1,1]);
+ const [sber708,sber37,nv,ling]=added.map(([row])=>row);
+ assert.deepEqual([sber708.date,sber37.date,nv.date,ling.date],['2026-11-26','2026-11-26','2026-11-24','2026-11-23']);
+ assert.match(sber708.note,/此版本權重採 MIT/);
+ assert.match(sber37.note,/個人非商業授權/);
+ assert.match(nv.note,/限非商業研究及評估/);
+ assert.match(ling.note,/FP8 權重採 MIT/);
+ assert.ok(!rows.some(r=>/Hermes Agent v|OpenClaw v/i.test(r.model)));
 });
