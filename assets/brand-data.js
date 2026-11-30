@@ -5,6 +5,7 @@
   const OTHER = { id: 'other', label: '其他／未分類' };
   const rule = (id, label, pattern) => ({ id, label, pattern });
   const catalogs = new Map([
+    ['MemTensor', [rule('memt', 'MemT 原生記憶', /^MemT-\d+(?:\.\d+)*-(?:Nano|Flash|Pro)$/i)]],
     ['Sber', [rule('gigachat', 'GigaChat', /^GigaChat\d+-\d+B-A\d+B$/i)]],
     ['Mind Lab', [rule('macaron', 'Macaron', /^Macaron-V\d+(?:\.\d+)*$/i)]],
     ['Baseten', [rule('baseten-decision', 'Base Labs 決策模型', /^(?:bison|groundhog)-\d+$/i)]],

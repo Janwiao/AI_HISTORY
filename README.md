@@ -197,3 +197,7 @@ GitHub Pages：https://janwiao.github.io/AI_HISTORY/
 ## 2026-11-29 自主資料增補
 
 新增 GigaChat 4 708B／37B、Nemotron-Labs-Image-30B-A3B 與 Ling-3.2-air；Hermes Agent、OpenClaw 的版本里程碑另列於 Agents & Tools。共 335 個模型／版本節點、45 品牌、11 張工具卡。[本批查核](docs/UPDATE_2026-11-29.zh-TW.md)。
+
+## 2026-11-30 自主資料增補
+
+補收 MemT-1.0 Nano、Flash、Pro 三款原生記憶模型，記錄首發日期與各自授權。共 338 個模型／版本節點、46 個品牌、11 張 Agent／工具卡。詳見 [本批查核](docs/UPDATE_2026-11-30.zh-TW.md)。
