@@ -76,9 +76,9 @@ test('new brands and decision filter retain list, timeline, details and brand na
   }finally{c.dom.window.close()}
  }
 });
-test('desktop loads 338 unique records, all dates and 46 brands at readable scale; updates closed', async()=>{
+test('desktop loads 343 unique records, all dates and 46 brands at readable scale; updates closed', async()=>{
   const c=await boot();try{
-    assert.deepEqual(c.errors,[]);assert.equal(c.d.querySelectorAll('.node').length,338);assert.equal(c.d.querySelectorAll('.model-card').length,338);
+    assert.deepEqual(c.errors,[]);assert.equal(c.d.querySelectorAll('.node').length,343);assert.equal(c.d.querySelectorAll('.model-card').length,343);
     assert.equal(c.d.querySelectorAll('#brandJump option').length,47);assert.equal(c.d.getElementById('pct').textContent,'100%');
     assert.equal(c.d.getElementById('updatesPanel').open,false);assert.equal(c.d.getElementById('listResults').hidden,true);
     assert.equal(c.d.querySelectorAll('.model-card time[datetime="2026-05"]').length,1);
@@ -99,7 +99,7 @@ test('filter intersections, empty/reset, capability search and URL restoration',
     assert.equal(c.d.querySelectorAll('.node').length,1);assert.match(c.w.location.search,/brand=Alibaba/);
     c.d.getElementById('search').value='nonexistent';c.d.getElementById('search').dispatchEvent(new c.w.Event('input'));await wait(170);
     assert.equal(c.d.getElementById('emptyState').hidden,false);assert.equal(c.v.hidden,true);
-    c.click('emptyReset');assert.equal(c.d.querySelectorAll('.node').length,338);assert.equal(c.d.getElementById('emptyState').hidden,true);
+    c.click('emptyReset');assert.equal(c.d.querySelectorAll('.node').length,343);assert.equal(c.d.getElementById('emptyState').hidden,true);
     c.d.getElementById('search').value='推理';c.d.getElementById('search').dispatchEvent(new c.w.Event('input'));await wait(170);
     assert.ok(c.d.querySelectorAll('.node').length>=75);
     c.w.history.pushState({},'', '?brand=Alibaba&year=2026&type=image&view=list');c.w.dispatchEvent(new c.w.PopStateEvent('popstate'));
@@ -217,8 +217,9 @@ test('Rerank filter is selectable and excludes Embed while cumulative scope is e
   assert.ok(c.d.querySelector('#typeFilter option[value="rerank"]'));
   c.set('typeFilter','rerank');
   const cards=[...c.d.querySelectorAll('.model-card')];
-  assert.equal(cards.length,2);assert.ok(cards.every(card=>card.textContent.includes('Rerank 5')));
-  assert.match(c.d.getElementById('scope').textContent,/累計收錄 130 筆增量/);
+  assert.equal(cards.length,4);
+  for(const name of ['Rerank 5 Fast','Rerank 5 Pro','Nemotron-3.5-Rerank-1B-BF16','Nemotron-3.5-Rerank-8B-BF16']) assert.ok(cards.some(card=>card.textContent.includes(name)));
+  assert.match(c.d.getElementById('scope').textContent,/累計收錄 135 筆增量/);
   assert.match(c.d.getElementById('scope').textContent,/不代表全部當日發布或重新查核/);
  }finally{c.dom.window.close()}
 });

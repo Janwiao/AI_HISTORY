@@ -241,3 +241,7 @@ GPT-6 Rosalind Research 以研究專用部署版本收錄（10/30），官方系
 ## 2026-11-30 自主資料增補
 
 補收 MemT-1.0 Nano、Flash、Pro 三款原生記憶模型，記錄首發日期與各自授權。共 338 個模型／版本節點、46 個品牌、11 張 Agent／工具卡。詳見 [本批查核](UPDATE_2026-11-30.zh-TW.md)。
+
+## 2026-12-01 自主資料增補
+
+補收 NVIDIA Nemotron 3.5 的 Parse、Embed 1B／8B、Rerank 1B／8B，區分權重發布與系列公告。共 343 個模型／版本節點、46 品牌、11 張 Agent／工具卡。詳見 [本批查核](UPDATE_2026-12-01.zh-TW.md)。

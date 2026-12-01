@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-11-30');
-  assert.equal(updates.additions.length,130);
-  assert.equal(new Set(updates.additions.map(D.key)).size,130);
+  assert.equal(updates.checkedAt,'2026-12-01');
+  assert.equal(updates.additions.length,135);
+  assert.equal(new Set(updates.additions.map(D.key)).size,135);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,130);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,135);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -492,4 +492,17 @@ test('MemT variants preserve separate backbones, release dates, weights licenses
   assert.ok(rows[i].sources.includes('https://huggingface.co/MemTensor/'+rows[i].model));
  }
  assert.match(rows[2].note,/UTC 為 11\/24/);
+});
+
+test('Nemotron document models retain primary weight dates, distinct roles and license',()=>{
+ const rows=updates.additions.filter(r=>r.vendor==='NVIDIA'&&/^Nemotron-3\.5-(?:Parse|Embed-|Rerank-)/.test(r.model));
+ assert.deepEqual(rows.map(r=>r.date),['2026-10-17','2026-10-20','2026-10-20','2026-10-20','2026-11-30']);
+ for(const row of rows){
+  assert.ok(row.sources.includes('https://huggingface.co/nvidia/'+row.model));
+  assert.match(row.note,/OpenMDW-1\.1/);
+  const type=D.types(row);
+  assert.ok(type.includes('multimodal'));
+  assert.equal(type.includes('embedding'),row.model.includes('-Embed-'));
+  assert.equal(type.includes('rerank'),row.model.includes('-Rerank-'));
+ }
 });
