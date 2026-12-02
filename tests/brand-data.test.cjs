@@ -46,10 +46,10 @@ test('UMD exposes the same small API in a browser without dependencies', () => {
   assert.equal(context.window.BrandEvolutionData.family({ vendor: 'OpenAI', model: 'GPT-4' }).id, 'gpt');
 });
 
-test('all 343 merged nodes are retained exactly once with no product injection', () => {
+test('all 353 merged nodes are retained exactly once with no product injection', () => {
   assert.equal(baseline().length, 208);
-  assert.equal(records.length, 343);
-  assert.equal(new Set(records.map(D.key)).size, 343);
+  assert.equal(records.length, 353);
+  assert.equal(new Set(records.map(D.key)).size, 353);
   const all = [];
   for (const vendor of new Set(records.map(row => row.vendor))) {
     const lanes = B.group(records, vendor);
@@ -176,7 +176,7 @@ test('Qwen preview retains Qwen family while Decision and Scribe have distinct s
  for(const [name,id] of [['Qwen4-Max-Preview','qwen'],['Gemini Decision 1','gemini-decision'],['Scribe v3','scribe'],['Scribe v3 Live','scribe']]){
   const row=updates.additions.find(r=>r.model===name);assert.equal(B.family(row).id,id);
  }
- assert.equal(new Set(records.map(r=>r.vendor)).size,46);
+ assert.equal(new Set(records.map(r=>r.vendor)).size,47);
  assert.equal(B.group(records,'ElevenLabs').length,1);
  assert.equal(B.group(records,'ElevenLabs')[0].rows.length,2);
 });
@@ -199,4 +199,19 @@ test('MAGI versions share a video lane while hosted and open weights remain dist
  const bonsai=records.find(r=>r.model==='Ternary Bonsai 2.5 27B');
  assert.equal(bonsai.date,'2026-11-24');assert.equal(B.family(bonsai).id,'ternary-bonsai');
  assert.ok(D.types(bonsai).includes('coding'));assert.match(bonsai.note,/Apache 2\.0/);
+});
+
+
+test('new specialist models use distinct named brand lanes',()=>{
+ for (const [vendor,model,id] of [
+  ['IBM','Granite Docling V2 500M','granite-docling'],
+  ['IBM','Granite Vision 5.0 4B','granite-vision'],
+  ['IBM','Granite Embedding 748M Vision R2','granite-embedding-vision'],
+  ['Mistral AI','Mistral Multimodal Embed (Clipstral)','clipstral'],
+  ['Ai2','Olmicro 2.7B Base','olmicro']
+ ]){
+  const row=records.find(r=>r.vendor===vendor&&r.model===model);
+  assert.ok(row);
+  assert.equal(B.family(row).id,id);
+ }
 });

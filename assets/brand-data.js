@@ -13,7 +13,8 @@
     ['Shanghai AI Lab', [rule('sage-science', 'Sage 科學研究支線', /^Sage-S\d+(?:\.\d+)*-Flash$/i)]],
     ['OVHcloud', [rule('olala', 'Olala', /^Olala-v\d+\.\d+-(?:mini-\d+A\d+B|translate|summarize)$/i)]],
     ['Huawei', [rule('openpangu', 'openPangu', /^openPangu-\d+(?:\.\d+)*(?:-Pro|-Flash)?$/i)]],
-    ['IBM', [rule('granite-llmon', 'Granite LLMON 實驗支線', /^Granite-4\.1-\d+B-LLMON-preview$/i)]],
+    ['Ai2', [rule('olmicro', 'Olmicro 基礎模型', /^Olmicro \d+(?:\.\d+)?[MB] Base$/i)]],
+    ['IBM', [rule('granite-docling', 'Granite Docling 文件解析', /^Granite Docling V\d+ \d+[MB]$/i), rule('granite-vision', 'Granite Vision 文件視覺', /^Granite Vision \d+(?:\.\d+)* \d+B$/i), rule('granite-embedding-vision', 'Granite Embedding Vision', /^Granite Embedding \d+M Vision R\d+$/i), rule('granite-llmon', 'Granite LLMON 實驗支線', /^Granite-4\.1-\d+B-LLMON-preview$/i)]],
     ['InclusionAI', [rule('duo', 'Duo 視聽互動', /^Duo-\d+\.\d+$/i), rule('lingsante', 'LingSante 醫療健康', /^LingSante-/i), rule('ant-ling', 'Ling 多模態', /^Ling-/i), rule('ming-image-design', 'Ming 視覺設計', /^Ming-Image-\d+(?:\.\d+)*-Design(?:-Layer)?$/i), rule('ming-tts', 'Ming 語音合成', /^Ming-.*-tts-/i)]],
     ['Sarvam AI', [rule('sarvam', 'Sarvam', /^Sarvam-/i)]],
     ['Salesforce', [rule('sov-transcribe', 'SOV 語音轉寫', /^SOV-Transcribe-\d+$/i)]],
@@ -86,6 +87,7 @@
     ['MiniMax', [rule('minimax-h', 'MiniMax H', /^MiniMax H\d+(?:\.\d+)*[- ]Image$/i), rule('minimax-m', 'MiniMax M', /^MiniMax M\d+(?:\.\d+)*$/i)]],
     ['Meta', [rule('muse-ember', 'Muse Ember', /^Muse Ember(?: \d+(?:\.\d+)*)?$/i), rule('llama', 'Llama', /^Llama \d+(?:\.\d+)*(?: [a-z\d]+)*$/i)]],
     ['Mistral AI', [
+      rule('clipstral', 'Clipstral 多模態向量檢索', /^Mistral Multimodal Embed \(Clipstral\)$/i),
       rule('mistral', 'Mistral', /^Mistral (?:\d+B|Large|Medium|Small)(?: \d+(?:\.\d+)*)?(?: \(October 29\))?$/i),
       rule('mixtral', 'Mixtral', /^Mixtral \d+x\d+B$/i),
       rule('magistral', 'Magistral', /^Magistral(?: [a-z\d.]+)*$/i)
@@ -121,7 +123,7 @@
     rule('voice', '語音（依原始類別）', /語音|音訊|text.to.speech|speech|audio/i)
   ];
   const specializedIds = new Set([
-    'mai-image', 'microsoft-decision', 'liquid-decision', 'scribe', 'gemini-decision', 'embedding-gemma', 'kanana-decide', 'gpt-cyber', 'gemini-omni', 'genie', 'grok-voice', 'glm-legal', 'cohere-rerank', 'gpt-live', 'openai-image', 'openai-voice', 'openai-embedding', 'gemini-tts',
+    'granite-embedding-vision', 'clipstral', 'mai-image', 'microsoft-decision', 'liquid-decision', 'scribe', 'gemini-decision', 'embedding-gemma', 'kanana-decide', 'gpt-cyber', 'gemini-omni', 'genie', 'grok-voice', 'glm-legal', 'cohere-rerank', 'gpt-live', 'openai-image', 'openai-voice', 'openai-embedding', 'gemini-tts',
     'gemini-live', 'google-image', 'qwen-image', 'qwen-translation', 'qwen-voice',
     'qwen-embedding', 'cohere-translation', 'cohere-embedding'
   ]);

@@ -76,10 +76,10 @@ test('new brands and decision filter retain list, timeline, details and brand na
   }finally{c.dom.window.close()}
  }
 });
-test('desktop loads 343 unique records, all dates and 46 brands at readable scale; updates closed', async()=>{
+test('desktop loads 353 unique records, all dates and 47 brands at readable scale; updates closed', async()=>{
   const c=await boot();try{
-    assert.deepEqual(c.errors,[]);assert.equal(c.d.querySelectorAll('.node').length,343);assert.equal(c.d.querySelectorAll('.model-card').length,343);
-    assert.equal(c.d.querySelectorAll('#brandJump option').length,47);assert.equal(c.d.getElementById('pct').textContent,'100%');
+    assert.deepEqual(c.errors,[]);assert.equal(c.d.querySelectorAll('.node').length,353);assert.equal(c.d.querySelectorAll('.model-card').length,353);
+    assert.equal(c.d.querySelectorAll('#brandJump option').length,48);assert.equal(c.d.getElementById('pct').textContent,'100%');
     assert.equal(c.d.getElementById('updatesPanel').open,false);assert.equal(c.d.getElementById('listResults').hidden,true);
     assert.equal(c.d.querySelectorAll('.model-card time[datetime="2026-05"]').length,1);
   }finally{c.dom.window.close()}
@@ -99,7 +99,7 @@ test('filter intersections, empty/reset, capability search and URL restoration',
     assert.equal(c.d.querySelectorAll('.node').length,1);assert.match(c.w.location.search,/brand=Alibaba/);
     c.d.getElementById('search').value='nonexistent';c.d.getElementById('search').dispatchEvent(new c.w.Event('input'));await wait(170);
     assert.equal(c.d.getElementById('emptyState').hidden,false);assert.equal(c.v.hidden,true);
-    c.click('emptyReset');assert.equal(c.d.querySelectorAll('.node').length,343);assert.equal(c.d.getElementById('emptyState').hidden,true);
+    c.click('emptyReset');assert.equal(c.d.querySelectorAll('.node').length,353);assert.equal(c.d.getElementById('emptyState').hidden,true);
     c.d.getElementById('search').value='推理';c.d.getElementById('search').dispatchEvent(new c.w.Event('input'));await wait(170);
     assert.ok(c.d.querySelectorAll('.node').length>=75);
     c.w.history.pushState({},'', '?brand=Alibaba&year=2026&type=image&view=list');c.w.dispatchEvent(new c.w.PopStateEvent('popstate'));
@@ -204,7 +204,7 @@ test('timeline brand keyboard/tap opens and drag/cancel never opens',async()=>{
 test('short-height brand layout keeps chart and selected detail reachable through outer scrolling',()=>{
  const dom=new JSDOM('<!doctype html><style></style>');try{
  const style=dom.window.document.querySelector('style');style.textContent=fs.readFileSync(path.join(root,'assets/brand-evolution.css'),'utf8');
- const rule=[...style.sheet.cssRules].find(r=>r.conditionText==='(max-height:620px)');assert.ok(rule);
+ const rule=[...style.sheet.cssRules].find(r=>r.conditionText?.replace(/\s+/g,'')==='(max-height:620px)');assert.ok(rule);
  const rules=Object.fromEntries([...rule.cssRules].map(r=>[r.selectorText,r.style]));
  assert.equal(rules['#brandEvolution'].getPropertyValue('overflow'),'auto');
  assert.equal(rules['.be-plot'].getPropertyValue('flex'),'0 0 220px');
@@ -219,7 +219,7 @@ test('Rerank filter is selectable and excludes Embed while cumulative scope is e
   const cards=[...c.d.querySelectorAll('.model-card')];
   assert.equal(cards.length,4);
   for(const name of ['Rerank 5 Fast','Rerank 5 Pro','Nemotron-3.5-Rerank-1B-BF16','Nemotron-3.5-Rerank-8B-BF16']) assert.ok(cards.some(card=>card.textContent.includes(name)));
-  assert.match(c.d.getElementById('scope').textContent,/累計收錄 135 筆增量/);
+  assert.match(c.d.getElementById('scope').textContent,/累計收錄 145 筆增量/);
   assert.match(c.d.getElementById('scope').textContent,/不代表全部當日發布或重新查核/);
  }finally{c.dom.window.close()}
 });
@@ -394,7 +394,7 @@ test('Hydrogen appears once with correct date and official sources in mobile lis
 
 test('Salesforce new brand renders and filters in mobile list and timeline',async()=>{const c=await boot({mobile:true,url:'https://example.test/AI_HISTORY/?brand=Salesforce&type=voice&view=list'});try{assert.deepEqual(c.errors,[]);assert.equal(c.d.querySelectorAll('.model-card').length,1);assert.equal(c.d.querySelectorAll('.node').length,1);c.d.querySelector('.model-card [data-detail]').click();assert.equal(c.d.getElementById('detailTitle').textContent,'SOV-Transcribe-1');assert.equal(c.d.querySelectorAll('#detailSources a').length,2);c.click('closeDetail');c.click('timelineView');assert.equal(c.v.hidden,false);c.set('typeFilter','general');assert.equal(c.d.querySelectorAll('.model-card').length,0);}finally{c.dom.window.close()}});
 
-test('IBM and InclusionAI new brands render mobile lists, sources and timeline',async()=>{for(const [brand,count] of [['IBM',2],['InclusionAI',8],['Midjourney',1]]){const c=await boot({mobile:true,url:`https://example.test/AI_HISTORY/?brand=${brand}&view=list`});try{assert.deepEqual(c.errors,[]);assert.equal(c.d.querySelectorAll('.model-card').length,count);assert.equal(c.d.querySelectorAll('.node').length,count);c.d.querySelector('.model-card [data-detail]').click();assert.ok(c.d.querySelectorAll('#detailSources a').length>=2);c.click('closeDetail');c.click('timelineView');assert.equal(c.v.hidden,false);}finally{c.dom.window.close()}}});
+test('IBM and InclusionAI new brands render mobile lists, sources and timeline',async()=>{for(const [brand,count] of [['IBM',6],['InclusionAI',8],['Midjourney',1],['Ai2',5]]){const c=await boot({mobile:true,url:`https://example.test/AI_HISTORY/?brand=${brand}&view=list`});try{assert.deepEqual(c.errors,[]);assert.equal(c.d.querySelectorAll('.model-card').length,count);assert.equal(c.d.querySelectorAll('.node').length,count);c.d.querySelector('.model-card [data-detail]').click();assert.ok(c.d.querySelectorAll('#detailSources a').length>=2);c.click('closeDetail');c.click('timelineView');assert.equal(c.v.hidden,false);}finally{c.dom.window.close()}}});
 
 test('Huawei and Perplexity are reachable by brand links and show official sources',async()=>{
  for(const [brand,count] of [['Huawei',1],['Perplexity',2]]){
