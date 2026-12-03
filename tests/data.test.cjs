@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-12-02');
-  assert.equal(updates.additions.length,145);
-  assert.equal(new Set(updates.additions.map(D.key)).size,145);
+  assert.equal(updates.checkedAt,'2026-12-03');
+  assert.equal(updates.additions.length,146);
+  assert.equal(new Set(updates.additions.map(D.key)).size,146);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,145);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,146);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -518,4 +518,15 @@ test('Granite, Clipstral and Olmicro use final open-weight identities and announ
  }
  assert.deepEqual(rows.filter(r=>D.types(r).includes('embedding')).map(r=>r.model),['Granite Embedding 748M Vision R2','Mistral Multimodal Embed (Clipstral)']);
  assert.equal(rows.filter(r=>r.vendor==='Ai2'&&r.model.endsWith(' Base')).length,5);
+});
+
+test('Ergo is one Amazon model with December 1 launch and its own weights license',()=>{
+ const rows=updates.additions.filter(r=>r.model==='Amazon Ergo-1.0');
+ assert.equal(rows.length,1);
+ const row=rows[0];
+ assert.equal(row.vendor,'Amazon');
+ assert.equal(row.date,'2026-12-01');
+ assert.match(row.note,/Amazon Ergo Open-Weights License，不是 Apache 2\.0/);
+ assert.ok(row.sources.includes('https://huggingface.co/Amazon-FMR/Ergo'));
+ assert.ok(!updates.additions.some(r=>r.model==='Kiro Crew'));
 });

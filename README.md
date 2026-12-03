@@ -209,3 +209,7 @@ GitHub Pages：https://janwiao.github.io/AI_HISTORY/
 ## 2026-12-02 自主資料增補
 
 補收 IBM Granite 文件系列四款、Mistral Clipstral、Ai2 Olmicro 五款 Base。共 353 個模型／版本節點、47 個品牌、11 張 Agent／工具卡。詳見 [本批查核](docs/UPDATE_2026-12-02.zh-TW.md)。
+
+## 2026-12-03 自主資料增補
+
+補收 12/1 發布的 Amazon Ergo-1.0，區分 Bedrock 提供與 Amazon 自有授權的可下載權重。Agents & Tools 新增 Kiro Crew 工具卡，既有 dots 卡補 12/2 全球開放。共 354 個模型／版本節點、47 個品牌、12 張 Agent／工具卡。詳見 [本批查核](docs/UPDATE_2026-12-03.zh-TW.md)。

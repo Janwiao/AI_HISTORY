@@ -5,7 +5,7 @@ const path=require('node:path');
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 test('Agent product stays separate, carries preview scope and safe source link',()=>{
  const page=read('agents.html');
- assert.equal((page.match(/<article class="card"/g)||[]).length,11);
+ assert.equal((page.match(/<article class="card"/g)||[]).length,12);
  for(const name of ['dots','Hermes Agent','OpenClaw','Jev','Codex','Claude Code','Claude Duet']) assert.ok(page.includes(name));
  assert.match(page,/id="claude-duet" data-checked-at="2026-10-26"/);
  assert.match(page,/美國 Pro／Max 使用者候補申請/);
@@ -13,17 +13,17 @@ test('Agent product stays separate, carries preview scope and safe source link',
 });
 test('changed runtime and manifest URLs use fresh cache revisions',()=>{
  const page=read('index.html');
- for(const asset of ['data.js','brand-data.js','explorer.js']) assert.ok(page.includes(`assets/${asset}?v=20261202-content1`));
- assert.ok(read('assets/explorer.js').includes('data/updates.json?v=20261202-content1'));
+ for(const asset of ['data.js','brand-data.js','explorer.js']) assert.ok(page.includes(`assets/${asset}?v=20261203-content1`));
+ assert.ok(read('assets/explorer.js').includes('data/updates.json?v=20261203-content1'));
 });
 
 
 test('dots texting stays a US Pro beta product event, preserving original cards',()=>{
  const page=read('agents.html');
- assert.match(page,/data-product="openai-dots" data-checked-at="2026-10-30"/);
+ assert.match(page,/data-product="openai-dots" data-checked-at="2026-12-03"/);
  assert.match(page,/2026-10-28 · Texting beta/);assert.match(page,/美國 Pro/);assert.match(page,/iMessage 或 RCS/);
  assert.match(page,/不是新模型或全球全面開放/);
- assert.equal((page.match(/<article class="card"/g)||[]).length,11);
+ assert.equal((page.match(/<article class="card"/g)||[]).length,12);
 });
 
 
@@ -31,7 +31,7 @@ test('dots texting stays a US Pro beta product event, preserving original cards'
 test('new Agent cards are dated product events with scoped previews and safe sources',()=>{
  const {JSDOM}=require('jsdom');const dom=new JSDOM(read('agents.html'),{runScripts:'dangerously'});const d=dom.window.document;
  try{
-  assert.equal(d.querySelectorAll('article.card').length,11);
+  assert.equal(d.querySelectorAll('article.card').length,12);
   const studio=d.getElementById('mistral-studio'),muse=d.getElementById('meta-muse');
   for(const card of [studio,muse]){
    assert.equal(card.dataset.k,'agent');assert.equal(card.dataset.checkedAt,card.id==='meta-muse'?'2026-11-09':'2026-11-06');
@@ -51,7 +51,7 @@ test('Hermes security and Meta specialization are dated events in existing Agent
  const {JSDOM}=require('jsdom');const dom=new JSDOM(read('agents.html'),{runScripts:'dangerously'});const d=dom.window.document;
  try{
   const hermes=d.getElementById('hermes-agent'),muse=d.getElementById('meta-muse');
-  assert.equal(d.querySelectorAll('article.card').length,11);
+  assert.equal(d.querySelectorAll('article.card').length,12);
   for(const card of [hermes,muse]){
    assert.equal(card.dataset.k,'agent');assert.equal(card.dataset.checkedAt,card===hermes?'2026-11-29':'2026-11-09');
    assert.ok([...card.querySelectorAll('a')].every(a=>a.protocol==='https:'&&a.rel.includes('noopener')&&a.rel.includes('noreferrer')));
@@ -98,6 +98,19 @@ test('Hermes and OpenClaw milestones retain Agent classification, dates and sour
     assert.equal(card.hidden,filter==='coding');
    }
   }
-  assert.equal(d.querySelectorAll('article.card').length,11);
+  assert.equal(d.querySelectorAll('article.card').length,12);
+ }finally{dom.window.close()}
+});
+
+test('Kiro Crew product and latest dots availability retain categories and dated milestones',()=>{
+ const {JSDOM}=require('jsdom');
+ const dom=new JSDOM(read('agents.html'),{runScripts:'dangerously'});
+ try{
+  const d=dom.window.document, kiro=d.getElementById('kiro-crew'), dots=d.getElementById('openai-dots');
+  assert.deepEqual([...kiro.querySelectorAll('time')].map(x=>x.dateTime),['2026-11-05','2026-11-30']);
+  assert.ok(dots.querySelector('time[datetime="2026-12-02"]'));
+  assert.match(dots.textContent,/不是模型發布或用量重置/);
+  d.querySelector('[data-f="coding"]').click();
+  assert.equal(kiro.hidden,false);assert.equal(dots.hidden,true);
  }finally{dom.window.close()}
 });
