@@ -221,4 +221,4 @@ GitHub Pages：https://janwiao.github.io/AI_HISTORY/
 
 ## 2026-12-04 產品與目錄補錄
 
-新增 GitHub Copilot、Microsoft Copilot、豆包 App，以及 6 筆豆包／Seed 歷史模型。網站分成 [模型史](./index.html)、[Agents & Tools](./agents.html)、[Skills](./skills.html)、[產業 SaaS](./saas.html)。新目錄首批提供 6 筆規格／平台／技能來源，以及 8 類 11 筆產業工作工具；不當作市占排名或全市場清單。
+新增 GitHub Copilot、Microsoft Copilot、豆包 App，以及 6 筆豆包／Seed 歷史模型。網站分成 [模型史](./index.html)、[Agents & Tools](./agents.html)、[Skills](./skills.html)、[產業 SaaS](./saas.html)。新目錄首批提供 10 筆規格／平台／技能來源與個別技能，以及 8 類 11 筆產業工作工具；不當作市占排名或全市場清單。

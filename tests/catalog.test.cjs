@@ -19,7 +19,7 @@ test('all four pages provide relative navigation and their own current state', (
 
 test('Skills and SaaS are browsable without JS and filter by title and category with JS', () => {
   const scenarios = [
-    ['skills.html',6,'github-copilot-skills','platform','ＧｉｔＨｕｂ Copilot'],
+    ['skills.html',10,'github-copilot-skills','platform','ＧｉｔＨｕｂ Copilot'],
     ['saas.html',11,'unity-devops','games','Unity'],
   ];
   for (const [file, size, id, category, query] of scenarios) {
