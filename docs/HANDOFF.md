@@ -253,3 +253,8 @@ GPT-6 Rosalind Research 以研究專用部署版本收錄（10/30），官方系
 ## 2026-12-03 增量交接
 
 新增 Amazon Ergo-1.0，Agents & Tools 新增 Kiro Crew 並補記 dots 全球開放。模型與產品分開，查核日期只涵蓋本批。詳見 [增量查核](UPDATE_2026-12-03.zh-TW.md)。
+
+
+## 2026-12-04 自主資料增補
+
+新增 Gemini 4 Live／Live Translate、StepFun Step 5 正式版與 Upstage Solar Mini 4.5；補 Argon 12/15 預定轉送及 Antigravity 語音里程碑。共 358 個模型／版本節點、49 品牌、12 張 Agent／工具卡。詳見 [本批查核](UPDATE_2026-12-04.zh-TW.md)。

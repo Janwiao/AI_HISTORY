@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-12-03');
-  assert.equal(updates.additions.length,146);
-  assert.equal(new Set(updates.additions.map(D.key)).size,146);
+  assert.equal(updates.checkedAt,'2026-12-04');
+  assert.equal(updates.additions.length,150);
+  assert.equal(new Set(updates.additions.map(D.key)).size,150);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,146);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,150);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -529,4 +529,14 @@ test('Ergo is one Amazon model with December 1 launch and its own weights licens
  assert.match(row.note,/Amazon Ergo Open-Weights License，不是 Apache 2\.0/);
  assert.ok(row.sources.includes('https://huggingface.co/Amazon-FMR/Ergo'));
  assert.ok(!updates.additions.some(r=>r.model==='Kiro Crew'));
+});
+
+test('December 4 records keep two Google audio IDs and separate final releases from previews',()=>{
+ const byName=name=>updates.additions.find(r=>r.model===name);
+ for(const [name,date,id] of [['Gemini 4 Live','2026-12-02','gemini-4-live'],['Gemini 4 Live Translate','2026-12-02','gemini-4-live-translate'],['Step 5','2026-12-01','step-5'],['Solar Mini 4.5','2026-12-03','solar-mini-4-5']]){
+  const row=byName(name);assert.equal(row.date,date);assert.ok(row.sources.some(url=>url.endsWith('/'+id)));
+ }
+ assert.equal(byName('Gemini 4 Argon').date,'2026-09-30');
+ assert.match(byName('Gemini 4 Argon').note,/12\/15.*gemini-4-carbon/);
+ assert.ok(!byName('Step 5').tags.includes('OW'));
 });

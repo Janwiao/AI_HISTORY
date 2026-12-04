@@ -13,8 +13,8 @@ test('Agent product stays separate, carries preview scope and safe source link',
 });
 test('changed runtime and manifest URLs use fresh cache revisions',()=>{
  const page=read('index.html');
- for(const asset of ['data.js','brand-data.js','explorer.js']) assert.ok(page.includes(`assets/${asset}?v=20261203-content1`));
- assert.ok(read('assets/explorer.js').includes('data/updates.json?v=20261203-content1'));
+ for(const asset of ['data.js','brand-data.js','explorer.js']) assert.ok(page.includes(`assets/${asset}?v=20261204-content1`));
+ assert.ok(read('assets/explorer.js').includes('data/updates.json?v=20261204-content1'));
 });
 
 
@@ -74,7 +74,7 @@ test('Google Jules and Antigravity preserve separate milestones and Coding filte
   const cards=['google-jules','google-antigravity'].map(id=>d.getElementById(id));
   const dates=card=>[...card.querySelectorAll('time')].map(el=>el.dateTime);
   assert.deepEqual(dates(cards[0]),['2024-12-11','2025-05-20','2025-08-06','2026-10-29']);
-  assert.deepEqual(dates(cards[1]),['2025-11-18','2026-05-19','2026-06-18']);
+  assert.deepEqual(dates(cards[1]),['2025-11-18','2026-05-19','2026-06-18','2026-11-06','2026-12-02']);
   for(const card of cards) assert.ok([...card.querySelectorAll('a')].every(a=>a.protocol==='https:'&&a.rel.includes('noopener')&&a.rel.includes('noreferrer')));
   for(const filter of ['coding','agent','decision','all']){
    d.querySelector(`[data-f="${filter}"]`).click();
