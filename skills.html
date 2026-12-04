@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020"><meta name="description" content="找 Agent Skills 的規格、支援工具與官方技能來源。">
+<title>Skills 技能目錄｜AI HISTORY</title>
+<link rel="stylesheet" href="./assets/catalog.css"><script defer src="./assets/catalog.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">跳至內容</a>
+<header class="mast"><nav class="wrap nav" aria-label="主要導覽"><a class="logo" href="./">◈ AI HISTORY</a><div class="nav-links"><a href="./">模型史</a><a href="./agents.html">Agents &amp; Tools</a><a href="./skills.html" aria-current="page" class="active">Skills</a><a href="./saas.html">產業 SaaS</a></div></nav></header>
+<main class="wrap" id="content">
+<section class="hero" aria-labelledby="page-title">
+<p class="eyebrow">01 / 可重用的工作流程</p><h1 id="page-title">Skills 技能目錄</h1><p>找 Agent Skills 的規格、支援工具與官方技能來源。</p>
+</section>
+<p class="notice">Skills 告訴助手如何做一類任務，不是模型，也不是一鍵通用的外掛。安裝前先確認平台支援、檔案授權、腳本和權限。</p>
+<div class="controls" id="catalog-controls" hidden>
+<label>搜尋<input type="search" id="catalog-query" placeholder="名稱、廠商或用途"></label>
+<label>分類<select id="catalog-category"><option value="all">全部</option><option value="standard">規格</option><option value="platform">平台支援</option><option value="catalog">官方目錄</option></select></label>
+</div>
+<p class="count" id="catalog-count" role="status">6 筆收錄</p>
+<p class="notice" id="catalog-empty" hidden>沒有符合的項目，試試其他關鍵字或切回「全部」。</p>
+<section class="grid" aria-label="收錄清單"><article class="entry" id="agent-skills-spec" data-category="standard" aria-labelledby="agent-skills-spec-title">
+<p class="entry-kicker">規格 · Agent Skills</p><h2 id="agent-skills-spec-title">Agent Skills 規格</h2>
+<p>可重用的工作流程。標準以 SKILL.md 描述任務與使用情境，可另放參考檔和腳本。</p><div class="entry-meta"><span>開放規格</span><time datetime="2026-12-04">查核 2026-12-04</time></div>
+<a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">官方資料 ↗</a></article>
+<article class="entry" id="codex-skills" data-category="platform" aria-labelledby="codex-skills-title">
+<p class="entry-kicker">平台支援 · OpenAI</p><h2 id="codex-skills-title">Codex Skills</h2>
+<p>將指令、參考資料與可選腳本打包，供 Codex 在適合的任務中使用。</p><div class="entry-meta"><span>Codex</span><time datetime="2026-12-04">查核 2026-12-04</time></div>
+<a href="https://developers.openai.com/codex/skills" target="_blank" rel="noopener noreferrer">官方資料 ↗</a></article>
+<article class="entry" id="claude-skills" data-category="platform" aria-labelledby="claude-skills-title">
+<p class="entry-kicker">平台支援 · Anthropic</p><h2 id="claude-skills-title">Claude Code Skills</h2>
+<p>可用來補上專案工作流程、領域知識或明確要求執行的步驟。</p><div class="entry-meta"><span>Claude Code</span><time datetime="2026-12-04">查核 2026-12-04</time></div>
+<a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">官方資料 ↗</a></article>
+<article class="entry" id="github-copilot-skills" data-category="platform" aria-labelledby="github-copilot-skills-title">
+<p class="entry-kicker">平台支援 · GitHub</p><h2 id="github-copilot-skills-title">GitHub Copilot Agent Skills</h2>
+<p>在受支援的 Copilot 入口使用包含指令、腳本與資源的技能資料夾。</p><div class="entry-meta"><span>GitHub Copilot</span><time datetime="2026-12-04">查核 2026-12-04</time></div>
+<a href="https://docs.github.com/en/copilot/concepts/customizations/agent-skills" target="_blank" rel="noopener noreferrer">官方資料 ↗</a></article>
+<article class="entry" id="openai-skills-catalog" data-category="catalog" aria-labelledby="openai-skills-catalog-title">
+<p class="entry-kicker">官方目錄 · OpenAI</p><h2 id="openai-skills-catalog-title">OpenAI Skills Catalog</h2>
+<p>Codex 的官方技能目錄。個別技能用途、相依條件和支援範圍以其說明為準。</p><div class="entry-meta"><span>Codex</span><time datetime="2026-12-04">查核 2026-12-04</time></div>
+<a href="https://github.com/openai/skills" target="_blank" rel="noopener noreferrer">官方資料 ↗</a></article>
+<article class="entry" id="anthropic-skills-catalog" data-category="catalog" aria-labelledby="anthropic-skills-catalog-title">
+<p class="entry-kicker">官方目錄 · Anthropic</p><h2 id="anthropic-skills-catalog-title">Anthropic 公開技能範例</h2>
+<p>官方範例涵蓋文件、簡報、試算表與技能編寫；個別授權以原始目錄為準。</p><div class="entry-meta"><span>Claude 生態</span><time datetime="2026-12-04">查核 2026-12-04</time></div>
+<a href="https://github.com/anthropics/skills" target="_blank" rel="noopener noreferrer">官方資料 ↗</a></article></section>
+</main>
+<footer class="wrap foot">AI HISTORY · 收錄不等於推薦或市占排名</footer>
+</body></html>

@@ -6,3 +6,6 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 @media(max-width:760px){.mobile-updates{display:block;min-height:32px;padding:0 8px;font-size:11px}.view-bar{gap:8px}.view-bar p{flex:1;max-width:none}.view-bar p span{display:none}}
+
+/* Four-section site navigation. */
+@media(max-width:520px){.nav{flex-wrap:wrap;column-gap:12px;row-gap:0;padding-top:7px}.nav-links{flex:1 1 100%;margin-left:0;justify-content:space-between;gap:8px}.nav-links a{white-space:nowrap;padding:8px 0 10px}}

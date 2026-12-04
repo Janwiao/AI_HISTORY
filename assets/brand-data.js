@@ -114,7 +114,7 @@
     ['PrismML', [rule('ternary-bonsai', 'Ternary Bonsai 本機模型', /^Ternary Bonsai \d+(?:\.\d+)* \d+B$/i)]],
     ['Liquid AI', [rule('liquid-decision', 'Liquid d 決策模型', /^d\d+(?:\.\d+)*(?:-ultra)?$/i)]],
     ['Baidu', [rule('ernie-flash', 'ERNIE Flash', /^ERNIE \d+(?:\.\d+)* Flash (?:Base|Preview)$/i), rule('ernie', 'ERNIE', /^ERNIE (?:\d+(?:\.\d+)*(?: Open-source Family)?|X\d+)$/i)]],
-    ['ByteDance', [rule('seedream', 'Seedream 影像支線', /^Seedream \d+(?:\.\d+)*(?: Pro)?$/i), rule('seed', 'Seed', /^Seed\d+(?:\.\d+)*(?:-VL)?$/i)]]
+    ['ByteDance', [rule('seedream', 'Seedream 影像支線', /^Seedream \d+(?:\.\d+)*(?: Pro)?$/i), rule('seed', 'Seed／豆包', /^(?:Seed\d+(?:\.\d+)*(?:-VL)?|豆包通用模型 (?:Pro|Lite))$/i)]]
   ]);
   // Only explicit specialized categories may split an otherwise recognized name.
   // General, reasoning, coding, and multimodal tags never imply a family.

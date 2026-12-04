@@ -46,10 +46,10 @@ test('UMD exposes the same small API in a browser without dependencies', () => {
   assert.equal(context.window.BrandEvolutionData.family({ vendor: 'OpenAI', model: 'GPT-4' }).id, 'gpt');
 });
 
-test('all 358 merged nodes are retained exactly once with no product injection', () => {
+test('all 364 merged nodes are retained exactly once with no product injection', () => {
   assert.equal(baseline().length, 208);
-  assert.equal(records.length, 358);
-  assert.equal(new Set(records.map(D.key)).size, 358);
+  assert.equal(records.length, 364);
+  assert.equal(new Set(records.map(D.key)).size, 364);
   const all = [];
   for (const vendor of new Set(records.map(row => row.vendor))) {
     const lanes = B.group(records, vendor);
