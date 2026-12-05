@@ -222,3 +222,7 @@ GitHub Pages：https://janwiao.github.io/AI_HISTORY/
 ## 2026-12-04 產品與目錄補錄
 
 新增 GitHub Copilot、Microsoft Copilot、豆包 App，以及 6 筆豆包／Seed 歷史模型。網站分成 [模型史](./index.html)、[Agents & Tools](./agents.html)、[Skills](./skills.html)、[產業 SaaS](./saas.html)。新目錄首批提供 10 筆規格／平台／技能來源與個別技能，以及 8 類 11 筆產業工作工具；不當作市占排名或全市場清單。
+
+## 2026-12-05 自主資料增補
+
+新增 MiniMax M4 及 Ai2 的 Molmo 3、MolmoWeb 2、DR Tulu 2；區分託管存取、已開放權重與未發布權重。共 371 個模型／版本節點、49 個品牌、15 張 Agent／工具卡。詳見 [本批查核](docs/UPDATE_2026-12-05.zh-TW.md)。

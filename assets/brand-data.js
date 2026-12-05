@@ -13,7 +13,12 @@
     ['Shanghai AI Lab', [rule('sage-science', 'Sage 科學研究支線', /^Sage-S\d+(?:\.\d+)*-Flash$/i)]],
     ['OVHcloud', [rule('olala', 'Olala', /^Olala-v\d+\.\d+-(?:mini-\d+A\d+B|translate|summarize)$/i)]],
     ['Huawei', [rule('openpangu', 'openPangu', /^openPangu-\d+(?:\.\d+)*(?:-Pro|-Flash)?$/i)]],
-    ['Ai2', [rule('olmicro', 'Olmicro 基礎模型', /^Olmicro \d+(?:\.\d+)?[MB] Base$/i)]],
+    ['Ai2', [
+      rule('olmicro', 'Olmicro 基礎模型', /^Olmicro \d+(?:\.\d+)?[MB] Base$/i),
+      rule('molmo', 'Molmo 視覺語言', /^Molmo 3 (?:4|8)B$/i),
+      rule('molmoweb', 'MolmoWeb 視覺瀏覽', /^MolmoWeb 2 (?:4|9|27)B$/i),
+      rule('dr-tulu', 'DR Tulu 深度研究', /^DR Tulu 2 4B$/i),
+    ]],
     ['IBM', [rule('granite-docling', 'Granite Docling 文件解析', /^Granite Docling V\d+ \d+[MB]$/i), rule('granite-vision', 'Granite Vision 文件視覺', /^Granite Vision \d+(?:\.\d+)* \d+B$/i), rule('granite-embedding-vision', 'Granite Embedding Vision', /^Granite Embedding \d+M Vision R\d+$/i), rule('granite-llmon', 'Granite LLMON 實驗支線', /^Granite-4\.1-\d+B-LLMON-preview$/i)]],
     ['InclusionAI', [rule('duo', 'Duo 視聽互動', /^Duo-\d+\.\d+$/i), rule('lingsante', 'LingSante 醫療健康', /^LingSante-/i), rule('ant-ling', 'Ling 多模態', /^Ling-/i), rule('ming-image-design', 'Ming 視覺設計', /^Ming-Image-\d+(?:\.\d+)*-Design(?:-Layer)?$/i), rule('ming-tts', 'Ming 語音合成', /^Ming-.*-tts-/i)]],
     ['Sarvam AI', [rule('sarvam', 'Sarvam', /^Sarvam-/i)]],

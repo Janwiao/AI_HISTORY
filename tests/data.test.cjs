@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-12-04');
-  assert.equal(updates.additions.length,156);
-  assert.equal(new Set(updates.additions.map(D.key)).size,156);
+  assert.equal(updates.checkedAt,'2026-12-05');
+  assert.equal(updates.additions.length,163);
+  assert.equal(new Set(updates.additions.map(D.key)).size,163);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,156);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,163);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -539,4 +539,19 @@ test('December 4 records keep two Google audio IDs and separate final releases f
  assert.equal(byName('Gemini 4 Argon').date,'2026-09-30');
  assert.match(byName('Gemini 4 Argon').note,/12\/15.*gemini-4-carbon/);
  assert.ok(!byName('Step 5').tags.includes('OW'));
+});
+
+test('M4 API is available without claiming open weights; Ai2 checkpoints do not duplicate released models',()=>{
+ const m4=updates.additions.find(r=>r.model==='MiniMax M4');
+ assert.equal(m4.date,'2026-12-04'); assert.match(m4.note,/公開權重仍是計畫/); assert.ok(!D.tags(m4).includes('OW'));
+ const entries=updates.additions.filter(r=>r.vendor==='Ai2' && /^(?:Molmo|DR Tulu)/.test(r.model));
+ assert.equal(entries.length,6);
+ const B=require('../assets/brand-data.js');
+ for(const r of entries){
+  assert.ok(D.tags(r).includes('OW'));
+  const [family,date]=r.model.startsWith('MolmoWeb')?['molmoweb','02']:r.model.startsWith('Molmo')?['molmo','03']:['dr-tulu','01'];
+  assert.equal(B.family(r).id,family);
+  assert.equal(r.date,'2026-12-'+date);
+  assert.ok(r.sources.some(s=>s.startsWith('https://huggingface.co/allenai/')));
+ }
 });
