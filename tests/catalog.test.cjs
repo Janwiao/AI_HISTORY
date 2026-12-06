@@ -20,7 +20,8 @@ test('all four pages provide relative navigation and their own current state', (
 test('Skills and SaaS are browsable without JS and filter by title and category with JS', () => {
   const scenarios = [
     ['skills.html',10,'github-copilot-skills','platform','ＧｉｔＨｕｂ Copilot'],
-    ['saas.html',11,'unity-devops','games','Unity'],
+    ['saas.html',12,'unity-devops','games','Unity'],
+    ['saas.html',12,'pcloud-mcp','office','pCloud MCP'],
   ];
   for (const [file, size, id, category, query] of scenarios) {
     const dom = new JSDOM(read(file),{runScripts:'outside-only'});
@@ -29,7 +30,7 @@ test('Skills and SaaS are browsable without JS and filter by title and category 
       assert.equal(d.querySelectorAll('article.entry:not([hidden])').length,size);
       for (const card of d.querySelectorAll('article.entry')) {
         assert.ok(card.querySelector('a[href^="https://"]'));
-        assert.ok(card.querySelector('time[datetime="2026-12-04"]'));
+        assert.ok(card.querySelector(card.id==='pcloud-mcp' ? 'time[datetime="2026-12-06"]' : 'time[datetime="2026-12-04"]'));
       }
       w.eval(read('assets/catalog.js'));
       const field=d.querySelector('#catalog-query'), select=d.querySelector('#catalog-category');
@@ -66,4 +67,14 @@ test('Copilot and Doubao product cards are separate from model nodes', () => {
     }
     assert.ok(!rows.some(x=>/^(GitHub Copilot|Microsoft Copilot|豆包 Doubao)$/i.test(x.model)));
   } finally {dom.window.close();}
+});
+
+test('Fusion is a milestone inside the existing GitHub Copilot card',()=>{
+ const dom=new JSDOM(read('agents.html'));
+ try{
+   const card=dom.window.document.querySelector('#github-copilot');
+   assert.equal(card.querySelectorAll('.event time[datetime="2026-10-28"]').length,1);
+   assert.match(card.textContent,/Standard 每次任務只選一個模型/);
+   assert.ok(card.querySelector('a[href^="https://blog.github.com/changelog/2026-10-28-"]'));
+ }finally{dom.window.close();}
 });

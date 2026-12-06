@@ -22,7 +22,7 @@
     ['IBM', [rule('granite-docling', 'Granite Docling 文件解析', /^Granite Docling V\d+ \d+[MB]$/i), rule('granite-vision', 'Granite Vision 文件視覺', /^Granite Vision \d+(?:\.\d+)* \d+B$/i), rule('granite-embedding-vision', 'Granite Embedding Vision', /^Granite Embedding \d+M Vision R\d+$/i), rule('granite-llmon', 'Granite LLMON 實驗支線', /^Granite-4\.1-\d+B-LLMON-preview$/i)]],
     ['InclusionAI', [rule('duo', 'Duo 視聽互動', /^Duo-\d+\.\d+$/i), rule('lingsante', 'LingSante 醫療健康', /^LingSante-/i), rule('ant-ling', 'Ling 多模態', /^Ling-/i), rule('ming-image-design', 'Ming 視覺設計', /^Ming-Image-\d+(?:\.\d+)*-Design(?:-Layer)?$/i), rule('ming-tts', 'Ming 語音合成', /^Ming-.*-tts-/i)]],
     ['Sarvam AI', [rule('sarvam', 'Sarvam', /^Sarvam-/i)]],
-    ['Salesforce', [rule('sov-transcribe', 'SOV 語音轉寫', /^SOV-Transcribe-\d+$/i)]],
+    ['Salesforce', [rule('sov-omni', 'SOV 語音理解', /^SOV-Omni-\d+-Mini$/i), rule('sov-transcribe', 'SOV 語音轉寫', /^SOV-Transcribe-\d+$/i)]],
     ['ElevenLabs', [rule('scribe', 'Scribe 語音轉寫', /^Scribe v\d+(?:\.\d+)*(?: Live)?$/i)]],
     ['RadixArk', [rule('daisyrose', 'DaisyRose 後訓練支線', /^DaisyRose-\d+B$/i)]],
     ['Nous Research', [rule('arete', 'Arete 後訓練支線', /^Arete-\d+B$/i)]],

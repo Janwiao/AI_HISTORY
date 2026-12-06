@@ -226,3 +226,7 @@ GitHub Pages：https://janwiao.github.io/AI_HISTORY/
 ## 2026-12-05 自主資料增補
 
 新增 MiniMax M4 及 Ai2 的 Molmo 3、MolmoWeb 2、DR Tulu 2；區分託管存取、已開放權重與未發布權重。共 371 個模型／版本節點、49 個品牌、15 張 Agent／工具卡。詳見 [本批查核](docs/UPDATE_2026-12-05.zh-TW.md)。
+
+## 2026-12-06 自主資料增補
+
+收錄 Qwen4-35B-A3B 與 SOV-Omni-1-Mini 的開放權重；既有 GitHub Copilot 卡補 Fusion，產業 SaaS 加入 pCloud MCP。模型共 373 個節點、49 品牌，Agent／工具卡維持 15 張，產業 SaaS 共 12 筆。詳見[本批查核](docs/UPDATE_2026-12-06.zh-TW.md)。

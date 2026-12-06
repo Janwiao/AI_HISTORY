@@ -266,3 +266,7 @@ GPT-6 Rosalind Research 以研究專用部署版本收錄（10/30），官方系
 - `skills.html` 記規格、平台支援、公開技能與目錄，先列官方資料。跨平台相容性、授權和腳本權限不可由格式推定。
 - `saas.html` 按產業／工作流程記有代表性的雲端軟體，分清獨立 AI 工具、SaaS 內建 AI、及產業相關非 AI 服務。沒有採用率資料不標「最多人用」，不推斷台灣供應或價格。Microsoft 365 Copilot 位於此處，與消費者版區分。
 - 兩個新目錄使用靜態卡片和共用 `assets/catalog.css`、`assets/catalog.js`，不用 JS 仍可讀內容。增加資料時，卡片保留穩定 ID、分類、用途、官方來源與查核日期；四頁互相連結。
+
+## 2026-12-06 自主資料增補
+
+收錄 Qwen4-35B-A3B 與 SOV-Omni-1-Mini 的開放權重；既有 GitHub Copilot 卡補 Fusion，產業 SaaS 加入 pCloud MCP。模型共 373 個節點、49 品牌，Agent／工具卡維持 15 張，產業 SaaS 共 12 筆。詳見[本批查核](UPDATE_2026-12-06.zh-TW.md)。
