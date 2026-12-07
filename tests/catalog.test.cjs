@@ -5,9 +5,9 @@ const path = require('node:path');
 const {JSDOM} = require('jsdom');
 const read = p => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
 
-test('all four pages provide relative navigation and their own current state', () => {
-  const hrefs = ['./','./agents.html','./skills.html','./saas.html'];
-  for (const [idx, file] of ['index.html','agents.html','skills.html','saas.html'].entries()) {
+test('all five pages provide relative navigation and their own current state', () => {
+  const hrefs = ['./','./agents.html','./skills.html','./saas.html','./benchmarks.html'];
+  for (const [idx, file] of ['index.html','agents.html','skills.html','saas.html','benchmarks.html'].entries()) {
     const dom = new JSDOM(read(file));
     const nav = dom.window.document.querySelector('nav');
     for (const href of hrefs) assert.ok(nav.querySelector(`a[href="${href}"]`), file+href);
@@ -17,11 +17,13 @@ test('all four pages provide relative navigation and their own current state', (
   }
 });
 
-test('Skills and SaaS are browsable without JS and filter by title and category with JS', () => {
+test('Catalogs are browsable without JS and filter by title and category with JS', () => {
   const scenarios = [
     ['skills.html',10,'github-copilot-skills','platform','ＧｉｔＨｕｂ Copilot'],
     ['saas.html',12,'unity-devops','games','Unity'],
     ['saas.html',12,'pcloud-mcp','office','pCloud MCP'],
+    ['benchmarks.html',5,'terminal-bench','coding','Claude Code'],
+    ['benchmarks.html',5,'arena','preference','WebDev'],
   ];
   for (const [file, size, id, category, query] of scenarios) {
     const dom = new JSDOM(read(file),{runScripts:'outside-only'});
@@ -31,7 +33,7 @@ test('Skills and SaaS are browsable without JS and filter by title and category 
       assert.equal(d.querySelector('#catalog-count').textContent.trim(),`${size} 筆收錄`);
       for (const card of d.querySelectorAll('article.entry')) {
         assert.ok(card.querySelector('a[href^="https://"]'));
-        assert.ok(card.querySelector(card.id==='pcloud-mcp' ? 'time[datetime="2026-12-06"]' : 'time[datetime="2026-12-04"]'));
+        assert.ok(card.querySelector(file==='benchmarks.html' ? 'time[datetime="2026-12-08"]' : card.id==='pcloud-mcp' ? 'time[datetime="2026-12-06"]' : 'time[datetime="2026-12-04"]'));
       }
       w.eval(read('assets/catalog.js'));
       const field=d.querySelector('#catalog-query'), select=d.querySelector('#catalog-category');

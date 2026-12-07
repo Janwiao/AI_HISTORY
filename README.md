@@ -3,6 +3,8 @@
 互動式 AI 模型歷史／族譜時間軸。  
 GitHub Pages：https://janwiao.github.io/AI_HISTORY/
 
+> [模型評測](./benchmarks.html)：收錄原始榜單、評測方法與解讀限制。不轉載即時排名，也不計入模型數。
+
 ## DOT / Agent 產品更新：2026-10-01
 
 [Agents & Tools](./agents.html#openai-dots) 已補入 OpenAI **dots（DOT）**，官方公告日為 **2026-09-29**。此產品屬 Agent 系統，不是新的 GPT 模型版本，因此不加入模型總數。主頁也恢復 Agents & Tools 入口。
