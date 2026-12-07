@@ -77,7 +77,7 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-12-06');
+  assert.equal(updates.checkedAt,'2026-12-07');
   assert.equal(updates.additions.length,165);
   assert.equal(new Set(updates.additions.map(D.key)).size,165);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
@@ -564,4 +564,12 @@ test('Qwen and Salesforce open-weight releases use the publisher dates and separ
  assert.equal(s.date,'2026-12-03');assert.equal(B.family(s).id,'sov-omni-voice');assert.ok(D.types(s).includes('voice'));
  assert.match(s.note,/文字或工具呼叫/);assert.match(s.note,/並非內建語音合成/);
  assert.ok(!updates.additions.some(r=>['Copilot Fusion','pCloud MCP'].includes(r.model)));
+});
+
+test('Qwen active parameter count and Salesforce speech availability stay scoped', () => {
+  const qwen=updates.additions.find(r=>r.model==='Qwen4-35B-A3B');
+  const sov=updates.additions.find(r=>r.model==='SOV-Omni-1-Mini');
+  assert.match(qwen.note,/35B、每次啟用 3B.*20B n-gram.*2B MTP/);
+  assert.match(qwen.note,/3B 不是下載大小/);
+  assert.match(sov.note,/語音輸入限英文，多語權重是後續計畫/);
 });

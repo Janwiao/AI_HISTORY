@@ -28,6 +28,7 @@ test('Skills and SaaS are browsable without JS and filter by title and category 
     try {
       const w=dom.window, d=w.document;
       assert.equal(d.querySelectorAll('article.entry:not([hidden])').length,size);
+      assert.equal(d.querySelector('#catalog-count').textContent.trim(),`${size} 筆收錄`);
       for (const card of d.querySelectorAll('article.entry')) {
         assert.ok(card.querySelector('a[href^="https://"]'));
         assert.ok(card.querySelector(card.id==='pcloud-mcp' ? 'time[datetime="2026-12-06"]' : 'time[datetime="2026-12-04"]'));
