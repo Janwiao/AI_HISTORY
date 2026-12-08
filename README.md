@@ -236,3 +236,7 @@ GitHub Pages：https://janwiao.github.io/AI_HISTORY/
 ## 2026-12-07 模型說明與工具入口修正
 
 補正 Qwen 參數口徑、Salesforce 語音輸入限制及 Microsoft Copilot 入口；補註 Unity CLI MCP 並修正 SaaS 靜態計數。模型與卡片數不變。詳見[本批查核](docs/UPDATE_2026-12-07.zh-TW.md)。
+
+## 2026-12-08 自主資料增補
+
+補收 Google 醫療支線 MedGemma 2 兩款，以及先前已發布的 Qwen3.5 小型系列四款、Gemma 4 12B。共 380 個模型／版本節點、49 品牌，工具和目錄不變。詳見[本批查核](docs/UPDATE_2026-12-08.zh-TW.md)。

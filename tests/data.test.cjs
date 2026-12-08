@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-12-07');
-  assert.equal(updates.additions.length,165);
-  assert.equal(new Set(updates.additions.map(D.key)).size,165);
+  assert.equal(updates.checkedAt,'2026-12-08');
+  assert.equal(updates.additions.length,172);
+  assert.equal(new Set(updates.additions.map(D.key)).size,172);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,165);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,172);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -572,4 +572,26 @@ test('Qwen active parameter count and Salesforce speech availability stay scoped
   assert.match(qwen.note,/35B、每次啟用 3B.*20B n-gram.*2B MTP/);
   assert.match(qwen.note,/3B 不是下載大小/);
   assert.match(sov.note,/語音輸入限英文，多語權重是後續計畫/);
+});
+
+test('December 8 records preserve actual dates and distinguish medical and general models',()=>{
+  const groups = [
+    ['2026-03-02', ['Qwen3.5-0.8B','Qwen3.5-2B','Qwen3.5-4B','Qwen3.5-9B']],
+    ['2026-06-03', ['Gemma 4 12B']],
+    ['2026-12-03', ['MedGemma 2 E4B','MedGemma 2 26B A4B']]
+  ];
+  for (const [date, names] of groups) for (const model of names) {
+    const matches = updates.additions.filter(r=>r.model===model);
+    assert.equal(matches.length,1);
+    const [row]=matches;
+    assert.equal(row.date,date);
+    assert.ok(D.tags(row).includes('OW'));
+    assert.ok(row.sources.some(url=>url.startsWith('https://huggingface.co/')));
+    if (model.startsWith('MedGemma')) {
+      assert.match(row.category,/醫療/);
+      assert.match(row.note,/HAI-DEF/);
+    } else {
+      assert.match(row.note,/Apache 2\.0/);
+    }
+  }
 });

@@ -67,6 +67,7 @@
       rule('gemini-live', 'Gemini Live', /^Gemini \d+(?:\.\d+)* Live(?: with Live Avatar| Translate)?$/i),
       rule('gemini', 'Gemini', /^Gemini (?:\d+(?:\.\d+)*(?: [a-z\d-]+)*|Omni Flash)$/i),
       rule('embedding-gemma', 'EmbeddingGemma', /^EmbeddingGemma \d+(?:\.\d+)*$/i),
+      rule('medgemma', 'MedGemma', /^MedGemma \d+(?:\.\d+)*(?: [a-z\d-]+)*$/i),
       rule('gemma', 'Gemma', /^Gemma \d+(?:\.\d+)*(?: [a-z\d-]+)*$/i),
       rule('google-image', 'Imagen', /^Imagen \d+(?:\.\d+)*(?: [a-z\d-]+)*$/i)
     ]],
