@@ -98,7 +98,7 @@ test('rerender discards stale clone; sticky transforms stay current; scrolling a
 
 test('full application hooks enter overview and leave on zoom, latest, view change and filtering', async () => {
   const root = path.join(__dirname, '..');
-  const dom = new JSDOM(fs.readFileSync(path.join(root, 'index.html'), 'utf8'), { url: 'https://example.test/', runScripts: 'outside-only', pretendToBeVisual: true });
+  const dom = new JSDOM(fs.readFileSync(path.join(root, 'timeline.html'), 'utf8'), { url: 'https://example.test/', runScripts: 'outside-only', pretendToBeVisual: true });
   const w = dom.window, d = w.document, viewer = d.querySelector('#viewer');
   try {
     w.matchMedia = () => ({ matches: false }); w.ResizeObserver = class { observe() {} };

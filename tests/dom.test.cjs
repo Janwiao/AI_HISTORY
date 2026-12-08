@@ -14,7 +14,7 @@ async function until(predicate) {
   assert.ok(predicate(),'async history state did not settle');
 }
 async function boot({mobile=false,url='https://example.test/AI_HISTORY/',fetchFailure=false}={}) {
-  const dom = new JSDOM(fs.readFileSync(path.join(root,'index.html'),'utf8'),{url,runScripts:'outside-only',pretendToBeVisual:true});
+  const dom = new JSDOM(fs.readFileSync(path.join(root,'timeline.html'),'utf8'),{url,runScripts:'outside-only',pretendToBeVisual:true});
   const w=dom.window,d=w.document,errors=[];
   w.console.error=(...args)=>errors.push(args.join(' '));
   w.matchMedia=()=>({matches:mobile});

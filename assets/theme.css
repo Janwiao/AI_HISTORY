@@ -1,0 +1,39 @@
+.theme-picker{display:inline-flex;align-items:center;justify-self:end;gap:.3rem;margin-left:auto;white-space:nowrap;color:inherit;font:inherit;font-size:.85rem}
+.theme-picker select{appearance:auto;border:1px solid #9b97b6;border-radius:6px;background:transparent;color:inherit;font:inherit;min-height:36px;padding:0 .35rem}
+.theme-picker select option{background:Canvas;color:CanvasText}
+@media(max-width:760px){.theme-picker>span{display:none}.theme-picker select{min-height:36px}}
+.toolbar .theme-picker{margin-left:auto}
+.toolbar .updates-button{margin-left:0}
+@media(max-width:740px){.toolbar .nav{flex-wrap:wrap;gap:0 10px}.toolbar .nav-links{order:3;flex:1 1 100%;gap:5px 12px;justify-content:flex-start;flex-wrap:wrap}.toolbar .nav-links a{padding:6px 0}.toolbar .logo{padding:4px 0}}
+
+/* Existing catalog skin, now with a readable light palette. */
+:root[data-theme=light]:has(.catalog-filter){--bg:#f9f9f6;--surface:#fff;--surface-raised:#eeecfd;--ink:#1c2133;--muted:#525a6b;--accent:#4437ac;--line:#dedee8;--link:#4034ac}
+[data-theme=light] body:has(.catalog-filter) .mast{background:#f9f9f6f5}
+[data-theme=light] body:has(.catalog-filter) a:hover{color:#241976}
+[data-theme=light] body:has(.catalog-filter) :is(.notice,.catalog-filter,.icon){background:#f1effa;color:var(--muted)}
+[data-theme=light] body:has(.catalog-filter) :is(.controls input,.controls select,.tag-chip,.pill){background:#f2f0fc;color:#332773;border-color:#cbc5ed}
+[data-theme=light] body:has(.catalog-filter) :is(.tag-chip[aria-pressed=true],.tag-chip:hover){background:#e4dfff;color:#241776;border-color:#8071cc}
+[data-theme=light] body:has(.catalog-filter) :is(.entry:hover,.entry:target){border-color:#8071cc}
+
+/* Timeline chrome and dialogs. Preserve brand colours and existing gestures. */
+:root[data-theme=light]:has(.toolbar){--bg:#f9f9f6;--surface:#fff;--border:#d5d6e2;--text:#1c2133;--muted:#4d586d;--accent:#4034ac;--ink:#1c2133}
+[data-theme=light] .toolbar :is(input,input::placeholder,.logo,.nav-links a:hover){color:var(--text)}
+[data-theme=light] .toolbar :is(.nav,.view-bar){border-color:var(--border)}
+[data-theme=light] :is(.toolbar,.timeline-overlay,dialog) button:hover{background:#e7e2ff;color:#25195f;border-color:#8071cc}
+[data-theme=light] :is(.toolbar select:not([data-theme-picker]),.workspace-heading,.view-bar,.view-switch) :is(button,select){color:var(--text)}
+[data-theme=light] :is(.updates-button,.view-switch button[aria-pressed=true],.record-status){background:#eae7fd;color:#322779;border-color:#c1b7f4}
+[data-theme=light] .list-view,
+[data-theme=light] .toolbar select:not([data-theme-picker]){background:#f4f3fa;color:var(--text)}
+[data-theme=light] :is(.model-card,.zoom-controls,dialog,.be-detail){background:#fff;color:var(--text);border-color:var(--border)}
+[data-theme=light] :is(.brand-label,.model-card time,.model-card .category,.detail-meta,.fineprint,.muted,.change p,.be-note,.be-detail p,.be-sources small,.sources small){color:#445069}
+[data-theme=light] :is(.sources a,.be-sources a,.detail-tags span,.close,.card-actions button,.zoom-controls .overview-magnifier-toggle){background:#efedfc;color:#312664;border-color:#c9c2ea}
+[data-theme=light] :is(.card-actions button:last-child,.detail-actions .secondary){color:#372888}
+[data-theme=light] .detail-actions button:not(.secondary){background:#4034ac;color:#fff;border-color:#4034ac}
+[data-theme=dark] :is(.stage,.overview-magnifier-lens) svg text{fill:#e0e7fa}
+[data-theme=dark] :is(.stage,.overview-magnifier-lens) svg :is(text.date,text.category,tspan,#dateRuler text){fill:#aebcda!important}
+[data-theme=dark] :is(.stage,.overview-magnifier-lens) svg rect[fill="#fff"]{fill:#17243a}
+[data-theme=dark] :is(.stage,.overview-magnifier-lens) svg rect[fill="#f2f5fa"]{fill:#131e32}
+[data-theme=dark] :is(.stage,.overview-magnifier-lens) svg rect[fill="#f5f7fb"]{fill:#10192b}
+[data-theme=dark] :is(.stage,.overview-magnifier-lens) svg rect[fill="#edf1ff"]{fill:#283658}
+[data-theme=dark] :is(.stage,.overview-magnifier-lens) svg line:is([stroke="#dce3ef"],[stroke="#d3dbea"],[stroke="#e5eaf2"]){stroke:#33425e}
+[data-theme=dark] .viewer{background:#10192b}

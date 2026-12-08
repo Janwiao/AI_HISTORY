@@ -52,7 +52,26 @@
     const words = (filters.query || '').toLocaleLowerCase().normalize('NFKC').trim().split(/\s+/).filter(Boolean);
     return words.every(word => haystack.includes(word)) && (!filters.brand || row.vendor === filters.brand) && (!filters.year || String(row.year) === filters.year) && (!filters.type || types(row).includes(filters.type));
   }
-  const api = { key, parseDate, tags, types, labels, category, merge, matches };
+  function parseBaseline(text) {
+    const doc = new DOMParser().parseFromString(text, 'text/html'), svg = doc.querySelector('svg');
+    if (!svg) throw Error('歷史底稿缺少 SVG');
+    const brands = [...svg.querySelectorAll('text.vendor')].map(el => ({
+      name: el.textContent.trim(), top: +el.getAttribute('y') - 64,
+      symbol: el.previousElementSibling?.textContent || '•',
+      color: el.previousElementSibling?.previousElementSibling?.getAttribute('fill') || '#526589'
+    }));
+    const rows = [...svg.querySelectorAll('a')].flatMap(anchor => {
+      const box = anchor.querySelector('rect'), name = anchor.querySelector('text.model'), date = anchor.querySelector('text.date');
+      if (!box || !name || !date) return [];
+      const brand = [...brands].reverse().find(item => item.top <= +box.getAttribute('y'));
+      if (!brand) throw Error('歷史節點找不到品牌');
+      return [{ vendor: brand.name, model: name.textContent.trim(), date: date.textContent.trim(),
+        tags: anchor.querySelector('text.tag')?.textContent.trim() || '', category: '歷史節點',
+        note: '沿用 2026-10-01 更新前網站底稿；日期、規格與來源尚未逐筆重新查核。', sources: [anchor.getAttribute('href')].filter(Boolean) }];
+    });
+    return { brands, rows };
+  }
+  const api = { parseBaseline, key, parseDate, tags, types, labels, category, merge, matches };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TimelineData = api;
 })(typeof window !== 'undefined' ? window : globalThis);

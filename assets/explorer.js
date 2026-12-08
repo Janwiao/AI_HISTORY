@@ -10,24 +10,6 @@
   const filters = { query: '', brand: '', year: '', type: '' };
   const formatBrand = brand => brand === 'Alibaba' ? 'Alibaba / Qwen' : brand === 'xAI' ? 'xAI / Grok' : brand;
   const dateLabel = row => row.date + (row.precision === 'month' ? '（月份）' : '');
-  function parseBaseline(text) {
-    const doc = new DOMParser().parseFromString(text, 'text/html'), svg = doc.querySelector('svg');
-    if (!svg) throw Error('歷史底稿缺少 SVG');
-    brands = [...svg.querySelectorAll('text.vendor')].map(el => ({
-      name: el.textContent.trim(), top: +el.getAttribute('y') - 64,
-      symbol: el.previousElementSibling?.textContent || '•',
-      color: el.previousElementSibling?.previousElementSibling?.getAttribute('fill') || '#526589'
-    }));
-    return [...svg.querySelectorAll('a')].flatMap(anchor => {
-      const box = anchor.querySelector('rect'), name = anchor.querySelector('text.model'), date = anchor.querySelector('text.date');
-      if (!box || !name || !date) return [];
-      const brand = [...brands].reverse().find(item => item.top <= +box.getAttribute('y'));
-      if (!brand) throw Error('歷史節點找不到品牌');
-      return [{ vendor: brand.name, model: name.textContent.trim(), date: date.textContent.trim(),
-        tags: anchor.querySelector('text.tag')?.textContent.trim() || '', category: '歷史節點',
-        note: '沿用 2026-10-01 更新前網站底稿；日期、規格與來源尚未逐筆重新查核。', sources: [anchor.getAttribute('href')].filter(Boolean) }];
-    });
-  }
   function readUrl() {
     const query = new URL(location.href).searchParams;
     filters.query = query.get('q') || '';
@@ -385,10 +367,11 @@
   async function load() {
     $('retryLoad').hidden = true;
     try {
-      manifest = await (await fetchChecked('data/updates.json?v=20261208-special1','更新資料')).json();
+      manifest = await (await fetchChecked('data/updates.json?v=20261208-note1','更新資料')).json();
       if (!Array.isArray(manifest.additions) || !D.parseDate(manifest.checkedAt)) throw Error('更新資料格式不正確');
-      const base = parseBaseline(await (await fetchChecked(manifest.baselinePath,'歷史底稿')).text());
-      const merged = D.merge(base,manifest.additions); rows = merged.rows;
+      const base = D.parseBaseline(await (await fetchChecked(manifest.baselinePath,'歷史底稿')).text());
+      brands = base.brands;
+      const merged = D.merge(base.rows,manifest.additions); rows = merged.rows;
       if (merged.invalid.length) throw Error(`${merged.invalid.length} 筆日期格式需要修正；為避免遺漏，暫停顯示`);
       for (const row of rows) if (!brands.some(b => b.name === row.vendor)) brands.push({name:row.vendor,symbol:'•',color:'#526589'});
       $('brandJump').innerHTML = '<option value="">所有品牌</option>' + brands.map(b => `<option value="${esc(b.name)}">${esc(formatBrand(b.name))}</option>`).join('');

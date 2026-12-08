@@ -1,6 +1,6 @@
 # AI_HISTORY
 
-互動式 AI 模型歷史／族譜時間軸。  
+**AI Note｜AI 模型與工具索引**。首頁可跨模型、工具、Skills、SaaS 與評測搜尋；[模型時間軸](./timeline.html) 保留舊有探索功能。
 GitHub Pages：https://janwiao.github.io/AI_HISTORY/
 
 > [模型評測](./benchmarks.html)：收錄原始榜單、評測方法與解讀限制。不轉載即時排名，也不計入模型數。
