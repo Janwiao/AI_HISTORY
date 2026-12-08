@@ -71,3 +71,51 @@ test('home searches historical models and catalog cards through current source d
   assert.equal(new URL(w.location.href).searchParams.has('search'),false);
   w.close();
 });
+
+test('home retries a failed model manifest without losing catalog results or refetching a successful manifest', async () => {
+  const {window:w} = new JSDOM(read('index.html'), {url:base+'?search=GitHub+Copilot',runScripts:'outside-only'});
+  const d = w.document, form = d.querySelector('.search');
+  let manifestCalls = 0;
+  w.fetch = async url => {
+    const file = String(url).replace(/^\.\//,'');
+    if (file === 'data/updates.json' && ++manifestCalls === 1) return {ok:false};
+    const data = read(file);
+    return {ok:true,text:async()=>data,json:async()=>JSON.parse(data)};
+  };
+  const status = d.querySelector('#results [role=status]');
+  const submit = q => {
+    form.elements.q.value = q;
+    form.dispatchEvent(new w.Event('submit', {cancelable:true}));
+  };
+  function rendered() {
+    return new Promise(resolve => {
+      const watch = new w.MutationObserver(() => {
+        if (!status.textContent.startsWith('正在搜尋')) {watch.disconnect(); resolve();}
+      });
+      watch.observe(status,{childList:true});
+    });
+  }
+  try {
+    const first = rendered();
+    w.eval(read('assets/data.js'));
+    w.eval(read('assets/note-search.js'));
+    await first;
+    assert.match(status.textContent,/部分資料載入失敗/);
+    assert.ok(d.querySelector('#matches a[href*="#github-copilot"]'));
+    assert.equal(manifestCalls,1);
+    const retry = rendered();
+    submit('Qwen3-VL-4B-Instruct');
+    await retry;
+    assert.equal(manifestCalls,2);
+    assert.doesNotMatch(status.textContent,/部分資料載入失敗/);
+    assert.ok(d.querySelector('#matches a[href*="timeline.html"][href$="Qwen3-VL-4B-Instruct"]'));
+    assert.match(d.getElementById('latest-checked').textContent,/最近查核 \d{4}-\d{2}-\d{2}/);
+    const next = rendered();
+    submit('Terminal-Bench');
+    await next;
+    assert.equal(manifestCalls,2);
+    assert.ok(d.querySelector('#matches a[href*="benchmarks.html"]'));
+  } finally {
+    w.close();
+  }
+});

@@ -15,18 +15,23 @@
     if (!response.ok) throw Error('無法讀取 ' + url);
     return response;
   }
-  const manifest = (async () => {
-    const data = await (await fetchChecked('./data/updates.json')).json();
-    if (Array.isArray(data.additions) && D.parseDate(data.checkedAt)) return data;
-    throw Error('模型資料格式錯誤');
-  })();
-  manifest.then(data => {
-    document.getElementById('latest-checked').textContent = '最近查核 ' + data.checkedAt;
-    const entry = document.getElementById('latest-manifest');
-    if (entry) entry.textContent = '目前增量收錄共 ' + data.additions.length + ' 筆。查核日不是這些模型的發布日。';
-  }).catch(() => {});
+  let pendingManifest;
+  function loadManifest() {
+    return pendingManifest ??= (async () => {
+      const data = await (await fetchChecked('./data/updates.json')).json();
+      if (!Array.isArray(data.additions) || !D.parseDate(data.checkedAt)) throw Error('模型資料格式錯誤');
+      document.getElementById('latest-checked').textContent = '最近查核 ' + data.checkedAt;
+      const entry = document.getElementById('latest-manifest');
+      if (entry) entry.textContent = '目前增量收錄共 ' + data.additions.length + ' 筆。查核日不是這些模型的發布日。';
+      return data;
+    })().catch(error => {
+      pendingManifest = undefined;
+      throw error;
+    });
+  }
+  loadManifest().catch(() => {});
   async function modelRows() {
-    const data = await manifest;
+    const data = await loadManifest();
     const {rows} = D.parseBaseline(await (await fetchChecked('./' + data.baselinePath)).text());
     const merged = D.merge(rows,data.additions);
     if (merged.invalid.length) throw Error('部分模型日期格式錯誤');
