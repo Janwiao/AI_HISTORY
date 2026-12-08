@@ -26,7 +26,7 @@ test('changed runtime and manifest URLs use fresh cache revisions',()=>{
  const page=read('timeline.html');
  assert.ok(page.includes('assets/data.js?v=20261208-note1'));
  assert.ok(page.includes('assets/brand-data.js?v=20261208-special1'));
- assert.ok(page.includes('assets/explorer.js?v=20261208-note2'));
+ assert.ok(page.includes('assets/explorer.js?v=20261208-icons3'));
  assert.ok(read('assets/explorer.js').includes('data/updates.json?v=20261208-note1'));
 });
 

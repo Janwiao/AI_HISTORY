@@ -25,7 +25,7 @@
     const initials = brand.replace(/[^\p{L}\p{N} ]/gu, '').split(/\s+/).filter(Boolean);
     const mark = (initials.length > 1 ? initials.slice(0,2).map(part => part[0]).join('') : (initials[0] || '?').slice(0,2)).toUpperCase();
     return `<svg class="vendor-icon" x="${x}" y="${y}" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5"/>${name
-      ? `<use href="./assets/brand-icons.svg?v=1#${name}" x="4" y="4" width="16" height="16"/>`
+      ? `<use href="./assets/brand-icons.svg?v=20261208-icons3#${name}" x="4" y="4" width="16" height="16"/>`
       : `<text x="12" y="15.3" text-anchor="middle" font-size="8" font-weight="750">${esc(mark)}</text>`}</svg>`;
   }
   const dateLabel = row => row.date + (row.precision === 'month' ? '（月份）' : '');
