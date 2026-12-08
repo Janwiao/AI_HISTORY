@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="追蹤 AI GitHub 專案的總星數、近期新專案及近七天淨增星。">
+<link rel="canonical" href="https://www.nori-labs.com/AI_HISTORY/github.html">
+<title>GitHub 熱門｜AI Note</title>
+<script src="./assets/theme.js?v=20261208-icons3"></script>
+<link rel="stylesheet" href="./assets/catalog.css?v=20261208-wiki1">
+<link rel="stylesheet" href="./assets/theme.css?v=20261208-icons3">
+<link rel="stylesheet" href="./assets/site-shell.css?v=3">
+<link rel="stylesheet" href="./assets/github-trends.css?v=1">
+<link rel="icon" href="./favicon.ico?v=starnote1" sizes="16x16 32x32 48x48">
+<link rel="icon" href="./assets/ai-note-icon.svg" type="image/svg+xml" sizes="any">
+<script defer src="./assets/github-trends.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#content">跳至內容</a><header class="mast"><nav class="site-nav" aria-label="主要導覽"><a class="site-brand" href="./" aria-label="AI Note 首頁"><img src="./assets/ai-note-icon.svg" alt="" width="24" height="24">AI Note</a><div class="site-links"><a href="./">首頁</a><a href="./timeline.html">模型時間軸</a><a href="./agents.html">Agents &amp; Tools</a><a href="./skills.html">Skills</a><a href="./saas.html">產業 SaaS</a><a href="./benchmarks.html">模型評測</a><a href="./github.html" aria-current="page" class="active">GitHub 熱門</a></div><button type="button" class="theme-picker" data-theme-picker aria-label="深色模式" aria-pressed="false"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg></button></nav></header>
+<main class="wrap" id="content">
+<section class="hero" aria-labelledby="page-title">
+<p class="eyebrow">AI NOTE / 開源觀測</p>
+<h1 id="page-title">GitHub 熱門專案</h1>
+<p>找近期冒出的 AI 工具，也看哪些成熟專案正在升溫。</p>
+</section>
+<div class="repo-controls">
+<label>排行 <select id="repo-sort">
+<option value="total">累積星數</option><option value="new">30 天內新專案</option><option value="delta">近 7 天淨增星</option>
+</select></label>
+<label>分類 <select id="repo-topic">
+<option value="">全部分類</option><option value="ai-agent">AI Agent</option><option value="coding-agent">程式開發</option><option value="llm">語言模型</option><option value="image-generation">影像生成</option><option value="mcp">MCP</option>
+</select></label>
+<label>搜尋 <input id="repo-search" type="search" placeholder="專案、語言或用途"></label>
+</div>
+<p id="repo-status" role="status">載入榜單中…</p>
+<ol class="repo-list" id="repo-list"></ol>
+<details class="repo-method"><summary>收錄與排行方式</summary>
+<p>這是 AI Note 的 AI 專題榜，不是 GitHub 官方 Trending。依五組 GitHub Topic 探索公開目錄，排除封存專案與 fork。各類取總星前 10 與近 30 天新專案前 6（至少 20 星），重複專案合併。未標記對應 Topic 的專案可能不在榜上。</p>
+<p>淨增星以台灣日期的兩次星數快照相減，只列兩天都有資料的專案。星數不等於安全或品質。資料來源：<a href="https://docs.github.com/en/rest/search/search#search-repositories">GitHub Repository Search API</a>。</p>
+</details>
+</main>
+</body></html>

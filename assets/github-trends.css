@@ -1,0 +1,16 @@
+.repo-controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:8px 0 1rem}
+.repo-controls label{display:grid;gap:4px;font-weight:700}
+.repo-controls :is(input,select){color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-height:42px;max-width:100%}
+.repo-controls select{cursor:pointer}
+#repo-status,.repo-meta,.repo-method p{color:var(--muted)}
+.repo-list{display:grid;gap:8px;padding:0;list-style:none;margin:1rem 0}
+.repo-row{display:grid;grid-template-columns:3ch minmax(0,1fr) auto;gap:12px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:13px;background:var(--surface)}
+.repo-rank,.repo-score{font-variant-numeric:tabular-nums;font-weight:750}
+.repo-rank{color:var(--muted)}
+.repo-row a{font-weight:780;overflow-wrap:anywhere}
+.repo-row p{margin:4px 0 0;overflow-wrap:anywhere}
+.repo-meta{font-size:.82rem}
+.repo-score{white-space:nowrap;color:var(--ink)}
+.repo-method{margin:18px 0 40px;max-width:74ch}
+.repo-method summary{cursor:pointer;font-weight:750}
+@media(max-width:500px){.repo-controls label:last-child{flex:1 1 100%}.repo-row{gap:7px;padding:9px;grid-template-columns:2.6ch minmax(0,1fr) auto}}

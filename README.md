@@ -252,3 +252,7 @@ GitHub Pages：https://janwiao.github.io/AI_HISTORY/
 ## 2026-12-08 目錄介面
 
 Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 與 `assets/catalog.js`。條目標籤可點選，與關鍵字及分類取交集；選取條件保留於網址。模型時間軸不使用這套目錄篩選，維持原本操作及分享連結。
+
+### GitHub 熱門專案
+
+`python3 scripts/update-github-trends.py` 每個台灣日期最多產生一筆 GitHub Search 星數快照，保留最近 35 天的基線。查詢不完整或失敗不覆蓋既有榜單。更新只需提交 `data/github-trends.json` 給 GitHub Pages；前端不需要 GitHub Token 或資料庫。近七天榜只比較台灣日期相隔七天且兩次都收錄的專案。
