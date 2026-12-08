@@ -485,3 +485,23 @@ test('historical batches remain independently searchable on phones and use their
   assert.equal(c.d.querySelectorAll('.model-card').length,0);
  }finally{c.dom.window.close()}
 });
+
+test('every brand has an accessible-name-preserving icon or initials in the timeline and list', async () => {
+  const c = await boot();
+  try {
+    const lanes = [...c.d.querySelectorAll('.lane-label .brand-entry')];
+    const sprite = new JSDOM(fs.readFileSync(path.join(root,'assets/brand-icons.svg'),'utf8'), {contentType:'image/svg+xml'});
+    assert.equal(lanes.length, 49);
+    for (const lane of lanes) {
+      const icon = lane.querySelector('svg.vendor-icon');
+      assert.equal(icon.getAttribute('aria-hidden'),'true');
+      assert.match(lane.getAttribute('aria-label'), /品牌演進圖/);
+      const href = icon.querySelector('use')?.getAttribute('href');
+      if (href) assert.ok(sprite.window.document.getElementById(href.split('#')[1]), href);
+      else assert.match(icon.querySelector('text').textContent, /^.{1,2}$/u);
+    }
+    assert.ok(c.d.querySelector('.lane-label [data-brand="OpenAI"] use[href$="#openai"]'));
+    assert.ok(c.d.querySelector('#listResults [data-brand="Google"] use[href$="#google-brand"]'));
+    assert.equal(c.d.querySelector('.lane-label [data-brand="SenseTime"] .vendor-icon text').textContent, 'SE');
+  } finally { c.dom.window.close(); }
+});

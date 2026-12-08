@@ -9,6 +9,25 @@
   let ready = false, mode = mobile() ? 'list' : 'timeline', currentDetail = null, opener = null, searchTimer, toastTimer;
   const filters = { query: '', brand: '', year: '', type: '' };
   const formatBrand = brand => brand === 'Alibaba' ? 'Alibaba / Qwen' : brand === 'xAI' ? 'xAI / Grok' : brand;
+  const brandLogos = new Map([
+    ["AI21 Labs", "ai21"], ["Ai2", "ai2"], ["Alibaba", "alibaba-brand"], ["Amazon", "aws"],
+    ["Anthropic", "anthropic"], ["Baidu", "baidu"], ["Baseten", "baseten"], ["ByteDance", "bytedance"],
+    ["Cohere", "cohere"], ["DeepSeek", "deepseek"], ["ElevenLabs", "elevenlabs"], ["Google", "google-brand"],
+    ["Huawei", "huawei"], ["IBM", "ibm"], ["Ideogram", "ideogram"], ["Liquid AI", "liquid"],
+    ["Meta", "meta"], ["Microsoft", "microsoft"], ["Midjourney", "midjourney"], ["MiniMax", "minimax"],
+    ["Mistral AI", "mistral"], ["Moonshot AI", "moonshot"], ["NVIDIA", "nvidia"], ["OpenAI", "openai"],
+    ["Perplexity", "perplexity"], ["StepFun", "stepfun"], ["Tencent", "tencent"], ["Upstage", "upstage"],
+    ["Z.ai / Zhipu", "zhipu"], ["xAI", "xai"], ["Kakao", "kakao"], ["Meituan", "meituan"],
+    ["OVHcloud", "ovh"]
+  ]);
+  function brandIcon(brand, x = 0, y = 0) {
+    const name = brandLogos.get(brand);
+    const initials = brand.replace(/[^\p{L}\p{N} ]/gu, '').split(/\s+/).filter(Boolean);
+    const mark = (initials.length > 1 ? initials.slice(0,2).map(part => part[0]).join('') : (initials[0] || '?').slice(0,2)).toUpperCase();
+    return `<svg class="vendor-icon" x="${x}" y="${y}" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5"/>${name
+      ? `<use href="./assets/brand-icons.svg?v=1#${name}" x="4" y="4" width="16" height="16"/>`
+      : `<text x="12" y="15.3" text-anchor="middle" font-size="8" font-weight="750">${esc(mark)}</text>`}</svg>`;
+  }
   const dateLabel = row => row.date + (row.precision === 'month' ? '（月份）' : '');
   function readUrl() {
     const query = new URL(location.href).searchParams;
@@ -89,7 +108,7 @@
         svg += `<a href="#model=${encodeURIComponent(D.key(row))}" data-key="${esc(D.key(row))}" class="node" role="button" tabindex="0" aria-label="${esc(`${row.model}，${row.vendor}，${dateLabel(row)}，查看詳情與來源`)}"><rect class="card" x="${p.bx}" y="${p.by}" width="${p.w}" height="76" rx="10" fill="${row.isUpdated ? '#edf1ff' : '#fff'}" stroke="${color}" stroke-width="1.25"/><text x="${p.bx + 13}" y="${p.by + 24}" class="model">${esc(row.model)}</text><text x="${p.bx + 13}" y="${p.by + 44}" class="date">${esc(row.date)}${row.precision === 'month' ? ' · 月份' : ''}${row.isUpdated ? ' · 增補收錄' : ''}</text><text x="${p.bx + 13}" y="${p.by + 63}" class="category">${esc(D.category(row).slice(0, 38))}</text></a>`;
       }
       // Reposition only this label horizontally while panning; model nodes remain at their exact dates.
-      svg += `<g class="lane-label" data-top="${brand.top}"><a class="brand-entry" data-brand="${esc(brand.name)}" href="#brand=${encodeURIComponent(brand.name)}" role="button" tabindex="0" aria-haspopup="dialog" aria-label="查看 ${esc(formatBrand(brand.name))} 品牌演進圖"><title>點擊查看品牌演進圖</title><rect x="0" y="${brand.top + 9}" width="330" height="32" rx="7" fill="${i % 2 ? '#f2f5fa' : '#fff'}"/><circle cx="16" cy="${brand.top + 25}" r="4" fill="${color}"/><text x="29" y="${brand.top + 30}" style="font-size:15px;font-weight:700">${esc(formatBrand(brand.name))}<tspan style="fill:#687992;font-size:11px;font-weight:400">　${brand.rows.length} 個節點 ↗</tspan></text></a></g>`;
+      svg += `<g class="lane-label" data-top="${brand.top}"><a class="brand-entry" data-brand="${esc(brand.name)}" href="#brand=${encodeURIComponent(brand.name)}" role="button" tabindex="0" aria-haspopup="dialog" aria-label="查看 ${esc(formatBrand(brand.name))} 品牌演進圖"><title>點擊查看品牌演進圖</title><rect x="0" y="${brand.top + 9}" width="330" height="32" rx="7" fill="${i % 2 ? '#f2f5fa' : '#fff'}"/>${brandIcon(brand.name, 6, brand.top + 14)}<text x="35" y="${brand.top + 30}" style="font-size:15px;font-weight:700">${esc(formatBrand(brand.name))}<tspan style="fill:#687992;font-size:11px;font-weight:400">　${brand.rows.length} 個節點 ↗</tspan></text></a></g>`;
     });
     svg += '<g id="dateRuler"><rect width="100%" height="40" fill="#f5f7fb"/>';
     for (const tick of ticks) svg += `<text x="${tick.x + 6}" y="26" style="font-size:13px;fill:#536580;font-weight:700">${tick.label}</text>`;
@@ -136,7 +155,7 @@
     if (candidates.length) jump(D.key(candidates[candidates.length - 1]));
   }
   function renderList() {
-    $('listResults').innerHTML = [...shown].reverse().map(row => `<article class="model-card"><div class="card-top"><button class="brand-label brand-entry" data-brand="${esc(row.vendor)}" aria-haspopup="dialog" aria-label="查看 ${esc(formatBrand(row.vendor))} 品牌演進圖">${esc(formatBrand(row.vendor))} ↗</button>${row.isUpdated ? '<span class="record-status">增補收錄</span>' : ''}</div><h2><button class="model-title" data-detail="${esc(D.key(row))}">${esc(row.model)}</button></h2><time datetime="${esc(row.date)}">${esc(dateLabel(row))}</time><p class="category">${esc(D.category(row))}</p><div class="card-actions"><button data-detail="${esc(D.key(row))}">詳情與來源 ↗</button><button data-locate="${esc(D.key(row))}" aria-label="在時間軸定位 ${esc(row.model)}">定位時間軸</button></div></article>`).join('') + '<p class="list-footer">依發布日期由新到舊。月份資料保留原有精度；「增補收錄」為累計增量紀錄。<br>歷史底稿尚未逐筆重新查核；模型能力分類不代表 Agent 產品升代。</p>';
+    $('listResults').innerHTML = [...shown].reverse().map(row => `<article class="model-card"><div class="card-top"><button class="brand-label brand-entry" data-brand="${esc(row.vendor)}" aria-haspopup="dialog" aria-label="查看 ${esc(formatBrand(row.vendor))} 品牌演進圖">${brandIcon(row.vendor)}<span>${esc(formatBrand(row.vendor))} ↗</span></button>${row.isUpdated ? '<span class="record-status">增補收錄</span>' : ''}</div><h2><button class="model-title" data-detail="${esc(D.key(row))}">${esc(row.model)}</button></h2><time datetime="${esc(row.date)}">${esc(dateLabel(row))}</time><p class="category">${esc(D.category(row))}</p><div class="card-actions"><button data-detail="${esc(D.key(row))}">詳情與來源 ↗</button><button data-locate="${esc(D.key(row))}" aria-label="在時間軸定位 ${esc(row.model)}">定位時間軸</button></div></article>`).join('') + '<p class="list-footer">依發布日期由新到舊。月份資料保留原有精度；「增補收錄」為累計增量紀錄。<br>歷史底稿尚未逐筆重新查核；模型能力分類不代表 Agent 產品升代。</p>';
   }
   function setMode(next, save = true) {
     overviewMagnifier?.setOverview(false);

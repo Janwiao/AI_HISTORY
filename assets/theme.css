@@ -1,7 +1,12 @@
-.theme-picker{display:inline-flex;align-items:center;justify-self:end;gap:.3rem;margin-left:auto;white-space:nowrap;color:inherit;font:inherit;font-size:.85rem}
-.theme-picker select{appearance:auto;border:1px solid #9b97b6;border-radius:6px;background:transparent;color:inherit;font:inherit;min-height:36px;padding:0 .35rem}
-.theme-picker select option{background:Canvas;color:CanvasText}
-@media(max-width:760px){.theme-picker>span{display:none}.theme-picker select{min-height:36px}}
+/* Theme action: separate the icon, outline and surface in both palettes. */
+:root{--theme-button-ink:#3c2b84;--theme-button-edge:#8072a8;--theme-button-fill:#f4f1fc;--theme-button-hover:#e9e1fc;--theme-button-focus:#5143a9}
+:root[data-theme=dark]{--theme-button-ink:#fff1b5;--theme-button-edge:#7c87ab;--theme-button-fill:#262b43;--theme-button-hover:#323b58;--theme-button-focus:#d5c9ff}
+button.theme-picker{display:inline-grid;place-items:center;flex:0 0 auto;justify-self:end;margin-left:auto;width:44px;height:44px;padding:0;box-sizing:border-box;border:1px solid var(--theme-button-edge);border-radius:10px;background:var(--theme-button-fill);color:var(--theme-button-ink);cursor:pointer}
+button.theme-picker svg{width:21px;height:21px;pointer-events:none}
+.theme-picker .theme-sun,[data-theme=dark] .theme-picker .theme-moon{display:none}
+[data-theme=dark] .theme-picker .theme-sun{display:block}
+:is(.mast,.toolbar) button.theme-picker:hover{background:var(--theme-button-hover);color:var(--theme-button-ink);border-color:var(--theme-button-edge)}
+:is(.mast,.toolbar) button.theme-picker:focus-visible{outline:2px solid var(--theme-button-focus);outline-offset:3px}
 .toolbar .theme-picker{margin-left:auto}
 .toolbar .updates-button{margin-left:0}
 @media(max-width:740px){.toolbar .nav{flex-wrap:wrap;gap:0 10px}.toolbar .nav-links{order:3;flex:1 1 100%;gap:5px 12px;justify-content:flex-start;flex-wrap:wrap}.toolbar .nav-links a{padding:6px 0}.toolbar .logo{padding:4px 0}}
@@ -19,11 +24,12 @@
 :root[data-theme=light]:has(.toolbar){--bg:#f9f9f6;--surface:#fff;--border:#d5d6e2;--text:#1c2133;--muted:#4d586d;--accent:#4034ac;--ink:#1c2133}
 [data-theme=light] .toolbar :is(input,input::placeholder,.logo,.nav-links a:hover){color:var(--text)}
 [data-theme=light] .toolbar :is(.nav,.view-bar){border-color:var(--border)}
-[data-theme=light] :is(.toolbar,.timeline-overlay,dialog) button:hover{background:#e7e2ff;color:#25195f;border-color:#8071cc}
-[data-theme=light] :is(.toolbar select:not([data-theme-picker]),.workspace-heading,.view-bar,.view-switch) :is(button,select){color:var(--text)}
+[data-theme=light] :is(.toolbar,.timeline-overlay,dialog) button:not(.theme-picker):hover{background:#e7e2ff;color:#25195f;border-color:#8071cc}
+[data-theme=light] :is(.toolbar select,.workspace-heading,.view-bar,.view-switch) :is(button,select){color:var(--text)}
+[data-theme=light] .view-switch{background:#f1effa;border-color:#877bb9}
 [data-theme=light] :is(.updates-button,.view-switch button[aria-pressed=true],.record-status){background:#eae7fd;color:#322779;border-color:#c1b7f4}
 [data-theme=light] .list-view,
-[data-theme=light] .toolbar select:not([data-theme-picker]){background:#f4f3fa;color:var(--text)}
+[data-theme=light] .toolbar select{background:#f4f3fa;color:var(--text)}
 [data-theme=light] :is(.model-card,.zoom-controls,dialog,.be-detail){background:#fff;color:var(--text);border-color:var(--border)}
 [data-theme=light] :is(.brand-label,.model-card time,.model-card .category,.detail-meta,.fineprint,.muted,.change p,.be-note,.be-detail p,.be-sources small,.sources small){color:#445069}
 [data-theme=light] :is(.sources a,.be-sources a,.detail-tags span,.close,.card-actions button,.zoom-controls .overview-magnifier-toggle){background:#efedfc;color:#312664;border-color:#c9c2ea}
@@ -37,3 +43,12 @@
 [data-theme=dark] :is(.stage,.overview-magnifier-lens) svg rect[fill="#edf1ff"]{fill:#283658}
 [data-theme=dark] :is(.stage,.overview-magnifier-lens) svg line:is([stroke="#dce3ef"],[stroke="#d3dbea"],[stroke="#e5eaf2"]){stroke:#33425e}
 [data-theme=dark] .viewer{background:#10192b}
+
+/* Lane and list badges share a palette independent of the surrounding cards. */
+.vendor-icon{flex:none;color:#374078;pointer-events:none}
+.vendor-icon rect{fill:#e5e8fb}
+.vendor-icon text{fill:currentColor}
+[data-theme=dark] .vendor-icon{color:#dbe1ff}
+[data-theme=dark] .vendor-icon rect{fill:#334064}
+[data-theme=dark] .stage .vendor-icon text{fill:currentColor}
+.brand-label .vendor-icon{width:17px;height:17px;vertical-align:middle;margin-right:.32rem}

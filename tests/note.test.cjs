@@ -14,7 +14,10 @@ test('root canonical and verification tag remain; seven pages share theme switch
     const canonical = base + (file === 'index.html' ? '' : file);
     assert.equal(d.querySelector('link[rel=canonical]').href, canonical);
     assert.ok(read('sitemap.xml').includes(canonical + '</loc>'));
-    assert.deepEqual(Array.from(d.querySelectorAll('[data-theme-picker] option'), e=>e.value), ['system','light','dark']);
+    const toggle = d.querySelector('button[data-theme-picker]');
+    assert.equal(toggle.getAttribute('aria-label'), '深色模式');
+    assert.equal(toggle.textContent.trim(), '');
+    assert.equal(toggle.querySelectorAll('svg[aria-hidden=true]').length, 2);
     assert.equal(!!d.querySelector('[name=google-site-verification]'), file === 'index.html');
   }
 });
@@ -38,11 +41,15 @@ test('theme starts from system, stores manual preference and reacts to cross-tab
   const media = {matches:true,addEventListener(){}};w.matchMedia = () => media;
   w.eval(read('assets/theme.js'));
   assert.equal(w.document.documentElement.dataset.theme,'dark');
-  picker.value='light';picker.dispatchEvent(new w.Event('change',{bubbles:true}));
+  assert.equal(picker.getAttribute('aria-pressed'),'true');
+  picker.click();
   assert.equal(w.localStorage.getItem('nori-ai-note-theme'),'light');
   assert.equal(w.document.documentElement.dataset.theme,'light');
+  assert.equal(picker.getAttribute('aria-pressed'),'false');
+  picker.click();
+  assert.equal(w.localStorage.getItem('nori-ai-note-theme'),'dark');
   w.dispatchEvent(new w.StorageEvent('storage',{key:'nori-ai-note-theme',newValue:'system'}));
-  assert.equal(picker.value,'system');
+  assert.equal(picker.getAttribute('aria-pressed'),'true');
   assert.equal(w.document.documentElement.dataset.theme,'dark');
   w.close();
 });
