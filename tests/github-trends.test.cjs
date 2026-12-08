@@ -43,11 +43,26 @@ test('weekly deltas exclude missing baselines and never invent scores',async()=>
   d.window.close();
   d=await mount({...base,history:{'2026-12-02':{1:90,2:30}}});
   assert.deepEqual(names(d),['example/beta','example/alpha']);
-  assert.deepEqual([...d.window.document.querySelectorAll('.repo-score')].map(el=>el.textContent),['+50','+10']);
+  assert.deepEqual([...d.window.document.querySelectorAll('.repo-score-value')].map(el=>el.textContent),['+50','+10']);
   d.window.close();
 });
 test('GitHub page explains data failure',async()=>{
   const d=await mount(base,false);
   assert.match(d.window.document.getElementById('repo-status').textContent,/無法載入/);
+  d.window.close();
+});
+test('main repo type is independent of GitHub discovery topic; chips filter and reset',async()=>{
+  const d=await mount({...base,repos:[
+    {id:1,name:'affaan-m/ECC',stars:100,created:'2026-10-01',topics:['llm','mcp']},
+    {id:2,name:'ollama/ollama',stars:80,created:'2026-12-01',topics:['llm']},
+    {id:3,name:'example/new',stars:70,created:'2026-12-01',topics:['mcp']}
+  ]});
+  const doc=d.window.document;
+  assert.deepEqual([...doc.querySelectorAll('.repo-type')].map(el=>el.textContent),['開發工具','地端推理／訓練','類型待確認']);
+  doc.querySelector('.repo-type').click();
+  assert.deepEqual(names(d),['affaan-m/ECC']);
+  assert.equal(doc.querySelector('.repo-star').textContent,'★');
+  doc.querySelector('#repo-reset').click();
+  assert.equal(names(d).length,3);
   d.window.close();
 });
