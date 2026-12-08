@@ -67,14 +67,15 @@
       rule('gemini-live', 'Gemini Live', /^Gemini \d+(?:\.\d+)* Live(?: with Live Avatar| Translate)?$/i),
       rule('gemini', 'Gemini', /^Gemini (?:\d+(?:\.\d+)*(?: [a-z\d-]+)*|Omni Flash)$/i),
       rule('embedding-gemma', 'EmbeddingGemma', /^EmbeddingGemma \d+(?:\.\d+)*$/i),
+      rule('translate-gemma', 'TranslateGemma', /^TranslateGemma \d+B$/i),
       rule('medgemma', 'MedGemma', /^MedGemma \d+(?:\.\d+)*(?: [a-z\d-]+)*$/i),
-      rule('gemma', 'Gemma', /^Gemma \d+(?:\.\d+)*(?: [a-z\d-]+)*$/i),
+      rule('gemma', 'Gemma', /^Gemma \d+(?:\.\d+)*n?(?: [a-z\d-]+)*$/i),
       rule('google-image', 'Imagen', /^Imagen \d+(?:\.\d+)*(?: [a-z\d-]+)*$/i)
     ]],
     ['xAI', [rule('grok-voice', 'Grok Voice', /^Grok Voice \d+(?:\.\d+)*$/i), rule('grok', 'Grok', /^Grok(?:[- ]\d+(?:\.\d+)*V?(?: [a-z\d ()-]+)*| Beta)$/i)]],
     ['DeepSeek', [
       rule('deepseek-coder', 'DeepSeek Coder', /^DeepSeek-Coder-V\d+(?:\.\d+)*(?:[- ][a-z\d]+)*$/i),
-      rule('deepseek-r', 'DeepSeek R', /^DeepSeek-R\d+(?:\.\d+)*(?:[- ][a-z\d]+)*$/i),
+      rule('deepseek-r', 'DeepSeek R', /^DeepSeek-R\d+(?:\.\d+)*(?:[- ][a-z\d]+(?:\.[a-z\d]+)*)*$/i),
       rule('deepseek-v', 'DeepSeek V', /^DeepSeek-V\d+(?:\.\d+)*(?:[- ][a-z\d]+)*$/i)
     ]],
     ['Moonshot AI', [rule('kimi', 'Kimi', /^Kimi(?:[- ]K\d+(?:\.\d+)*(?: [a-z\d]+)*|-thinking-preview)$/i)]],
@@ -83,7 +84,9 @@
       rule('qwen-image', 'Qwen Image', /^Qwen-Image(?:[- ][a-z\d.]+)*$/i),
       rule('qwen-translation', 'Qwen 翻譯', /^Qwen\d+(?:\.\d+)*-LiveTranslate(?:[- ][a-z\d]+)*$/i),
       rule('qwen-voice', 'Qwen 語音', /^Qwen\d+(?:\.\d+)*-(?:TTS|ASR)(?:[- ][a-z\d.]+)*$/i),
+      rule('qwen-rerank', 'Qwen Reranker', /^Qwen\d+(?:\.\d+)*-Reranker(?:[- ][a-z\d.]+)*$/i),
       rule('qwen-embedding', 'Qwen Embedding', /^Qwen\d+(?:\.\d+)*-Embedding(?:[- ][a-z\d.]+)*$/i),
+      rule('qwen-coder', 'Qwen Coder', /^Qwen\d+(?:\.\d+)*-Coder(?:[- ][a-z\d.]+)*$/i),
       rule('qwen-omni', 'Qwen Omni', /^Qwen\d+(?:\.\d+)*-Omni(?:[- ][a-z\d]+)*$/i),
       rule('qwen-vl', 'Qwen VL', /^Qwen\d+(?:\.\d+)*-VL(?:[- ][a-z\d]+)*$/i),
       rule('qwq', 'QwQ', /^QwQ-\d+B(?:-Preview)?$/i),
@@ -94,6 +97,7 @@
     ['Meta', [rule('muse-ember', 'Muse Ember', /^Muse Ember(?: \d+(?:\.\d+)*)?$/i), rule('llama', 'Llama', /^Llama \d+(?:\.\d+)*(?: [a-z\d]+)*$/i)]],
     ['Mistral AI', [
       rule('clipstral', 'Clipstral 多模態向量檢索', /^Mistral Multimodal Embed \(Clipstral\)$/i),
+      rule('ministral', 'Ministral', /^Ministral \d+(?:\.\d+)* \d+B$/i),
       rule('mistral', 'Mistral', /^Mistral (?:\d+B|Large|Medium|Small)(?: \d+(?:\.\d+)*)?(?: \(October 29\))?$/i),
       rule('mixtral', 'Mixtral', /^Mixtral \d+x\d+B$/i),
       rule('magistral', 'Magistral', /^Magistral(?: [a-z\d.]+)*$/i)
@@ -111,7 +115,7 @@
     ['StepFun', [rule('step', 'Step', /^Step \d+(?:\.\d+)*(?: Preview)?$/i)]],
     ['Upstage', [rule('solar-mini', 'Solar Mini', /^Solar Mini \d+(?:\.\d+)*(?: Preview)?$/i)]],
     ['Amazon', [rule('nova', 'Amazon Nova', /^Amazon Nova (?:Micro \/ Lite \/ Pro|Premier)$/i), rule('ergo', 'Amazon Ergo', /^Amazon Ergo[- ]/i)]],
-    ['Microsoft', [rule('aion', 'Aion 端側模型', /^Aion-\d+(?:\.\d+)*-Instruct-\d+(?:\.\d+)*B$/i), rule('phi', 'Phi', /^Phi-\d+(?:\.\d+)*(?:-reasoning(?:-vision| \/ reasoning-plus)?)?$/i),
+    ['Microsoft', [rule('aion', 'Aion 端側模型', /^Aion-\d+(?:\.\d+)*-Instruct-\d+(?:\.\d+)*B$/i), rule('phi', 'Phi', /^Phi-\d+(?:\.\d+)*(?:-reasoning(?:-vision| \/ reasoning-plus)?|-mini-(?:instruct|reasoning)|-multimodal-instruct)?$/i),
       rule('mai-code', 'MAI Code', /^MAI Code \d+(?:\.\d+)*(?: Flash)?$/i),
       rule('mai-image', 'MAI Image 影像支線', /^MAI Image \d+(?:\.\d+)*(?: Flash)?$/i),
       rule('microsoft-decision', 'Microsoft Decision', /^Microsoft-Decision-\d+(?:\.\d+)*$/i)
@@ -133,7 +137,7 @@
   const specializedIds = new Set([
     'granite-embedding-vision', 'clipstral', 'mai-image', 'microsoft-decision', 'liquid-decision', 'scribe', 'gemini-decision', 'embedding-gemma', 'kanana-decide', 'gpt-cyber', 'gemini-omni', 'genie', 'grok-voice', 'glm-legal', 'cohere-rerank', 'gpt-live', 'openai-image', 'openai-voice', 'openai-embedding', 'gemini-tts',
     'gemini-live', 'google-image', 'qwen-image', 'qwen-translation', 'qwen-voice',
-    'qwen-embedding', 'cohere-translation', 'cohere-embedding'
+    'qwen-embedding', 'qwen-rerank', 'translate-gemma', 'cohere-translation', 'cohere-embedding'
   ]);
   function resolve(row) {
     const rules = catalogs.get(row && row.vendor);

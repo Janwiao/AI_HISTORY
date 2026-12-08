@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "checkedAt": "2026-12-08",
   "baselinePath": "archive/2026-10-01-base.html",
-  "note": "以 2026-10-01 更新前的網站作為歷史底稿，新增節點採官方／原廠來源確認。語音、翻譯、Embedding、影像等支線會標示類別，避免與通用旗艦升代混淆。 2026-10-26 為本批增補查核日期，不代表全部歷史節點已重新查核。 2026-10-28 僅增補 Genie 4；查核日期不代表所有歷史資料均已重驗。 2026-10-29 增補 Gemini 4 Carbon 與兩款 GPT-Live-1.1 語音模型；不代表全部歷史資料已重驗。 2026-10-30 僅增補 GPT-6 Luna 的 10/29 ChatGPT 修訂，並於 Agent 頁更新 dots 簡訊 beta 事件。 2026-10-31 僅補 GLM 法律支線的後續 AutoClaw 可用公告，不增加模型數或推論名稱等同。 2026-11-03 增補 Rosalind Research 專用部署支線及 Argon 10/13 開放狀態，不代表全部歷史均已重驗。 2026-11-04 僅增補 LongCat-2.5 正式版及美團品牌；採 11/2 官方發布與 API 可用日，另註技術文章 11/1 日期，不代表全部歷史已重驗。 2026-11-05 增補 GPT-Image-2.6 Sunburst／Flare 兩款影像模型，並補 Cohere 四款模型的 11/4 OpenRouter 上架狀態；不代表全部歷史已重驗。 2026-11-06 增補 GPT-6 Cyber、Gemini Omni 1.2 Flash 與 Tencent Hy4；資安及影片模型獨立標示，有限存取與權重釋出計畫不等於全面開放；不代表全部歷史已重驗。 2026-11-07 增補 Kanana-2-v-decide、Inkling 2 Small，並補收 Kimi K3.1 Pro 與 SenseNova 6.8 Flash；公告、託管存取與權重釋出分開記錄，不代表全部歷史已重驗。 2026-11-08 補收 Mistral Large 4 的 10/6 公開預覽與 10/29 改良權重版本，以及 EmbeddingGemma 2；本批為歷史補漏，不是 11/8 新發布，也不代表全部歷史已重驗。 2026-11-09 補收 Arete-27B、Ampersand v0.1 與 Ripple-65B Preview；另於 Agent 頁記錄 Hermes Security plugin 及 Meta 專用模型推出事件，不把產品事件另計為模型，也不代表全部歷史已重驗。 2026-11-10 增補 11/9 發布的 Claude Fable 5.2／Mythos 5.2；相同底層模型以不同防護與存取版本分列，不代表兩組不同權重或全部歷史已重驗。 2026-11-11 增補 11/9 公告的 Seedream 5.5 與 Muse Ember 1.0，另補 Carbon 的 11/10 API GA 狀態；不代表全量歷史重驗。 2026-11-12 增補 Qwen4-Max-Preview、Gemini Decision 1 及 Scribe v3／v3 Live；預覽、決策分類與語音轉寫支線分開標示，不代表全量歷史重驗。 2026-11-13 增補 Gemini 4 Hydrogen，採 11/12 官方 GA 日期；產品分批推出與 API 可用範圍分開，不代表全量歷史重驗。 2026-11-14 補收 SOV-Transcribe-1，採 11/12 官方發布日；非串流語音轉寫與通用模型分開，不代表全量歷史重驗。 2026-11-15 補收 IBM LLMON 兩款實驗預覽及 Duo v1 的 1.0／1.2 版本；採官方模型發布日期，非全量歷史重驗。 2026-11-16 補收華為雲 openPangu-2.1-Pro（11/15 指定區域 MaaS 發布）及 Perplexity Decider v1.3／Flash v1.3（11/12 發布）；區分 API 與權重的存取證據，非全量歷史重驗。 2026-11-17 增補 Qwen4-Max 正式 API（11/16），補收 ERNIE 5.5 Flash Base／Preview 與 MiniMax H3-Image；區分託管存取、預訓練權重及後訓練權重預告，非全量歷史重驗。 2026-11-18 增補 GPT-6.2 Astra／Sol、Microsoft 的程式／影像／決策與 Liquid d1.2 支線；保留 MAI Image 2.7 的 10/27 編輯預覽及 11/17 Foundry 公開預覽，未重新查核全部歷史。 2026-11-19 新增 Gemini 4 Neon、Hy4 flash 與 DaisyRose-27B，並補既有 Genie 4 的 11/18 存取狀態；不代表全部歷史資料已重驗。 2026-11-20 補收 Sage-S2.1-Flash 與 Olala 三款已列官方 API 的模型；未重新查驗全部歷史。 2026-11-21 補收 Aion Instruct、Ideogram 4.6 與 SenseNova-Loop-9B，另補 GPT-Live-1.1、Genie 4 的 API 事件與 Hy4 權重發布；未重新查驗全部歷史。 2026-11-22 增補 Inkling 2 Mini、WeMM-Video 四款、WeVisForensics 研究套件及 LongCat-Video-Avatar 1.6，補記 Inkling 2 Small 權重已開放；不代表全部歷史已重驗。 2026-11-23 補收 Macaron-V1.1、Baseten 兩款決策模型與 Reson8 兩款語音轉寫模型；區分模型首發、權重發布及地區 API 上架，不代表全部歷史已重驗。 2026-11-24 增補 GLM-5.4、LingSante 兩款醫療模型、Ling-3.2-flash、Ming 語音合成、Sarvam 新 checkpoint 、WePocketModel 兩款與 WeMM-Ecom 五款；既有 GPT-6.2 Sol 補 Chat 分頁推出事件，並未重驗全部歷史。 2026-11-25 增補 Hy-MT3 三款翻譯模型與 SenseNova-U1.6 影像模型，並補既有 ERNIE 5.5 Flash Preview 的權重開放；不代表全部歷史已重驗。 2026-11-26 增補 MAGI-2 旗艦、8 月研究預覽及 Ternary Bonsai 2.5 27B；區分權重、託管 API 與不同模型版本，未重驗全部歷史。 2026-11-27 新增阿里雲 decision-model 的區域上架，補正 Qwen4-Max-Preview 的退場與轉送；Agent 頁另補 Jules 與 Antigravity CLI 遷移，不代表全史已重驗。 2026-11-28 補收 Niji 8 與 Ming-Image-0.2-Design；區分網頁／Discord 與開放權重，未重驗全部歷史。 2026-11-29 補收 GigaChat 4 兩款權重、NVIDIA Nemotron-Labs 影像研究模型及 Ling-3.2-air；另補兩個 Agent 的里程碑，不代表全史已重驗。 2026-11-30 補收 MemTensor 的 MemT-1.0 三款開放權重模型，區分 10/20 首發及 Pro 11/23 美國東部時間發布；未重驗全部歷史。 2026-12-01 補收 NVIDIA Nemotron 3.5 文件解析及檢索系列五款，區分官方權重發布日與系列公告，未重驗全部歷史。 2026-12-02 補收 IBM 文件系列、Mistral Clipstral 與 Ai2 Olmicro Base 共十個公開權重，採 11/30 原廠公告日期；不代表全史重驗。 2026-12-03 補收 Amazon Ergo-1.0；另記 Kiro Crew 與 dots 的產品事件，不代表全史重驗。 2026-12-04 補收兩款 Gemini 4 Live 語音模型、Step 5 正式版與 Solar Mini 4.5，另補 Argon 預定轉送與 Antigravity 語音事件；不代表全史重驗。 同日補錄六筆豆包／Seed 通用模型歷史；Seed1.5-VL 與 Seed1.6 已在底稿，保留不重複計入。 2026-12-05 補收 MiniMax M4 與 Ai2 的 Molmo 3、MolmoWeb 2、DR Tulu 2 正式發布權重；未重驗全部歷史。 2026-12-06 補收 Qwen4-35B-A3B 與 SOV-Omni-1-Mini 的開放權重，並非全史重驗。 2026-12-07 僅補正 Qwen4-35B-A3B 的參數口徑及 SOV-Omni-1-Mini 的語音語言範圍。 2026-12-08 補收 MedGemma 2 兩款、Qwen3.5 小型系列四款及 Gemma 4 12B；採原廠發布日期，未重驗全部歷史。",
+  "note": "以 2026-10-01 更新前的網站作為歷史底稿，新增節點採官方／原廠來源確認。語音、翻譯、Embedding、影像等支線會標示類別，避免與通用旗艦升代混淆。 2026-10-26 為本批增補查核日期，不代表全部歷史節點已重新查核。 2026-10-28 僅增補 Genie 4；查核日期不代表所有歷史資料均已重驗。 2026-10-29 增補 Gemini 4 Carbon 與兩款 GPT-Live-1.1 語音模型；不代表全部歷史資料已重驗。 2026-10-30 僅增補 GPT-6 Luna 的 10/29 ChatGPT 修訂，並於 Agent 頁更新 dots 簡訊 beta 事件。 2026-10-31 僅補 GLM 法律支線的後續 AutoClaw 可用公告，不增加模型數或推論名稱等同。 2026-11-03 增補 Rosalind Research 專用部署支線及 Argon 10/13 開放狀態，不代表全部歷史均已重驗。 2026-11-04 僅增補 LongCat-2.5 正式版及美團品牌；採 11/2 官方發布與 API 可用日，另註技術文章 11/1 日期，不代表全部歷史已重驗。 2026-11-05 增補 GPT-Image-2.6 Sunburst／Flare 兩款影像模型，並補 Cohere 四款模型的 11/4 OpenRouter 上架狀態；不代表全部歷史已重驗。 2026-11-06 增補 GPT-6 Cyber、Gemini Omni 1.2 Flash 與 Tencent Hy4；資安及影片模型獨立標示，有限存取與權重釋出計畫不等於全面開放；不代表全部歷史已重驗。 2026-11-07 增補 Kanana-2-v-decide、Inkling 2 Small，並補收 Kimi K3.1 Pro 與 SenseNova 6.8 Flash；公告、託管存取與權重釋出分開記錄，不代表全部歷史已重驗。 2026-11-08 補收 Mistral Large 4 的 10/6 公開預覽與 10/29 改良權重版本，以及 EmbeddingGemma 2；本批為歷史補漏，不是 11/8 新發布，也不代表全部歷史已重驗。 2026-11-09 補收 Arete-27B、Ampersand v0.1 與 Ripple-65B Preview；另於 Agent 頁記錄 Hermes Security plugin 及 Meta 專用模型推出事件，不把產品事件另計為模型，也不代表全部歷史已重驗。 2026-11-10 增補 11/9 發布的 Claude Fable 5.2／Mythos 5.2；相同底層模型以不同防護與存取版本分列，不代表兩組不同權重或全部歷史已重驗。 2026-11-11 增補 11/9 公告的 Seedream 5.5 與 Muse Ember 1.0，另補 Carbon 的 11/10 API GA 狀態；不代表全量歷史重驗。 2026-11-12 增補 Qwen4-Max-Preview、Gemini Decision 1 及 Scribe v3／v3 Live；預覽、決策分類與語音轉寫支線分開標示，不代表全量歷史重驗。 2026-11-13 增補 Gemini 4 Hydrogen，採 11/12 官方 GA 日期；產品分批推出與 API 可用範圍分開，不代表全量歷史重驗。 2026-11-14 補收 SOV-Transcribe-1，採 11/12 官方發布日；非串流語音轉寫與通用模型分開，不代表全量歷史重驗。 2026-11-15 補收 IBM LLMON 兩款實驗預覽及 Duo v1 的 1.0／1.2 版本；採官方模型發布日期，非全量歷史重驗。 2026-11-16 補收華為雲 openPangu-2.1-Pro（11/15 指定區域 MaaS 發布）及 Perplexity Decider v1.3／Flash v1.3（11/12 發布）；區分 API 與權重的存取證據，非全量歷史重驗。 2026-11-17 增補 Qwen4-Max 正式 API（11/16），補收 ERNIE 5.5 Flash Base／Preview 與 MiniMax H3-Image；區分託管存取、預訓練權重及後訓練權重預告，非全量歷史重驗。 2026-11-18 增補 GPT-6.2 Astra／Sol、Microsoft 的程式／影像／決策與 Liquid d1.2 支線；保留 MAI Image 2.7 的 10/27 編輯預覽及 11/17 Foundry 公開預覽，未重新查核全部歷史。 2026-11-19 新增 Gemini 4 Neon、Hy4 flash 與 DaisyRose-27B，並補既有 Genie 4 的 11/18 存取狀態；不代表全部歷史資料已重驗。 2026-11-20 補收 Sage-S2.1-Flash 與 Olala 三款已列官方 API 的模型；未重新查驗全部歷史。 2026-11-21 補收 Aion Instruct、Ideogram 4.6 與 SenseNova-Loop-9B，另補 GPT-Live-1.1、Genie 4 的 API 事件與 Hy4 權重發布；未重新查驗全部歷史。 2026-11-22 增補 Inkling 2 Mini、WeMM-Video 四款、WeVisForensics 研究套件及 LongCat-Video-Avatar 1.6，補記 Inkling 2 Small 權重已開放；不代表全部歷史已重驗。 2026-11-23 補收 Macaron-V1.1、Baseten 兩款決策模型與 Reson8 兩款語音轉寫模型；區分模型首發、權重發布及地區 API 上架，不代表全部歷史已重驗。 2026-11-24 增補 GLM-5.4、LingSante 兩款醫療模型、Ling-3.2-flash、Ming 語音合成、Sarvam 新 checkpoint 、WePocketModel 兩款與 WeMM-Ecom 五款；既有 GPT-6.2 Sol 補 Chat 分頁推出事件，並未重驗全部歷史。 2026-11-25 增補 Hy-MT3 三款翻譯模型與 SenseNova-U1.6 影像模型，並補既有 ERNIE 5.5 Flash Preview 的權重開放；不代表全部歷史已重驗。 2026-11-26 增補 MAGI-2 旗艦、8 月研究預覽及 Ternary Bonsai 2.5 27B；區分權重、託管 API 與不同模型版本，未重驗全部歷史。 2026-11-27 新增阿里雲 decision-model 的區域上架，補正 Qwen4-Max-Preview 的退場與轉送；Agent 頁另補 Jules 與 Antigravity CLI 遷移，不代表全史已重驗。 2026-11-28 補收 Niji 8 與 Ming-Image-0.2-Design；區分網頁／Discord 與開放權重，未重驗全部歷史。 2026-11-29 補收 GigaChat 4 兩款權重、NVIDIA Nemotron-Labs 影像研究模型及 Ling-3.2-air；另補兩個 Agent 的里程碑，不代表全史已重驗。 2026-11-30 補收 MemTensor 的 MemT-1.0 三款開放權重模型，區分 10/20 首發及 Pro 11/23 美國東部時間發布；未重驗全部歷史。 2026-12-01 補收 NVIDIA Nemotron 3.5 文件解析及檢索系列五款，區分官方權重發布日與系列公告，未重驗全部歷史。 2026-12-02 補收 IBM 文件系列、Mistral Clipstral 與 Ai2 Olmicro Base 共十個公開權重，採 11/30 原廠公告日期；不代表全史重驗。 2026-12-03 補收 Amazon Ergo-1.0；另記 Kiro Crew 與 dots 的產品事件，不代表全史重驗。 2026-12-04 補收兩款 Gemini 4 Live 語音模型、Step 5 正式版與 Solar Mini 4.5，另補 Argon 預定轉送與 Antigravity 語音事件；不代表全史重驗。 同日補錄六筆豆包／Seed 通用模型歷史；Seed1.5-VL 與 Seed1.6 已在底稿，保留不重複計入。 2026-12-05 補收 MiniMax M4 與 Ai2 的 Molmo 3、MolmoWeb 2、DR Tulu 2 正式發布權重；未重驗全部歷史。 2026-12-06 補收 Qwen4-35B-A3B 與 SOV-Omni-1-Mini 的開放權重，並非全史重驗。 2026-12-07 僅補正 Qwen4-35B-A3B 的參數口徑及 SOV-Omni-1-Mini 的語音語言範圍。 2026-12-08 補收 MedGemma 2 兩款、Qwen3.5 小型系列四款及 Gemma 4 12B；採原廠發布日期，未重驗全部歷史。 2026-12-08 第二批依原廠發布紀錄補齊六家模型家族的 61 筆歷史節點；保留原有系列節點，未把量化檔、同款 Base 與工具當作新模型。",
   "additions": [
     {
       "vendor": "DeepSeek",
@@ -2099,6 +2099,738 @@
       "sources": [
         "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
         "https://huggingface.co/google/medgemma-2-26B-A4B-it"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen2.5-0.5B",
+      "date": "2024-09-19",
+      "category": "通用／文字語言模型",
+      "tags": "OW",
+      "note": "Qwen2.5 首發的 0.5B 稠密文字模型，分列原廠 Instruct 權重；不另計 Base 或量化版本。權重採 Apache 2.0。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen2.5/",
+        "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen2.5-1.5B",
+      "date": "2024-09-19",
+      "category": "通用／文字語言模型",
+      "tags": "OW",
+      "note": "Qwen2.5 首發的 1.5B 稠密文字模型，分列原廠 Instruct 權重；不另計 Base 或量化版本。權重採 Apache 2.0。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen2.5/",
+        "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen2.5-3B",
+      "date": "2024-09-19",
+      "category": "通用／文字語言模型",
+      "tags": "OW",
+      "note": "Qwen2.5 首發的 3B 稠密文字模型，分列原廠 Instruct 權重；不另計 Base 或量化版本。此尺寸採 Qwen Research License，非 Apache 2.0。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen2.5/",
+        "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen2.5-7B",
+      "date": "2024-09-19",
+      "category": "通用／文字語言模型",
+      "tags": "OW",
+      "note": "Qwen2.5 首發的 7B 稠密文字模型，分列原廠 Instruct 權重；不另計 Base 或量化版本。權重採 Apache 2.0。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen2.5/",
+        "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen2.5-14B",
+      "date": "2024-09-19",
+      "category": "通用／文字語言模型",
+      "tags": "OW",
+      "note": "Qwen2.5 首發的 14B 稠密文字模型，分列原廠 Instruct 權重；不另計 Base 或量化版本。權重採 Apache 2.0。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen2.5/",
+        "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen2.5-32B",
+      "date": "2024-09-19",
+      "category": "通用／文字語言模型",
+      "tags": "OW",
+      "note": "Qwen2.5 首發的 32B 稠密文字模型，分列原廠 Instruct 權重；不另計 Base 或量化版本。權重採 Apache 2.0。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen2.5/",
+        "https://huggingface.co/Qwen/Qwen2.5-32B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen2.5-72B",
+      "date": "2024-09-19",
+      "category": "通用／文字語言模型",
+      "tags": "OW",
+      "note": "Qwen2.5 首發的 72B 稠密文字模型，分列原廠 Instruct 權重；不另計 Base 或量化版本。此尺寸採 Qwen 自訂授權，非 Apache 2.0。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen2.5/",
+        "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-0.6B",
+      "date": "2025-04-29",
+      "category": "通用／文字推理",
+      "tags": "R/OW",
+      "note": "Qwen3 首發的0.6B 稠密模型，支援思考與非思考模式。原廠權重為 Apache 2.0；僅記首發 checkpoint，不把後續量化檔當升代。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen3/",
+        "https://huggingface.co/Qwen/Qwen3-0.6B"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-1.7B",
+      "date": "2025-04-29",
+      "category": "通用／文字推理",
+      "tags": "R/OW",
+      "note": "Qwen3 首發的1.7B 稠密模型，支援思考與非思考模式。原廠權重為 Apache 2.0；僅記首發 checkpoint，不把後續量化檔當升代。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen3/",
+        "https://huggingface.co/Qwen/Qwen3-1.7B"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-4B",
+      "date": "2025-04-29",
+      "category": "通用／文字推理",
+      "tags": "R/OW",
+      "note": "Qwen3 首發的4B 稠密模型，支援思考與非思考模式。原廠權重為 Apache 2.0；僅記首發 checkpoint，不把後續量化檔當升代。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen3/",
+        "https://huggingface.co/Qwen/Qwen3-4B"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-8B",
+      "date": "2025-04-29",
+      "category": "通用／文字推理",
+      "tags": "R/OW",
+      "note": "Qwen3 首發的8B 稠密模型，支援思考與非思考模式。原廠權重為 Apache 2.0；僅記首發 checkpoint，不把後續量化檔當升代。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen3/",
+        "https://huggingface.co/Qwen/Qwen3-8B"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-14B",
+      "date": "2025-04-29",
+      "category": "通用／文字推理",
+      "tags": "R/OW",
+      "note": "Qwen3 首發的14B 稠密模型，支援思考與非思考模式。原廠權重為 Apache 2.0；僅記首發 checkpoint，不把後續量化檔當升代。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen3/",
+        "https://huggingface.co/Qwen/Qwen3-14B"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-32B",
+      "date": "2025-04-29",
+      "category": "通用／文字推理",
+      "tags": "R/OW",
+      "note": "Qwen3 首發的32B 稠密模型，支援思考與非思考模式。原廠權重為 Apache 2.0；僅記首發 checkpoint，不把後續量化檔當升代。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen3/",
+        "https://huggingface.co/Qwen/Qwen3-32B"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-30B-A3B",
+      "date": "2025-04-29",
+      "category": "通用／文字推理",
+      "tags": "R/OW",
+      "note": "Qwen3 首發的混合專家（30B 總參數、3B 啟用）模型，支援思考與非思考模式。原廠權重為 Apache 2.0；僅記首發 checkpoint，不把後續量化檔當升代。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen3/",
+        "https://huggingface.co/Qwen/Qwen3-30B-A3B"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-235B-A22B",
+      "date": "2025-04-29",
+      "category": "通用／文字推理",
+      "tags": "R/OW",
+      "note": "Qwen3 首發的混合專家（235B 總參數、22B 啟用）模型，支援思考與非思考模式。原廠權重為 Apache 2.0；僅記首發 checkpoint，不把後續量化檔當升代。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen3/",
+        "https://huggingface.co/Qwen/Qwen3-235B-A22B"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-Embedding-0.6B",
+      "date": "2025-06-05",
+      "category": "Embedding／文字向量檢索",
+      "tags": "EMBED/OW",
+      "note": "Qwen3 檢索支線的 0.6B 模型，將文字轉成檢索向量；不作為聊天生成模型。Apache 2.0 權重。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen3-embedding/",
+        "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-Embedding-4B",
+      "date": "2025-06-05",
+      "category": "Embedding／文字向量檢索",
+      "tags": "EMBED/OW",
+      "note": "Qwen3 檢索支線的 4B 模型，將文字轉成檢索向量；不作為聊天生成模型。Apache 2.0 權重。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen3-embedding/",
+        "https://huggingface.co/Qwen/Qwen3-Embedding-4B"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-Embedding-8B",
+      "date": "2025-06-05",
+      "category": "Embedding／文字向量檢索",
+      "tags": "EMBED/OW",
+      "note": "Qwen3 檢索支線的 8B 模型，將文字轉成檢索向量；不作為聊天生成模型。Apache 2.0 權重。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen3-embedding/",
+        "https://huggingface.co/Qwen/Qwen3-Embedding-8B"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-Reranker-0.6B",
+      "date": "2025-06-05",
+      "category": "Rerank／檢索重排序",
+      "tags": "RERANK/OW",
+      "note": "Qwen3 檢索支線的 0.6B 模型，以查詢與候選文字成對評分，供搜尋重排序；不作為聊天生成模型。Apache 2.0 權重。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen3-embedding/",
+        "https://huggingface.co/Qwen/Qwen3-Reranker-0.6B"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-Reranker-4B",
+      "date": "2025-06-05",
+      "category": "Rerank／檢索重排序",
+      "tags": "RERANK/OW",
+      "note": "Qwen3 檢索支線的 4B 模型，以查詢與候選文字成對評分，供搜尋重排序；不作為聊天生成模型。Apache 2.0 權重。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen3-embedding/",
+        "https://huggingface.co/Qwen/Qwen3-Reranker-4B"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-Reranker-8B",
+      "date": "2025-06-05",
+      "category": "Rerank／檢索重排序",
+      "tags": "RERANK/OW",
+      "note": "Qwen3 檢索支線的 8B 模型，以查詢與候選文字成對評分，供搜尋重排序；不作為聊天生成模型。Apache 2.0 權重。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen3-embedding/",
+        "https://huggingface.co/Qwen/Qwen3-Reranker-8B"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-Coder-480B-A35B-Instruct",
+      "date": "2025-07-22",
+      "category": "程式／Agent",
+      "tags": "A/OW",
+      "note": "Qwen3-Coder 首發模型，480B 總參數、35B 啟用的混合專家，專長是寫程式與工具流程。原廠權重採 Apache 2.0；Qwen Code 是工具，不是同一項。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen3-coder/",
+        "https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemma 2 2B",
+      "date": "2024-07-31",
+      "category": "通用／文字語言模型",
+      "tags": "OW",
+      "note": "Gemma 2 的 2B 文字模型；連結為 Google 官方指令版，權重適用 Gemma 使用條款。",
+      "sources": [
+        "https://developers.googleblog.com/en/smaller-safer-more-transparent-advancing-responsible-ai-with-gemma/",
+        "https://huggingface.co/google/gemma-2-2b-it"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemma 2 9B",
+      "date": "2024-06-27",
+      "category": "通用／文字語言模型",
+      "tags": "OW",
+      "note": "Gemma 2 的 9B 文字模型；連結為 Google 官方指令版，權重適用 Gemma 使用條款。",
+      "sources": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/google-gemma-2/",
+        "https://huggingface.co/google/gemma-2-9b-it"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemma 2 27B",
+      "date": "2024-06-27",
+      "category": "通用／文字語言模型",
+      "tags": "OW",
+      "note": "Gemma 2 的 27B 文字模型；連結為 Google 官方指令版，權重適用 Gemma 使用條款。",
+      "sources": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/google-gemma-2/",
+        "https://huggingface.co/google/gemma-2-27b-it"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemma 3 1B",
+      "date": "2025-03-12",
+      "category": "通用／文字語言模型",
+      "tags": "OW",
+      "note": "Gemma 3 首發的 1B 指令版，僅文字輸入，輸出文字。適用 Gemma 使用條款；與既有系列首發紀錄是不同粒度。",
+      "sources": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/",
+        "https://huggingface.co/google/gemma-3-1b-it"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemma 3 4B",
+      "date": "2025-03-12",
+      "category": "通用／多模態語言模型",
+      "tags": "MM/OW",
+      "note": "Gemma 3 首發的 4B 指令版，支援圖像與文字輸入，輸出文字。適用 Gemma 使用條款；與既有系列首發紀錄是不同粒度。",
+      "sources": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/",
+        "https://huggingface.co/google/gemma-3-4b-it"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemma 3 12B",
+      "date": "2025-03-12",
+      "category": "通用／多模態語言模型",
+      "tags": "MM/OW",
+      "note": "Gemma 3 首發的 12B 指令版，支援圖像與文字輸入，輸出文字。適用 Gemma 使用條款；與既有系列首發紀錄是不同粒度。",
+      "sources": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/",
+        "https://huggingface.co/google/gemma-3-12b-it"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemma 3 27B",
+      "date": "2025-03-12",
+      "category": "通用／多模態語言模型",
+      "tags": "MM/OW",
+      "note": "Gemma 3 首發的 27B 指令版，支援圖像與文字輸入，輸出文字。適用 Gemma 使用條款；與既有系列首發紀錄是不同粒度。",
+      "sources": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/",
+        "https://huggingface.co/google/gemma-3-27b-it"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemma 3n E2B",
+      "date": "2025-06-26",
+      "category": "通用／多模態語言模型",
+      "tags": "MM/OW",
+      "note": "Gemma 3n 的 E2B 裝置端版本，E 表有效參數而非檔案大小。正式版支援多模態輸入（含音訊）與文字輸出；適用 Gemma 使用條款。",
+      "sources": [
+        "https://developers.googleblog.com/en/introducing-gemma-3n-developer-guide/",
+        "https://huggingface.co/google/gemma-3n-E2B-it"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemma 3n E4B",
+      "date": "2025-06-26",
+      "category": "通用／多模態語言模型",
+      "tags": "MM/OW",
+      "note": "Gemma 3n 的 E4B 裝置端版本，E 表有效參數而非檔案大小。正式版支援多模態輸入（含音訊）與文字輸出；適用 Gemma 使用條款。",
+      "sources": [
+        "https://developers.googleblog.com/en/introducing-gemma-3n-developer-guide/",
+        "https://huggingface.co/google/gemma-3n-E4B-it"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemma 4 E2B",
+      "date": "2026-04-02",
+      "category": "通用／多模態語言模型",
+      "tags": "MM/OW",
+      "note": "Gemma 4 首批：有效 2B 的輕量款，支援原生音訊輸入。全系列支援多模態理解並輸出文字，Apache 2.0 權重可下載；不是 6 月新增的 12B。",
+      "sources": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/",
+        "https://huggingface.co/google/gemma-4-E2B-it"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemma 4 E4B",
+      "date": "2026-04-02",
+      "category": "通用／多模態語言模型",
+      "tags": "MM/OW",
+      "note": "Gemma 4 首批：有效 4B 的輕量款，支援原生音訊輸入。全系列支援多模態理解並輸出文字，Apache 2.0 權重可下載；不是 6 月新增的 12B。",
+      "sources": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/",
+        "https://huggingface.co/google/gemma-4-E4B-it"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemma 4 26B A4B",
+      "date": "2026-04-02",
+      "category": "通用／多模態語言模型",
+      "tags": "MM/OW",
+      "note": "Gemma 4 首批：26B 混合專家模型，約 4B 啟用。全系列支援多模態理解並輸出文字，Apache 2.0 權重可下載；不是 6 月新增的 12B。",
+      "sources": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/",
+        "https://huggingface.co/google/gemma-4-26B-A4B-it"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemma 4 31B",
+      "date": "2026-04-02",
+      "category": "通用／多模態語言模型",
+      "tags": "MM/OW",
+      "note": "Gemma 4 首批：31B 稠密模型。全系列支援多模態理解並輸出文字，Apache 2.0 權重可下載；不是 6 月新增的 12B。",
+      "sources": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/",
+        "https://huggingface.co/google/gemma-4-31B-it"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "TranslateGemma 4B",
+      "date": "2026-01-15",
+      "category": "翻譯／多模態文字翻譯",
+      "tags": "MT/MM/OW",
+      "note": "基於 Gemma 3 的 4B 翻譯專用模型，支援文字與圖片中的文字翻譯；原廠以 55 種語言評測，適用 Gemma 使用條款。",
+      "sources": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/translategemma/",
+        "https://huggingface.co/google/translategemma-4b-it"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "TranslateGemma 12B",
+      "date": "2026-01-15",
+      "category": "翻譯／多模態文字翻譯",
+      "tags": "MT/MM/OW",
+      "note": "基於 Gemma 3 的 12B 翻譯專用模型，支援文字與圖片中的文字翻譯；原廠以 55 種語言評測，適用 Gemma 使用條款。",
+      "sources": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/translategemma/",
+        "https://huggingface.co/google/translategemma-12b-it"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "TranslateGemma 27B",
+      "date": "2026-01-15",
+      "category": "翻譯／多模態文字翻譯",
+      "tags": "MT/MM/OW",
+      "note": "基於 Gemma 3 的 27B 翻譯專用模型，支援文字與圖片中的文字翻譯；原廠以 55 種語言評測，適用 Gemma 使用條款。",
+      "sources": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/translategemma/",
+        "https://huggingface.co/google/translategemma-27b-it"
+      ]
+    },
+    {
+      "vendor": "Meta",
+      "model": "Llama 3 8B",
+      "date": "2024-04-18",
+      "category": "通用／文字語言模型",
+      "tags": "OW",
+      "note": "Llama 3 的 8B 原廠指令版本，文字輸入與輸出。受對應版本的 Meta Llama Community License 約束，下載依官方取得條件。",
+      "sources": [
+        "https://ai.meta.com/blog/meta-llama-3/",
+        "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Meta",
+      "model": "Llama 3 70B",
+      "date": "2024-04-18",
+      "category": "通用／文字語言模型",
+      "tags": "OW",
+      "note": "Llama 3 的 70B 原廠指令版本，文字輸入與輸出。受對應版本的 Meta Llama Community License 約束，下載依官方取得條件。",
+      "sources": [
+        "https://ai.meta.com/blog/meta-llama-3/",
+        "https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Meta",
+      "model": "Llama 3.1 8B",
+      "date": "2024-07-23",
+      "category": "通用／文字語言模型",
+      "tags": "OW",
+      "note": "Llama 3.1 的 8B 原廠指令版本，文字輸入與輸出。受對應版本的 Meta Llama Community License 約束，下載依官方取得條件。",
+      "sources": [
+        "https://ai.meta.com/blog/meta-llama-3-1/",
+        "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Meta",
+      "model": "Llama 3.1 70B",
+      "date": "2024-07-23",
+      "category": "通用／文字語言模型",
+      "tags": "OW",
+      "note": "Llama 3.1 的 70B 原廠指令版本，文字輸入與輸出。受對應版本的 Meta Llama Community License 約束，下載依官方取得條件。",
+      "sources": [
+        "https://ai.meta.com/blog/meta-llama-3-1/",
+        "https://huggingface.co/meta-llama/Llama-3.1-70B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Meta",
+      "model": "Llama 3.1 405B",
+      "date": "2024-07-23",
+      "category": "通用／文字語言模型",
+      "tags": "OW",
+      "note": "Llama 3.1 的 405B 原廠指令版本，文字輸入與輸出。受對應版本的 Meta Llama Community License 約束，下載依官方取得條件。",
+      "sources": [
+        "https://ai.meta.com/blog/meta-llama-3-1/",
+        "https://huggingface.co/meta-llama/Llama-3.1-405B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Meta",
+      "model": "Llama 3.2 1B",
+      "date": "2024-09-25",
+      "category": "通用／文字語言模型",
+      "tags": "OW",
+      "note": "Llama 3.2 的 1B 原廠指令版本，文字輸入與輸出。受對應版本的 Meta Llama Community License 約束，下載依官方取得條件。",
+      "sources": [
+        "https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/",
+        "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Meta",
+      "model": "Llama 3.2 3B",
+      "date": "2024-09-25",
+      "category": "通用／文字語言模型",
+      "tags": "OW",
+      "note": "Llama 3.2 的 3B 原廠指令版本，文字輸入與輸出。受對應版本的 Meta Llama Community License 約束，下載依官方取得條件。",
+      "sources": [
+        "https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/",
+        "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Meta",
+      "model": "Llama 3.2 11B Vision",
+      "date": "2024-09-25",
+      "category": "通用／多模態語言模型",
+      "tags": "MM/OW",
+      "note": "Llama 3.2 的 11B 原廠指令版本，圖像與文字輸入、文字輸出。受對應版本的 Meta Llama Community License 約束，下載依官方取得條件。",
+      "sources": [
+        "https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/",
+        "https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct"
+      ]
+    },
+    {
+      "vendor": "Meta",
+      "model": "Llama 3.2 90B Vision",
+      "date": "2024-09-25",
+      "category": "通用／多模態語言模型",
+      "tags": "MM/OW",
+      "note": "Llama 3.2 的 90B 原廠指令版本，圖像與文字輸入、文字輸出。受對應版本的 Meta Llama Community License 約束，下載依官方取得條件。",
+      "sources": [
+        "https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/",
+        "https://huggingface.co/meta-llama/Llama-3.2-90B-Vision-Instruct"
+      ]
+    },
+    {
+      "vendor": "DeepSeek",
+      "model": "DeepSeek-R1-Zero",
+      "date": "2025-01-20",
+      "category": "通用／文字推理",
+      "tags": "R/OW",
+      "note": "以強化學習訓練的 R1 研究對照版本，不是同日的 R1 指令模型或蒸餾版；原廠發布權重。",
+      "sources": [
+        "https://api-docs.deepseek.com/news/news250120/",
+        "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero"
+      ]
+    },
+    {
+      "vendor": "DeepSeek",
+      "model": "DeepSeek-R1-Distill-Qwen-1.5B",
+      "date": "2025-01-20",
+      "category": "通用／文字推理",
+      "tags": "R/OW",
+      "note": "以 Qwen2.5 系列 為底、使用 R1 蒸餾資料訓練的 1.5B 稠密文字模型。不是將完整 R1 量化；使用時一併核對原廠卡與底模條款。",
+      "sources": [
+        "https://api-docs.deepseek.com/news/news250120/",
+        "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"
+      ]
+    },
+    {
+      "vendor": "DeepSeek",
+      "model": "DeepSeek-R1-Distill-Qwen-7B",
+      "date": "2025-01-20",
+      "category": "通用／文字推理",
+      "tags": "R/OW",
+      "note": "以 Qwen2.5 系列 為底、使用 R1 蒸餾資料訓練的 7B 稠密文字模型。不是將完整 R1 量化；使用時一併核對原廠卡與底模條款。",
+      "sources": [
+        "https://api-docs.deepseek.com/news/news250120/",
+        "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
+      ]
+    },
+    {
+      "vendor": "DeepSeek",
+      "model": "DeepSeek-R1-Distill-Qwen-14B",
+      "date": "2025-01-20",
+      "category": "通用／文字推理",
+      "tags": "R/OW",
+      "note": "以 Qwen2.5 系列 為底、使用 R1 蒸餾資料訓練的 14B 稠密文字模型。不是將完整 R1 量化；使用時一併核對原廠卡與底模條款。",
+      "sources": [
+        "https://api-docs.deepseek.com/news/news250120/",
+        "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B"
+      ]
+    },
+    {
+      "vendor": "DeepSeek",
+      "model": "DeepSeek-R1-Distill-Qwen-32B",
+      "date": "2025-01-20",
+      "category": "通用／文字推理",
+      "tags": "R/OW",
+      "note": "以 Qwen2.5 系列 為底、使用 R1 蒸餾資料訓練的 32B 稠密文字模型。不是將完整 R1 量化；使用時一併核對原廠卡與底模條款。",
+      "sources": [
+        "https://api-docs.deepseek.com/news/news250120/",
+        "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B"
+      ]
+    },
+    {
+      "vendor": "DeepSeek",
+      "model": "DeepSeek-R1-Distill-Llama-8B",
+      "date": "2025-01-20",
+      "category": "通用／文字推理",
+      "tags": "R/OW",
+      "note": "以 Llama 3.1 8B 為底、使用 R1 蒸餾資料訓練的 8B 稠密文字模型。不是將完整 R1 量化；使用時一併核對原廠卡與底模條款。",
+      "sources": [
+        "https://api-docs.deepseek.com/news/news250120/",
+        "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B"
+      ]
+    },
+    {
+      "vendor": "DeepSeek",
+      "model": "DeepSeek-R1-Distill-Llama-70B",
+      "date": "2025-01-20",
+      "category": "通用／文字推理",
+      "tags": "R/OW",
+      "note": "以 Llama 3.3 70B Instruct 為底、使用 R1 蒸餾資料訓練的 70B 稠密文字模型。不是將完整 R1 量化；使用時一併核對原廠卡與底模條款。",
+      "sources": [
+        "https://api-docs.deepseek.com/news/news250120/",
+        "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B"
+      ]
+    },
+    {
+      "vendor": "Microsoft",
+      "model": "Phi-4-mini-instruct",
+      "date": "2025-02-26",
+      "category": "通用／文字語言模型",
+      "tags": "OW",
+      "note": "Microsoft Phi-4 的 3.8B 文字指令版，著重較低資源部署；MIT 權重。",
+      "sources": [
+        "https://azure.microsoft.com/en-us/blog/empowering-innovation-the-next-generation-of-the-phi-family/",
+        "https://huggingface.co/microsoft/Phi-4-mini-instruct"
+      ]
+    },
+    {
+      "vendor": "Microsoft",
+      "model": "Phi-4-multimodal-instruct",
+      "date": "2025-02-26",
+      "category": "通用／多模態語言模型",
+      "tags": "MM/OW",
+      "note": "Microsoft 5.6B 多模態版本，支援文字、視覺及語音輸入，輸出文字；MIT 權重。",
+      "sources": [
+        "https://azure.microsoft.com/en-us/blog/empowering-innovation-the-next-generation-of-the-phi-family/",
+        "https://huggingface.co/microsoft/Phi-4-multimodal-instruct"
+      ]
+    },
+    {
+      "vendor": "Microsoft",
+      "model": "Phi-4-mini-reasoning",
+      "date": "2025-04-30",
+      "category": "通用／文字推理",
+      "tags": "R/OW",
+      "note": "3.8B 文字模型，主要針對數學推理強化，與同日既有資料中的 Phi-4-reasoning／plus 不同；MIT 權重。",
+      "sources": [
+        "https://azure.microsoft.com/en-us/blog/one-year-of-phi-small-language-models-making-big-leaps-in-ai/",
+        "https://huggingface.co/microsoft/Phi-4-mini-reasoning"
+      ]
+    },
+    {
+      "vendor": "Mistral AI",
+      "model": "Ministral 3 3B",
+      "date": "2025-12-02",
+      "category": "通用／多模態語言模型",
+      "tags": "MM/OW",
+      "note": "Ministral 3 的 3B 稠密版本，可處理圖像和文字，Apache 2.0。此節點以原廠 Instruct 為代表，未把每個後訓練版本重算。",
+      "sources": [
+        "https://docs.mistral.ai/resources/release-notes/2025-12-02-mistral-large-3-and-ministral-3-release",
+        "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512"
+      ]
+    },
+    {
+      "vendor": "Mistral AI",
+      "model": "Ministral 3 8B",
+      "date": "2025-12-02",
+      "category": "通用／多模態語言模型",
+      "tags": "MM/OW",
+      "note": "Ministral 3 的 8B 稠密版本，可處理圖像和文字，Apache 2.0。此節點以原廠 Instruct 為代表，未把每個後訓練版本重算。",
+      "sources": [
+        "https://docs.mistral.ai/resources/release-notes/2025-12-02-mistral-large-3-and-ministral-3-release",
+        "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512"
+      ]
+    },
+    {
+      "vendor": "Mistral AI",
+      "model": "Ministral 3 14B",
+      "date": "2025-12-02",
+      "category": "通用／多模態語言模型",
+      "tags": "MM/OW",
+      "note": "Ministral 3 的 14B 稠密版本，可處理圖像和文字，Apache 2.0。此節點以原廠 Instruct 為代表，未把每個後訓練版本重算。",
+      "sources": [
+        "https://docs.mistral.ai/resources/release-notes/2025-12-02-mistral-large-3-and-ministral-3-release",
+        "https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512"
+      ]
+    },
+    {
+      "vendor": "Mistral AI",
+      "model": "Mistral Small 3.2",
+      "date": "2025-06-20",
+      "category": "通用／多模態語言模型",
+      "tags": "MM/OW",
+      "note": "24B 多模態指令模型，6/20 開放 Apache 2.0 權重；原廠 API 於 6/23 開放。",
+      "sources": [
+        "https://docs.mistral.ai/resources/release-notes/2025-06-20-mistral-small-3-2-release",
+        "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506"
       ]
     }
   ]

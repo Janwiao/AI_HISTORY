@@ -240,3 +240,7 @@ GitHub Pages：https://janwiao.github.io/AI_HISTORY/
 ## 2026-12-08 自主資料增補
 
 補收 Google 醫療支線 MedGemma 2 兩款，以及先前已發布的 Qwen3.5 小型系列四款、Gemma 4 12B。共 380 個模型／版本節點、49 品牌，工具和目錄不變。詳見[本批查核](docs/UPDATE_2026-12-08.zh-TW.md)。
+
+## 2026-12-08 第二批：開放權重模型家族補錄
+
+依原廠發布日補 61 個歷史節點：Alibaba 22、Google 16、Meta 9、DeepSeek 7、Mistral AI 4、Microsoft 3。共 441 個模型／版本及系列里程碑、49 品牌；原有系列紀錄保留，不是 441 套不同權重。詳見[本批查核](docs/UPDATE_2026-12-08-bulk.zh-TW.md)。

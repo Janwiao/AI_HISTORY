@@ -14,9 +14,9 @@ test('Agent product stays separate, carries preview scope and safe source link',
 test('changed runtime and manifest URLs use fresh cache revisions',()=>{
  const page=read('index.html');
  assert.ok(page.includes('assets/data.js?v=20261204-catalog1'));
- assert.ok(page.includes('assets/brand-data.js?v=20261208-models1'));
- assert.ok(page.includes('assets/explorer.js?v=20261208-models1'));
- assert.ok(read('assets/explorer.js').includes('data/updates.json?v=20261208-models1'));
+ assert.ok(page.includes('assets/brand-data.js?v=20261208-bulk1'));
+ assert.ok(page.includes('assets/explorer.js?v=20261208-bulk1'));
+ assert.ok(read('assets/explorer.js').includes('data/updates.json?v=20261208-bulk1'));
 });
 
 

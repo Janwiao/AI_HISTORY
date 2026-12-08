@@ -46,10 +46,10 @@ test('UMD exposes the same small API in a browser without dependencies', () => {
   assert.equal(context.window.BrandEvolutionData.family({ vendor: 'OpenAI', model: 'GPT-4' }).id, 'gpt');
 });
 
-test('all 380 merged nodes are retained exactly once with no product injection', () => {
+test('all 441 merged nodes are retained exactly once with no product injection', () => {
   assert.equal(baseline().length, 208);
-  assert.equal(records.length, 380);
-  assert.equal(new Set(records.map(D.key)).size, 380);
+  assert.equal(records.length, 441);
+  assert.equal(new Set(records.map(D.key)).size, 441);
   const all = [];
   for (const vendor of new Set(records.map(row => row.vendor))) {
     const lanes = B.group(records, vendor);
@@ -214,4 +214,24 @@ test('new specialist models use distinct named brand lanes',()=>{
   assert.ok(row);
   assert.equal(B.family(row).id,id);
  }
+});
+
+test('bulk backfill puts distinct releases and specialist sizes into the expected lanes',()=>{
+  const checks=[
+    ['Alibaba','Qwen3-Embedding-0.6B','qwen-embedding','embedding'],
+    ['Alibaba','Qwen3-Reranker-8B','qwen-rerank','rerank'],
+    ['Alibaba','Qwen3-Coder-480B-A35B-Instruct','qwen-coder','coding'],
+    ['Google','TranslateGemma 12B','translate-gemma','translation'],
+    ['Google','Gemma 3n E2B','gemma','multimodal'],
+    ['Meta','Llama 3.2 90B Vision','llama','multimodal'],
+    ['DeepSeek','DeepSeek-R1-Distill-Qwen-1.5B','deepseek-r','reasoning'],
+    ['Mistral AI','Ministral 3 8B','ministral','multimodal'],
+    ['Microsoft','Phi-4-mini-reasoning','phi','reasoning']
+  ];
+  for(const [vendor,model,id,type] of checks){
+    const [row]=records.filter(r=>r.vendor===vendor && r.model===model);
+    assert.ok(row,model);assert.equal(B.family(row).id,id,model);
+    assert.ok(D.types(row).includes(type),model);
+    assert.equal(row.sources.length,2,model);
+  }
 });
