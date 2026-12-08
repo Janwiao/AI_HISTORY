@@ -5,62 +5,69 @@
 <meta name="theme-color" content="#0b1020"><meta name="description" content="找 Agent Skills 的規格、支援工具與官方技能來源。">
 <link rel="canonical" href="https://www.nori-labs.com/AI_HISTORY/skills.html">
 <title>Skills 技能目錄｜AI HISTORY</title>
-<link rel="stylesheet" href="./assets/catalog.css"><script defer src="./assets/catalog.js"></script>
+<link rel="stylesheet" href="./assets/catalog.css?v=20261208-wiki1"><script defer src="./assets/catalog.js?v=20261208-wiki1"></script>
 </head>
 <body>
 <a class="skip" href="#content">跳至內容</a>
 <header class="mast"><nav class="wrap nav" aria-label="主要導覽"><a class="logo" href="./">◈ AI HISTORY</a><div class="nav-links"><a href="./">模型史</a><a href="./agents.html">Agents &amp; Tools</a><a href="./skills.html" aria-current="page" class="active">Skills</a><a href="./saas.html">產業 SaaS</a><a href="./benchmarks.html">模型評測</a></div></nav></header>
 <main class="wrap" id="content">
 <section class="hero" aria-labelledby="page-title">
-<p class="eyebrow">01 / 可重用的工作流程</p><h1 id="page-title">Skills 技能目錄</h1><p>找 Agent Skills 的規格、支援工具與官方技能來源。</p>
+<p class="eyebrow">資源索引 / 可重用的工作流程</p><h1 id="page-title">Skills 技能目錄</h1><p>找 Agent Skills 的規格、支援工具與官方技能來源。</p>
 </section>
 <p class="notice">Skills 告訴助手如何做一類任務，不是模型，也不是一鍵通用的外掛。安裝前先確認平台支援、檔案授權、腳本和權限。</p>
 <p class="notice">官方文件列的專案目錄：Codex、Antigravity、GitHub Copilot CLI 都可讀 <code>.agents/skills/</code>；Claude Code 文件列 <code>.claude/skills/</code>。同一檔案格式不保證腳本或工具可跨平台使用，本站未逐項安裝實測。</p>
-<div class="controls" id="catalog-controls" hidden>
-<label>搜尋<input type="search" id="catalog-query" placeholder="名稱、廠商或用途"></label>
+<section class="catalog-filter" id="catalog-controls" aria-labelledby="catalog-filter-title" hidden>
+<div class="filter-heading"><h2 id="catalog-filter-title">篩選收錄</h2><button class="filter-reset" id="catalog-reset" type="button" disabled>清除篩選</button></div>
+<div class="controls">
+<label>搜尋<input type="search" id="catalog-query" placeholder="名稱、用途或標籤"></label>
 <label>分類<select id="catalog-category"><option value="all">全部</option><option value="standard">規格</option><option value="platform">平台支援</option><option value="catalog">官方目錄</option><option value="example">個別技能</option></select></label>
 </div>
+<div class="filter-tags" id="catalog-tag-panel" role="group" aria-labelledby="catalog-tag-label">
+<p id="catalog-tag-label">主題標籤 <span>可搭配搜尋與分類使用</span></p>
+<div class="tag-list" id="catalog-tags"></div>
+</div>
+</section>
 <p class="count" id="catalog-count" role="status">10 筆收錄</p>
-<p class="notice" id="catalog-empty" hidden>沒有符合的項目，試試其他關鍵字或切回「全部」。</p>
+<p class="notice" id="catalog-empty" hidden>沒有符合的項目。請換個關鍵字，或清除篩選再試一次。</p>
 <section class="grid" aria-label="收錄清單"><article class="entry" id="agent-skills-spec" data-category="standard" aria-labelledby="agent-skills-spec-title">
-<p class="entry-kicker">規格 · Agent Skills</p><h2 id="agent-skills-spec-title">Agent Skills 規格</h2>
+<p class="entry-kicker">規格 · Agent Skills</p><h2 id="agent-skills-spec-title">Agent Skills 規格</h2><div class="tag-list entry-tags" aria-label="主題標籤"><span class="tag-chip" data-tag="skill-md">SKILL.md</span><span class="tag-chip" data-tag="open-spec">開放規格</span></div>
 <p>可重用的工作流程。標準以 SKILL.md 描述任務與使用情境，可另放參考檔和腳本。</p><div class="entry-meta"><span>開放規格</span><time datetime="2026-12-04">查核 2026-12-04</time></div>
 <a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">官方資料 ↗</a></article>
 <article class="entry" id="codex-skills" data-category="platform" aria-labelledby="codex-skills-title">
-<p class="entry-kicker">平台支援 · OpenAI</p><h2 id="codex-skills-title">Codex Skills</h2>
+<p class="entry-kicker">平台支援 · OpenAI</p><h2 id="codex-skills-title">Codex Skills</h2><div class="tag-list entry-tags" aria-label="主題標籤"><span class="tag-chip" data-tag="codex">Codex</span><span class="tag-chip" data-tag="skill-md">SKILL.md</span></div>
 <p>將指令、參考資料與可選腳本打包，供 Codex 在適合的任務中使用。</p><div class="entry-meta"><span>Codex</span><time datetime="2026-12-04">查核 2026-12-04</time></div>
 <a href="https://developers.openai.com/codex/skills" target="_blank" rel="noopener noreferrer">官方資料 ↗</a></article>
 <article class="entry" id="claude-skills" data-category="platform" aria-labelledby="claude-skills-title">
-<p class="entry-kicker">平台支援 · Anthropic</p><h2 id="claude-skills-title">Claude Code Skills</h2>
+<p class="entry-kicker">平台支援 · Anthropic</p><h2 id="claude-skills-title">Claude Code Skills</h2><div class="tag-list entry-tags" aria-label="主題標籤"><span class="tag-chip" data-tag="claude-code">Claude Code</span><span class="tag-chip" data-tag="skill-md">SKILL.md</span></div>
 <p>可用來補上專案工作流程、領域知識或明確要求執行的步驟。</p><div class="entry-meta"><span>Claude Code</span><time datetime="2026-12-04">查核 2026-12-04</time></div>
 <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">官方資料 ↗</a></article>
 <article class="entry" id="github-copilot-skills" data-category="platform" aria-labelledby="github-copilot-skills-title">
-<p class="entry-kicker">平台支援 · GitHub</p><h2 id="github-copilot-skills-title">GitHub Copilot Agent Skills</h2>
+<p class="entry-kicker">平台支援 · GitHub</p><h2 id="github-copilot-skills-title">GitHub Copilot Agent Skills</h2><div class="tag-list entry-tags" aria-label="主題標籤"><span class="tag-chip" data-tag="copilot">GitHub Copilot</span><span class="tag-chip" data-tag="skill-md">SKILL.md</span></div>
 <p>在受支援的 Copilot 入口使用包含指令、腳本與資源的技能資料夾。</p><div class="entry-meta"><span>GitHub Copilot</span><time datetime="2026-12-04">查核 2026-12-04</time></div>
 <a href="https://docs.github.com/en/copilot/concepts/customizations/agent-skills" target="_blank" rel="noopener noreferrer">官方資料 ↗</a><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills" target="_blank" rel="noopener noreferrer">CLI 專案目錄 ↗</a></article>
 <article class="entry" id="antigravity-skills" data-category="platform" aria-labelledby="antigravity-skills-title">
-<p class="entry-kicker">平台支援 · Google</p><h2 id="antigravity-skills-title">Antigravity Skills</h2>
+<p class="entry-kicker">平台支援 · Google</p><h2 id="antigravity-skills-title">Antigravity Skills</h2><div class="tag-list entry-tags" aria-label="主題標籤"><span class="tag-chip" data-tag="antigravity">Antigravity</span><span class="tag-chip" data-tag="skill-md">SKILL.md</span></div>
 <p>用技能替工作區提供領域知識與工作流程。以各入口的官方文件為準，App 與 CLI 的個人搜尋路徑不完全相同。</p>
 <div class="entry-meta"><span>Antigravity</span><time datetime="2026-12-04">查核 2026-12-04</time></div>
 <a href="https://antigravity.google/docs/skills" target="_blank" rel="noopener noreferrer">官方資料 ↗</a></article>
 <article class="entry" id="openai-skills-catalog" data-category="catalog" aria-labelledby="openai-skills-catalog-title">
-<p class="entry-kicker">官方目錄 · OpenAI</p><h2 id="openai-skills-catalog-title">OpenAI Skills Catalog</h2>
+<p class="entry-kicker">官方目錄 · OpenAI</p><h2 id="openai-skills-catalog-title">OpenAI Skills Catalog</h2><div class="tag-list entry-tags" aria-label="主題標籤"><span class="tag-chip" data-tag="codex">Codex</span><span class="tag-chip" data-tag="official-catalog">原廠目錄</span></div>
 <p>Codex 的官方技能目錄。個別技能用途、相依條件和支援範圍以其說明為準。</p><div class="entry-meta"><span>Codex</span><time datetime="2026-12-04">查核 2026-12-04</time></div>
 <a href="https://github.com/openai/skills" target="_blank" rel="noopener noreferrer">官方資料 ↗</a></article>
 <article class="entry" id="anthropic-skills-catalog" data-category="catalog" aria-labelledby="anthropic-skills-catalog-title">
-<p class="entry-kicker">官方目錄 · Anthropic</p><h2 id="anthropic-skills-catalog-title">Anthropic 公開技能範例</h2>
+<p class="entry-kicker">官方目錄 · Anthropic</p><h2 id="anthropic-skills-catalog-title">Anthropic 公開技能範例</h2><div class="tag-list entry-tags" aria-label="主題標籤"><span class="tag-chip" data-tag="claude-code">Claude Code</span><span class="tag-chip" data-tag="official-catalog">原廠目錄</span></div>
 <p>官方範例涵蓋文件、簡報、試算表與技能編寫；個別授權以原始目錄為準。</p><div class="entry-meta"><span>Claude 生態</span><time datetime="2026-12-04">查核 2026-12-04</time></div>
 <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener noreferrer">官方資料 ↗</a></article>
 <article class="entry" id="anthropic-pdf" data-category="example" aria-labelledby="anthropic-pdf-title">
-<p class="entry-kicker">個別技能 · Anthropic</p><h2 id="anthropic-pdf-title">PDF</h2>
+<p class="entry-kicker">個別技能 · Anthropic</p><h2 id="anthropic-pdf-title">PDF</h2><div class="tag-list entry-tags" aria-label="主題標籤"><span class="tag-chip" data-tag="skill-md">SKILL.md</span><span class="tag-chip" data-tag="document">文件處理</span><span class="tag-chip" data-tag="pdf">PDF</span></div>
 <p>讀取、擷取與整理 PDF，亦可協助合併、拆分或建立文件。</p><div class="entry-meta"><span>原廠技能範例</span><time datetime="2026-12-04">查核 2026-12-04</time></div>
 <a href="https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md" target="_blank" rel="noopener noreferrer">官方 SKILL.md ↗</a></article>
 <article class="entry" id="anthropic-xlsx" data-category="example" aria-labelledby="anthropic-xlsx-title">
-<p class="entry-kicker">個別技能 · Anthropic</p><h2 id="anthropic-xlsx-title">XLSX</h2>
+<p class="entry-kicker">個別技能 · Anthropic</p><h2 id="anthropic-xlsx-title">XLSX</h2><div class="tag-list entry-tags" aria-label="主題標籤"><span class="tag-chip" data-tag="skill-md">SKILL.md</span><span class="tag-chip" data-tag="document">文件處理</span><span class="tag-chip" data-tag="xlsx">XLSX</span></div>
 <p>讀寫試算表、整理表格、建立公式與輸出活頁簿。</p><div class="entry-meta"><span>原廠技能範例</span><time datetime="2026-12-04">查核 2026-12-04</time></div>
 <a href="https://raw.githubusercontent.com/anthropics/skills/main/skills/xlsx/SKILL.md" target="_blank" rel="noopener noreferrer">官方 SKILL.md ↗</a></article>
 <article class="entry" id="anthropic-skill-creator" data-category="example" aria-labelledby="anthropic-skill-creator-title">
-<p class="entry-kicker">個別技能 · Anthropic</p><h2 id="anthropic-skill-creator-title">Skill Creator</h2>
+<p class="entry-kicker">個別技能 · Anthropic</p><h2 id="anthropic-skill-creator-title">Skill Creator</h2><div class="tag-list entry-tags" aria-label="主題標籤"><span class="tag-chip" data-tag="skill-md">SKILL.md</span><span class="tag-chip" data-tag="skill-authoring">技能編寫</span></div>
 <p>撰寫或改進技能，並用代表性任務測試和評估觸發條件。</p><div class="entry-meta"><span>原廠技能範例</span><time datetime="2026-12-04">查核 2026-12-04</time></div>
 <a href="https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md" target="_blank" rel="noopener noreferrer">官方 SKILL.md ↗</a></article>
 </section>

@@ -5,54 +5,62 @@
 <meta name="theme-color" content="#0b1020"><meta name="description" content="收錄 AI 模型與 Agent 的評測網站，依綜合能力、程式開發、真人偏好和長任務比較。">
 <link rel="canonical" href="https://www.nori-labs.com/AI_HISTORY/benchmarks.html">
 <title>模型評測｜AI HISTORY</title>
-<link rel="stylesheet" href="./assets/catalog.css"><script defer src="./assets/catalog.js"></script>
+<link rel="stylesheet" href="./assets/catalog.css?v=20261208-wiki1"><script defer src="./assets/catalog.js?v=20261208-wiki1"></script>
 </head>
 <body>
 <a class="skip" href="#content">跳至內容</a>
 <header class="mast"><nav class="wrap nav" aria-label="主要導覽"><a class="logo" href="./">◈ AI HISTORY</a><div class="nav-links"><a href="./">模型史</a><a href="./agents.html">Agents &amp; Tools</a><a href="./skills.html">Skills</a><a href="./saas.html">產業 SaaS</a><a href="./benchmarks.html" aria-current="page" class="active">模型評測</a></div></nav></header>
 <main class="wrap" id="content">
 <section class="hero" aria-labelledby="page-title">
-<p class="eyebrow">模型與 Agent 評測</p><h1 id="page-title">模型評測</h1><p>按用途找原始榜單，先看它測什麼，再比較分數。</p>
+<p class="eyebrow">資源索引 / 榜單與方法</p><h1 id="page-title">模型評測</h1><p>按用途找原始榜單，先看它測什麼，再比較分數。</p>
 </section>
 <p class="notice">本站收錄評測入口與方法，不轉載即時名次，也不把不同測試的分數合成一張榜。比較時請核對測試版本與日期、模型版本、推理強度和搭配的工具。</p>
-<div class="controls" id="catalog-controls" hidden>
-<label>搜尋<input type="search" id="catalog-query" placeholder="名稱、用途或工具"></label>
+<section class="catalog-filter" id="catalog-controls" aria-labelledby="catalog-filter-title" hidden>
+<div class="filter-heading"><h2 id="catalog-filter-title">篩選收錄</h2><button class="filter-reset" id="catalog-reset" type="button" disabled>清除篩選</button></div>
+<div class="controls">
+<label>搜尋<input type="search" id="catalog-query" placeholder="名稱、用途或標籤"></label>
 <label>分類<select id="catalog-category"><option value="all">全部</option><option value="general">綜合能力與成本</option><option value="coding">程式開發與工具執行</option><option value="preference">真人偏好</option><option value="autonomy">長任務與自主性</option></select></label>
 </div>
+<div class="filter-tags" id="catalog-tag-panel" role="group" aria-labelledby="catalog-tag-label">
+<p id="catalog-tag-label">主題標籤 <span>可搭配搜尋與分類使用</span></p>
+<div class="tag-list" id="catalog-tags"></div>
+</div>
+</section>
 <p class="count" id="catalog-count" role="status">5 筆收錄</p>
-<p class="notice" id="catalog-empty" hidden>沒有符合的項目，試試其他關鍵字或切回「全部」。</p>
+<p class="notice" id="catalog-empty" hidden>沒有符合的項目。請換個關鍵字，或清除篩選再試一次。</p>
 <section class="grid" aria-label="收錄清單">
 <article class="entry" id="artificial-analysis" data-category="general" aria-labelledby="artificial-analysis-title">
-<p class="entry-kicker">綜合能力與成本</p><h2 id="artificial-analysis-title">Artificial Analysis</h2>
+<p class="entry-kicker">綜合能力與成本</p><h2 id="artificial-analysis-title">Artificial Analysis</h2><div class="tag-list entry-tags" aria-label="主題標籤"><span class="tag-chip" data-tag="capability">模型能力</span><span class="tag-chip" data-tag="speed-cost">速度與價格</span></div>
 <p>跨模型比較綜合能力、分項測試、速度與價格。先看和用途相關的分項，再看總分。</p><p><strong>解讀提醒：</strong>總分依測試題目與權重而定；API 版本成績不能直接當成同名地端量化版的表現。</p>
 <div class="entry-meta"><time datetime="2026-12-08">查核 2026-12-08</time></div>
 <a href="https://artificialanalysis.ai/models" target="_blank" rel="noopener noreferrer">原站 ↗</a> · <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" target="_blank" rel="noopener noreferrer">評測方法與資料 ↗</a>
 </article>
 <article class="entry" id="terminal-bench" data-category="coding" aria-labelledby="terminal-bench-title">
-<p class="entry-kicker">程式開發與工具執行</p><h2 id="terminal-bench-title">Terminal-Bench</h2>
+<p class="entry-kicker">程式開發與工具執行</p><h2 id="terminal-bench-title">Terminal-Bench</h2><div class="tag-list entry-tags" aria-label="主題標籤"><span class="tag-chip" data-tag="agent-test">Agent 評測</span><span class="tag-chip" data-tag="code">程式與工具</span><span class="tag-chip" data-tag="terminal">終端機任務</span></div>
 <p>用可驗收的終端機任務比較模型搭配 Agent 的完成率，例如 Codex 或 Claude Code。</p><p><strong>解讀提醒：</strong>核對測試版本、Agent、推理強度與誤差範圍；不同工具的分數比的是整套組合。</p>
 <div class="entry-meta"><time datetime="2026-12-08">查核 2026-12-08</time></div>
 <a href="https://www.tbench.ai/?version=4.1" target="_blank" rel="noopener noreferrer">原站 ↗</a> · <a href="https://www.tbench.ai/news/terminal-bench-4-1" target="_blank" rel="noopener noreferrer">評測方法與資料 ↗</a>
 </article>
 <article class="entry" id="swe-bench-pro" data-category="coding" aria-labelledby="swe-bench-pro-title">
-<p class="entry-kicker">程式開發與工具執行</p><h2 id="swe-bench-pro-title">SWE-Bench Pro V2</h2>
+<p class="entry-kicker">程式開發與工具執行</p><h2 id="swe-bench-pro-title">SWE-Bench Pro V2</h2><div class="tag-list entry-tags" aria-label="主題標籤"><span class="tag-chip" data-tag="agent-test">Agent 評測</span><span class="tag-chip" data-tag="code">程式與工具</span><span class="tag-chip" data-tag="repository">跨檔修正</span></div>
 <p>讓 Agent 在既有開源專案中處理軟體工程任務，依測試驗收，適合參考跨檔修正能力。</p><p><strong>解讀提醒：</strong>V2 採固定評測規則。不要把 Pro V2、舊版 Pro 和 SWE-bench Verified 的分數直接混比。</p>
 <div class="entry-meta"><time datetime="2026-12-08">查核 2026-12-08</time></div>
 <a href="https://labs.scale.com/leaderboard/swe_bench_pro_public_v2" target="_blank" rel="noopener noreferrer">原站 ↗</a> · <a href="https://github.com/scaleapi/SWE-bench_Pro-os" target="_blank" rel="noopener noreferrer">評測方法與資料 ↗</a>
 </article>
 <article class="entry" id="arena" data-category="preference" aria-labelledby="arena-title">
-<p class="entry-kicker">真人偏好</p><h2 id="arena-title">Arena（原 LMArena）</h2>
+<p class="entry-kicker">真人偏好</p><h2 id="arena-title">Arena（原 LMArena）</h2><div class="tag-list entry-tags" aria-label="主題標籤"><span class="tag-chip" data-tag="human">真人投票</span><span class="tag-chip" data-tag="web-ui">網頁介面</span></div>
 <p>真人比較並投票，可依文字、介面成品等面向看偏好。要比較網頁呈現，可看 WebDev 子榜。</p><p><strong>解讀提醒：</strong>偏好不是正確率；票數與名次區間也要一起看。網頁好看不代表程式容易維護。</p>
 <div class="entry-meta"><time datetime="2026-12-08">查核 2026-12-08</time></div>
 <a href="https://arena.ai/leaderboard" target="_blank" rel="noopener noreferrer">原站 ↗</a> · <a href="https://arena.ai/blog/arena-rank" target="_blank" rel="noopener noreferrer">評測方法與資料 ↗</a> · <a href="https://arena.ai/leaderboard/code/webdev" target="_blank" rel="noopener noreferrer">WebDev 子榜 ↗</a>
 </article>
 <article class="entry" id="metr" data-category="autonomy" aria-labelledby="metr-title">
-<p class="entry-kicker">長任務與自主性</p><h2 id="metr-title">METR Time Horizons</h2>
+<p class="entry-kicker">長任務與自主性</p><h2 id="metr-title">METR Time Horizons</h2><div class="tag-list entry-tags" aria-label="主題標籤"><span class="tag-chip" data-tag="agent-test">Agent 評測</span><span class="tag-chip" data-tag="long-task">長任務</span></div>
 <p>用專家完成同類任務所需的時間衡量難度，估計 AI Agent 在不同難度的任務達到指定成功率的情形。</p><p><strong>解讀提醒：</strong>不是 AI 能連續工作的時數，也不是對任意專案都能達到的成功率。</p>
 <div class="entry-meta"><time datetime="2026-12-08">查核 2026-12-08</time></div>
 <a href="https://metr.org/time-horizons/" target="_blank" rel="noopener noreferrer">原站 ↗</a> · <a href="https://metr.org/blog/2026-01-29-time-horizon-1-1/" target="_blank" rel="noopener noreferrer">評測方法與資料 ↗</a>
 </article>
 </section>
 </main>
+<footer class="wrap foot">AI HISTORY · 評測方法與原始來源</footer>
 </body>
 </html>

@@ -46,10 +46,10 @@ test('UMD exposes the same small API in a browser without dependencies', () => {
   assert.equal(context.window.BrandEvolutionData.family({ vendor: 'OpenAI', model: 'GPT-4' }).id, 'gpt');
 });
 
-test('all 441 merged nodes are retained exactly once with no product injection', () => {
+test('all 478 merged nodes are retained exactly once with no product injection', () => {
   assert.equal(baseline().length, 208);
-  assert.equal(records.length, 441);
-  assert.equal(new Set(records.map(D.key)).size, 441);
+  assert.equal(records.length, 478);
+  assert.equal(new Set(records.map(D.key)).size, 478);
   const all = [];
   for (const vendor of new Set(records.map(row => row.vendor))) {
     const lanes = B.group(records, vendor);
@@ -234,4 +234,28 @@ test('bulk backfill puts distinct releases and specialist sizes into the expecte
     assert.ok(D.types(row).includes(type),model);
     assert.equal(row.sources.length,2,model);
   }
+});
+
+test('specialist backfill keeps code generation, image inputs, and transcription distinct',()=>{
+  const checks=[
+    ['Qwen2.5-Coder-7B','qwen-coder','coding','2024-09-19'],
+    ['Qwen2.5-VL-32B','qwen-vl','multimodal','2025-03-24'],
+    ['Qwen3-VL-30B-A3B-Thinking','qwen-vl','reasoning','2025-10-04'],
+    ['Devstral 2','devstral','coding','2025-12-09'],
+    ['Pixtral 12B','pixtral','multimodal','2024-09-11'],
+    ['Codestral Embed','codestral-embed','embedding','2025-05-28'],
+    ['Voxtral Realtime','voxtral','voice','2026-02-04']
+  ];
+  for(const [model,lane,type,date] of checks){
+    const found=records.filter(x=>x.model===model);
+    assert.equal(found.length,1,model);
+    const [row]=found;
+    assert.equal(row.date,date);assert.equal(B.family(row).id,lane);
+    assert.ok(D.types(row).includes(type));assert.ok(row.sources.every(x=>new URL(x).protocol==='https:'));
+  }
+  const get=model=>records.find(x=>x.model===model);
+  assert.ok(!D.tags(get('Voxtral Mini Transcribe V2')).includes('OW'));
+  assert.ok(D.tags(get('Voxtral Realtime')).includes('OW'));
+  assert.ok(!D.types(get('Pixtral Large')).includes('image'));
+  assert.match(get('Voxtral TTS').note,/CC BY-NC/);
 });

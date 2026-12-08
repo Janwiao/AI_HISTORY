@@ -97,6 +97,11 @@
     ['Meta', [rule('muse-ember', 'Muse Ember', /^Muse Ember(?: \d+(?:\.\d+)*)?$/i), rule('llama', 'Llama', /^Llama \d+(?:\.\d+)*(?: [a-z\d]+)*$/i)]],
     ['Mistral AI', [
       rule('clipstral', 'Clipstral 多模態向量檢索', /^Mistral Multimodal Embed \(Clipstral\)$/i),
+      rule('devstral', 'Devstral 程式', /^Devstral(?: (?:Small|Medium))? \d+(?:\.\d+)*$/i),
+      rule('pixtral', 'Pixtral 視覺', /^Pixtral (?:\d+B|Large)$/i),
+      rule('voxtral', 'Voxtral 語音', /^Voxtral(?: [a-z\d.]+)+$/i),
+      rule('codestral-embed', 'Codestral Embed 程式碼向量', /^Codestral Embed$/i),
+      rule('codestral', 'Codestral 程式', /^Codestral (?:Mamba )?\d+B$/i),
       rule('ministral', 'Ministral', /^Ministral \d+(?:\.\d+)* \d+B$/i),
       rule('mistral', 'Mistral', /^Mistral (?:\d+B|Large|Medium|Small)(?: \d+(?:\.\d+)*)?(?: \(October 29\))?$/i),
       rule('mixtral', 'Mixtral', /^Mixtral \d+x\d+B$/i),
@@ -135,7 +140,7 @@
     rule('voice', '語音（依原始類別）', /語音|音訊|text.to.speech|speech|audio/i)
   ];
   const specializedIds = new Set([
-    'granite-embedding-vision', 'clipstral', 'mai-image', 'microsoft-decision', 'liquid-decision', 'scribe', 'gemini-decision', 'embedding-gemma', 'kanana-decide', 'gpt-cyber', 'gemini-omni', 'genie', 'grok-voice', 'glm-legal', 'cohere-rerank', 'gpt-live', 'openai-image', 'openai-voice', 'openai-embedding', 'gemini-tts',
+    'granite-embedding-vision', 'clipstral', 'voxtral', 'codestral-embed', 'mai-image', 'microsoft-decision', 'liquid-decision', 'scribe', 'gemini-decision', 'embedding-gemma', 'kanana-decide', 'gpt-cyber', 'gemini-omni', 'genie', 'grok-voice', 'glm-legal', 'cohere-rerank', 'gpt-live', 'openai-image', 'openai-voice', 'openai-embedding', 'gemini-tts',
     'gemini-live', 'google-image', 'qwen-image', 'qwen-translation', 'qwen-voice',
     'qwen-embedding', 'qwen-rerank', 'translate-gemma', 'cohere-translation', 'cohere-embedding'
   ]);

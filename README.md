@@ -244,3 +244,11 @@ GitHub Pages：https://janwiao.github.io/AI_HISTORY/
 ## 2026-12-08 第二批：開放權重模型家族補錄
 
 依原廠發布日補 61 個歷史節點：Alibaba 22、Google 16、Meta 9、DeepSeek 7、Mistral AI 4、Microsoft 3。共 441 個模型／版本及系列里程碑、49 品牌；原有系列紀錄保留，不是 441 套不同權重。詳見[本批查核](docs/UPDATE_2026-12-08-bulk.zh-TW.md)。
+
+## 2026-12-08 專用模型補錄
+
+補收 Qwen 的 Coder／VL 與 Mistral 的 Devstral、Codestral、Pixtral、Voxtral，共新增 37 筆；共 478 個時間軸節點、49 品牌。詳見[本批發布來源與例外](docs/UPDATE_2026-12-08-specialists.zh-TW.md)。
+
+## 2026-12-08 目錄介面
+
+Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 與 `assets/catalog.js`。條目標籤可點選，與關鍵字及分類取交集；選取條件保留於網址。模型時間軸不使用這套目錄篩選，維持原本操作及分享連結。

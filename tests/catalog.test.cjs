@@ -56,12 +56,15 @@ test('Catalogs are browsable without JS and filter by title and category with JS
 });
 
 test('Copilot and Doubao product cards are separate from model nodes', () => {
-  const dom = new JSDOM(read('agents.html'),{runScripts:'dangerously'});
+  const dom = new JSDOM(read('agents.html'),{runScripts:'outside-only'});
   try {
-    const d=dom.window.document;
-    d.querySelector('[data-f="assistant"]').click();
+    const w=dom.window,d=w.document;
+    w.eval(read('assets/catalog.js'));
+    const select=d.querySelector('#catalog-category');
+    const choose=kind=>{select.value=kind;select.dispatchEvent(new w.Event('change'));};
+    choose('assistant');
     assert.deepEqual([...d.querySelectorAll('.card:not([hidden])')].map(c=>c.id),['microsoft-copilot','doubao-app']);
-    d.querySelector('[data-f="coding"]').click();
+    choose('coding');
     assert.equal(d.getElementById('github-copilot').hidden,false);
     assert.equal(d.getElementById('microsoft-copilot').hidden,true);
     const rows=JSON.parse(read('data/updates.json')).additions;
@@ -80,4 +83,72 @@ test('Fusion is a milestone inside the existing GitHub Copilot card',()=>{
    assert.match(card.textContent,/Standard 每次任務只選一個模型/);
    assert.ok(card.querySelector('a[href^="https://blog.github.com/changelog/2026-10-28-"]'));
  }finally{dom.window.close();}
+});
+
+test('all directory pages share the stylesheet, script and visible static chips', () => {
+  for (const file of ['agents.html','skills.html','saas.html','benchmarks.html']) {
+    const dom = new JSDOM(read(file));
+    try {
+      const d=dom.window.document;
+      assert.ok(d.querySelector('link[href="./assets/catalog.css?v=20261208-wiki1"]'),file);
+      assert.ok(d.querySelector('script[src="./assets/catalog.js?v=20261208-wiki1"]'),file);
+      assert.equal(d.querySelectorAll('style,script:not([src])').length,0);
+      assert.equal(d.getElementById('catalog-controls').hidden,true);
+      for (const card of d.querySelectorAll('.entry')) {
+        assert.ok(card.id);
+        assert.ok(card.querySelector('.entry-tags span.tag-chip[data-tag]')?.textContent.trim(),card.id);
+        assert.equal(card.hidden,false);
+      }
+    } finally {dom.window.close();}
+  }
+});
+
+test('chips from the filter or record intersect with category and text, and restore from the URL', () => {
+  const scenarios = [
+    ['agents.html','mcp','coding','Claude Code','claude-code',['hermes-agent','claude-code']],
+    ['skills.html','document','example','XLSX','anthropic-xlsx',['anthropic-pdf','anthropic-xlsx']],
+    ['saas.html','built-in-ai','office','Notion','notion-ai',['canva-ai','shopify-sidekick','intuit-assist','microsoft-365-copilot','notion-ai']],
+    ['benchmarks.html','agent-test','coding','Terminal','terminal-bench',['terminal-bench','swe-bench-pro','metr']],
+  ];
+  for (const [file, key, kind, query, hit, tagMatches] of scenarios) {
+    const dom = new JSDOM(read(file), {runScripts:'outside-only', url:`https://example.test/AI_HISTORY/${file}?ref=share#${hit}`});
+    try {
+      const w=dom.window,d=w.document;
+      w.eval(read('assets/catalog.js'));
+      const queryInput=d.getElementById('catalog-query'), category=d.getElementById('catalog-category');
+      const filterTag=d.querySelector(`#catalog-tags [data-tag="${key}"]`);
+      const cardTag=d.querySelector(`#${hit} .entry-tags button[data-tag="${key}"]`);
+      const visible=()=>[...d.querySelectorAll('.entry:not([hidden])')].map(card=>card.id);
+      const total=visible().length;
+      assert.ok(cardTag);
+      cardTag.click();
+      assert.deepEqual(visible(),tagMatches);
+      assert.equal(cardTag.getAttribute('aria-pressed'),'true');
+      assert.equal(filterTag.getAttribute('aria-pressed'),'true');
+      assert.equal(new URL(w.location.href).searchParams.get('tag'),key);
+      category.value=kind;
+      category.dispatchEvent(new w.Event('change'));
+      queryInput.value=query;
+      queryInput.dispatchEvent(new w.Event('input'));
+      assert.deepEqual(visible(),[hit]);
+      assert.match(d.getElementById('catalog-count').textContent,/^1 \/ /);
+      const filtered=w.location.href;
+      d.getElementById('catalog-reset').click();
+      assert.equal(visible().length,total);
+      assert.equal(w.location.hash,`#${hit}`);
+      assert.equal(w.location.search,'?ref=share');
+      assert.equal(filterTag.getAttribute('aria-pressed'),'false');
+      w.history.replaceState(null,'',filtered);
+      w.dispatchEvent(new w.PopStateEvent('popstate'));
+      assert.deepEqual(visible(),[hit]);
+      assert.equal(filterTag.getAttribute('aria-pressed'),'true');
+      queryInput.value='';
+      queryInput.dispatchEvent(new w.Event('input'));
+      category.value='all';
+      category.dispatchEvent(new w.Event('change'));
+      filterTag.click();
+      assert.equal(filterTag.getAttribute('aria-pressed'),'false');
+      assert.equal(visible().length,total);
+    } finally {dom.window.close();}
+  }
 });

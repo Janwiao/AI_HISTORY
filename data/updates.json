@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "checkedAt": "2026-12-08",
   "baselinePath": "archive/2026-10-01-base.html",
-  "note": "以 2026-10-01 更新前的網站作為歷史底稿，新增節點採官方／原廠來源確認。語音、翻譯、Embedding、影像等支線會標示類別，避免與通用旗艦升代混淆。 2026-10-26 為本批增補查核日期，不代表全部歷史節點已重新查核。 2026-10-28 僅增補 Genie 4；查核日期不代表所有歷史資料均已重驗。 2026-10-29 增補 Gemini 4 Carbon 與兩款 GPT-Live-1.1 語音模型；不代表全部歷史資料已重驗。 2026-10-30 僅增補 GPT-6 Luna 的 10/29 ChatGPT 修訂，並於 Agent 頁更新 dots 簡訊 beta 事件。 2026-10-31 僅補 GLM 法律支線的後續 AutoClaw 可用公告，不增加模型數或推論名稱等同。 2026-11-03 增補 Rosalind Research 專用部署支線及 Argon 10/13 開放狀態，不代表全部歷史均已重驗。 2026-11-04 僅增補 LongCat-2.5 正式版及美團品牌；採 11/2 官方發布與 API 可用日，另註技術文章 11/1 日期，不代表全部歷史已重驗。 2026-11-05 增補 GPT-Image-2.6 Sunburst／Flare 兩款影像模型，並補 Cohere 四款模型的 11/4 OpenRouter 上架狀態；不代表全部歷史已重驗。 2026-11-06 增補 GPT-6 Cyber、Gemini Omni 1.2 Flash 與 Tencent Hy4；資安及影片模型獨立標示，有限存取與權重釋出計畫不等於全面開放；不代表全部歷史已重驗。 2026-11-07 增補 Kanana-2-v-decide、Inkling 2 Small，並補收 Kimi K3.1 Pro 與 SenseNova 6.8 Flash；公告、託管存取與權重釋出分開記錄，不代表全部歷史已重驗。 2026-11-08 補收 Mistral Large 4 的 10/6 公開預覽與 10/29 改良權重版本，以及 EmbeddingGemma 2；本批為歷史補漏，不是 11/8 新發布，也不代表全部歷史已重驗。 2026-11-09 補收 Arete-27B、Ampersand v0.1 與 Ripple-65B Preview；另於 Agent 頁記錄 Hermes Security plugin 及 Meta 專用模型推出事件，不把產品事件另計為模型，也不代表全部歷史已重驗。 2026-11-10 增補 11/9 發布的 Claude Fable 5.2／Mythos 5.2；相同底層模型以不同防護與存取版本分列，不代表兩組不同權重或全部歷史已重驗。 2026-11-11 增補 11/9 公告的 Seedream 5.5 與 Muse Ember 1.0，另補 Carbon 的 11/10 API GA 狀態；不代表全量歷史重驗。 2026-11-12 增補 Qwen4-Max-Preview、Gemini Decision 1 及 Scribe v3／v3 Live；預覽、決策分類與語音轉寫支線分開標示，不代表全量歷史重驗。 2026-11-13 增補 Gemini 4 Hydrogen，採 11/12 官方 GA 日期；產品分批推出與 API 可用範圍分開，不代表全量歷史重驗。 2026-11-14 補收 SOV-Transcribe-1，採 11/12 官方發布日；非串流語音轉寫與通用模型分開，不代表全量歷史重驗。 2026-11-15 補收 IBM LLMON 兩款實驗預覽及 Duo v1 的 1.0／1.2 版本；採官方模型發布日期，非全量歷史重驗。 2026-11-16 補收華為雲 openPangu-2.1-Pro（11/15 指定區域 MaaS 發布）及 Perplexity Decider v1.3／Flash v1.3（11/12 發布）；區分 API 與權重的存取證據，非全量歷史重驗。 2026-11-17 增補 Qwen4-Max 正式 API（11/16），補收 ERNIE 5.5 Flash Base／Preview 與 MiniMax H3-Image；區分託管存取、預訓練權重及後訓練權重預告，非全量歷史重驗。 2026-11-18 增補 GPT-6.2 Astra／Sol、Microsoft 的程式／影像／決策與 Liquid d1.2 支線；保留 MAI Image 2.7 的 10/27 編輯預覽及 11/17 Foundry 公開預覽，未重新查核全部歷史。 2026-11-19 新增 Gemini 4 Neon、Hy4 flash 與 DaisyRose-27B，並補既有 Genie 4 的 11/18 存取狀態；不代表全部歷史資料已重驗。 2026-11-20 補收 Sage-S2.1-Flash 與 Olala 三款已列官方 API 的模型；未重新查驗全部歷史。 2026-11-21 補收 Aion Instruct、Ideogram 4.6 與 SenseNova-Loop-9B，另補 GPT-Live-1.1、Genie 4 的 API 事件與 Hy4 權重發布；未重新查驗全部歷史。 2026-11-22 增補 Inkling 2 Mini、WeMM-Video 四款、WeVisForensics 研究套件及 LongCat-Video-Avatar 1.6，補記 Inkling 2 Small 權重已開放；不代表全部歷史已重驗。 2026-11-23 補收 Macaron-V1.1、Baseten 兩款決策模型與 Reson8 兩款語音轉寫模型；區分模型首發、權重發布及地區 API 上架，不代表全部歷史已重驗。 2026-11-24 增補 GLM-5.4、LingSante 兩款醫療模型、Ling-3.2-flash、Ming 語音合成、Sarvam 新 checkpoint 、WePocketModel 兩款與 WeMM-Ecom 五款；既有 GPT-6.2 Sol 補 Chat 分頁推出事件，並未重驗全部歷史。 2026-11-25 增補 Hy-MT3 三款翻譯模型與 SenseNova-U1.6 影像模型，並補既有 ERNIE 5.5 Flash Preview 的權重開放；不代表全部歷史已重驗。 2026-11-26 增補 MAGI-2 旗艦、8 月研究預覽及 Ternary Bonsai 2.5 27B；區分權重、託管 API 與不同模型版本，未重驗全部歷史。 2026-11-27 新增阿里雲 decision-model 的區域上架，補正 Qwen4-Max-Preview 的退場與轉送；Agent 頁另補 Jules 與 Antigravity CLI 遷移，不代表全史已重驗。 2026-11-28 補收 Niji 8 與 Ming-Image-0.2-Design；區分網頁／Discord 與開放權重，未重驗全部歷史。 2026-11-29 補收 GigaChat 4 兩款權重、NVIDIA Nemotron-Labs 影像研究模型及 Ling-3.2-air；另補兩個 Agent 的里程碑，不代表全史已重驗。 2026-11-30 補收 MemTensor 的 MemT-1.0 三款開放權重模型，區分 10/20 首發及 Pro 11/23 美國東部時間發布；未重驗全部歷史。 2026-12-01 補收 NVIDIA Nemotron 3.5 文件解析及檢索系列五款，區分官方權重發布日與系列公告，未重驗全部歷史。 2026-12-02 補收 IBM 文件系列、Mistral Clipstral 與 Ai2 Olmicro Base 共十個公開權重，採 11/30 原廠公告日期；不代表全史重驗。 2026-12-03 補收 Amazon Ergo-1.0；另記 Kiro Crew 與 dots 的產品事件，不代表全史重驗。 2026-12-04 補收兩款 Gemini 4 Live 語音模型、Step 5 正式版與 Solar Mini 4.5，另補 Argon 預定轉送與 Antigravity 語音事件；不代表全史重驗。 同日補錄六筆豆包／Seed 通用模型歷史；Seed1.5-VL 與 Seed1.6 已在底稿，保留不重複計入。 2026-12-05 補收 MiniMax M4 與 Ai2 的 Molmo 3、MolmoWeb 2、DR Tulu 2 正式發布權重；未重驗全部歷史。 2026-12-06 補收 Qwen4-35B-A3B 與 SOV-Omni-1-Mini 的開放權重，並非全史重驗。 2026-12-07 僅補正 Qwen4-35B-A3B 的參數口徑及 SOV-Omni-1-Mini 的語音語言範圍。 2026-12-08 補收 MedGemma 2 兩款、Qwen3.5 小型系列四款及 Gemma 4 12B；採原廠發布日期，未重驗全部歷史。 2026-12-08 第二批依原廠發布紀錄補齊六家模型家族的 61 筆歷史節點；保留原有系列節點，未把量化檔、同款 Base 與工具當作新模型。",
+  "note": "以 2026-10-01 更新前的網站作為歷史底稿，新增節點採官方／原廠來源確認。語音、翻譯、Embedding、影像等支線會標示類別，避免與通用旗艦升代混淆。 2026-10-26 為本批增補查核日期，不代表全部歷史節點已重新查核。 2026-10-28 僅增補 Genie 4；查核日期不代表所有歷史資料均已重驗。 2026-10-29 增補 Gemini 4 Carbon 與兩款 GPT-Live-1.1 語音模型；不代表全部歷史資料已重驗。 2026-10-30 僅增補 GPT-6 Luna 的 10/29 ChatGPT 修訂，並於 Agent 頁更新 dots 簡訊 beta 事件。 2026-10-31 僅補 GLM 法律支線的後續 AutoClaw 可用公告，不增加模型數或推論名稱等同。 2026-11-03 增補 Rosalind Research 專用部署支線及 Argon 10/13 開放狀態，不代表全部歷史均已重驗。 2026-11-04 僅增補 LongCat-2.5 正式版及美團品牌；採 11/2 官方發布與 API 可用日，另註技術文章 11/1 日期，不代表全部歷史已重驗。 2026-11-05 增補 GPT-Image-2.6 Sunburst／Flare 兩款影像模型，並補 Cohere 四款模型的 11/4 OpenRouter 上架狀態；不代表全部歷史已重驗。 2026-11-06 增補 GPT-6 Cyber、Gemini Omni 1.2 Flash 與 Tencent Hy4；資安及影片模型獨立標示，有限存取與權重釋出計畫不等於全面開放；不代表全部歷史已重驗。 2026-11-07 增補 Kanana-2-v-decide、Inkling 2 Small，並補收 Kimi K3.1 Pro 與 SenseNova 6.8 Flash；公告、託管存取與權重釋出分開記錄，不代表全部歷史已重驗。 2026-11-08 補收 Mistral Large 4 的 10/6 公開預覽與 10/29 改良權重版本，以及 EmbeddingGemma 2；本批為歷史補漏，不是 11/8 新發布，也不代表全部歷史已重驗。 2026-11-09 補收 Arete-27B、Ampersand v0.1 與 Ripple-65B Preview；另於 Agent 頁記錄 Hermes Security plugin 及 Meta 專用模型推出事件，不把產品事件另計為模型，也不代表全部歷史已重驗。 2026-11-10 增補 11/9 發布的 Claude Fable 5.2／Mythos 5.2；相同底層模型以不同防護與存取版本分列，不代表兩組不同權重或全部歷史已重驗。 2026-11-11 增補 11/9 公告的 Seedream 5.5 與 Muse Ember 1.0，另補 Carbon 的 11/10 API GA 狀態；不代表全量歷史重驗。 2026-11-12 增補 Qwen4-Max-Preview、Gemini Decision 1 及 Scribe v3／v3 Live；預覽、決策分類與語音轉寫支線分開標示，不代表全量歷史重驗。 2026-11-13 增補 Gemini 4 Hydrogen，採 11/12 官方 GA 日期；產品分批推出與 API 可用範圍分開，不代表全量歷史重驗。 2026-11-14 補收 SOV-Transcribe-1，採 11/12 官方發布日；非串流語音轉寫與通用模型分開，不代表全量歷史重驗。 2026-11-15 補收 IBM LLMON 兩款實驗預覽及 Duo v1 的 1.0／1.2 版本；採官方模型發布日期，非全量歷史重驗。 2026-11-16 補收華為雲 openPangu-2.1-Pro（11/15 指定區域 MaaS 發布）及 Perplexity Decider v1.3／Flash v1.3（11/12 發布）；區分 API 與權重的存取證據，非全量歷史重驗。 2026-11-17 增補 Qwen4-Max 正式 API（11/16），補收 ERNIE 5.5 Flash Base／Preview 與 MiniMax H3-Image；區分託管存取、預訓練權重及後訓練權重預告，非全量歷史重驗。 2026-11-18 增補 GPT-6.2 Astra／Sol、Microsoft 的程式／影像／決策與 Liquid d1.2 支線；保留 MAI Image 2.7 的 10/27 編輯預覽及 11/17 Foundry 公開預覽，未重新查核全部歷史。 2026-11-19 新增 Gemini 4 Neon、Hy4 flash 與 DaisyRose-27B，並補既有 Genie 4 的 11/18 存取狀態；不代表全部歷史資料已重驗。 2026-11-20 補收 Sage-S2.1-Flash 與 Olala 三款已列官方 API 的模型；未重新查驗全部歷史。 2026-11-21 補收 Aion Instruct、Ideogram 4.6 與 SenseNova-Loop-9B，另補 GPT-Live-1.1、Genie 4 的 API 事件與 Hy4 權重發布；未重新查驗全部歷史。 2026-11-22 增補 Inkling 2 Mini、WeMM-Video 四款、WeVisForensics 研究套件及 LongCat-Video-Avatar 1.6，補記 Inkling 2 Small 權重已開放；不代表全部歷史已重驗。 2026-11-23 補收 Macaron-V1.1、Baseten 兩款決策模型與 Reson8 兩款語音轉寫模型；區分模型首發、權重發布及地區 API 上架，不代表全部歷史已重驗。 2026-11-24 增補 GLM-5.4、LingSante 兩款醫療模型、Ling-3.2-flash、Ming 語音合成、Sarvam 新 checkpoint 、WePocketModel 兩款與 WeMM-Ecom 五款；既有 GPT-6.2 Sol 補 Chat 分頁推出事件，並未重驗全部歷史。 2026-11-25 增補 Hy-MT3 三款翻譯模型與 SenseNova-U1.6 影像模型，並補既有 ERNIE 5.5 Flash Preview 的權重開放；不代表全部歷史已重驗。 2026-11-26 增補 MAGI-2 旗艦、8 月研究預覽及 Ternary Bonsai 2.5 27B；區分權重、託管 API 與不同模型版本，未重驗全部歷史。 2026-11-27 新增阿里雲 decision-model 的區域上架，補正 Qwen4-Max-Preview 的退場與轉送；Agent 頁另補 Jules 與 Antigravity CLI 遷移，不代表全史已重驗。 2026-11-28 補收 Niji 8 與 Ming-Image-0.2-Design；區分網頁／Discord 與開放權重，未重驗全部歷史。 2026-11-29 補收 GigaChat 4 兩款權重、NVIDIA Nemotron-Labs 影像研究模型及 Ling-3.2-air；另補兩個 Agent 的里程碑，不代表全史已重驗。 2026-11-30 補收 MemTensor 的 MemT-1.0 三款開放權重模型，區分 10/20 首發及 Pro 11/23 美國東部時間發布；未重驗全部歷史。 2026-12-01 補收 NVIDIA Nemotron 3.5 文件解析及檢索系列五款，區分官方權重發布日與系列公告，未重驗全部歷史。 2026-12-02 補收 IBM 文件系列、Mistral Clipstral 與 Ai2 Olmicro Base 共十個公開權重，採 11/30 原廠公告日期；不代表全史重驗。 2026-12-03 補收 Amazon Ergo-1.0；另記 Kiro Crew 與 dots 的產品事件，不代表全史重驗。 2026-12-04 補收兩款 Gemini 4 Live 語音模型、Step 5 正式版與 Solar Mini 4.5，另補 Argon 預定轉送與 Antigravity 語音事件；不代表全史重驗。 同日補錄六筆豆包／Seed 通用模型歷史；Seed1.5-VL 與 Seed1.6 已在底稿，保留不重複計入。 2026-12-05 補收 MiniMax M4 與 Ai2 的 Molmo 3、MolmoWeb 2、DR Tulu 2 正式發布權重；未重驗全部歷史。 2026-12-06 補收 Qwen4-35B-A3B 與 SOV-Omni-1-Mini 的開放權重，並非全史重驗。 2026-12-07 僅補正 Qwen4-35B-A3B 的參數口徑及 SOV-Omni-1-Mini 的語音語言範圍。 2026-12-08 補收 MedGemma 2 兩款、Qwen3.5 小型系列四款及 Gemma 4 12B；採原廠發布日期，未重驗全部歷史。 2026-12-08 第二批依原廠發布紀錄補齊六家模型家族的 61 筆歷史節點；保留原有系列節點，未把量化檔、同款 Base 與工具當作新模型。 2026-12-08 再補 37 筆程式、視覺與音訊模型；本批為歷史增補，非當日發布，保留原廠日期與權重／API 差異。",
   "additions": [
     {
       "vendor": "DeepSeek",
@@ -2831,6 +2831,453 @@
       "sources": [
         "https://docs.mistral.ai/resources/release-notes/2025-06-20-mistral-small-3-2-release",
         "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen2.5-Coder-0.5B",
+      "date": "2024-11-12",
+      "category": "專用／程式生成與軟體工程",
+      "tags": "A/OW",
+      "note": "0.5B 稠密程式模型，網址連到官方 Instruct 權重，採 Apache 2.0。屬 11/12 擴充批次；Base、Instruct 與量化封裝不重複計入。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen2.5-coder-family/",
+        "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen2.5-Coder-1.5B",
+      "date": "2024-09-19",
+      "category": "專用／程式生成與軟體工程",
+      "tags": "A/OW",
+      "note": "1.5B 稠密程式模型，網址連到官方 Instruct 權重，採 Apache 2.0。此尺寸於 9/19 先行發布，11/12 才補齊全系列。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen2.5-coder/",
+        "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen2.5-Coder-3B",
+      "date": "2024-11-12",
+      "category": "專用／程式生成與軟體工程",
+      "tags": "A/OW",
+      "note": "3B 稠密程式模型，網址連到官方 Instruct 權重，採 Qwen Research License，非 Apache 2.0。屬 11/12 擴充批次；Base、Instruct 與量化封裝不重複計入。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen2.5-coder-family/",
+        "https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen2.5-Coder-7B",
+      "date": "2024-09-19",
+      "category": "專用／程式生成與軟體工程",
+      "tags": "A/OW",
+      "note": "7B 稠密程式模型，網址連到官方 Instruct 權重，採 Apache 2.0。此尺寸於 9/19 先行發布，11/12 才補齊全系列。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen2.5-coder/",
+        "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen2.5-Coder-14B",
+      "date": "2024-11-12",
+      "category": "專用／程式生成與軟體工程",
+      "tags": "A/OW",
+      "note": "14B 稠密程式模型，網址連到官方 Instruct 權重，採 Apache 2.0。屬 11/12 擴充批次；Base、Instruct 與量化封裝不重複計入。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen2.5-coder-family/",
+        "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen2.5-Coder-32B",
+      "date": "2024-11-12",
+      "category": "專用／程式生成與軟體工程",
+      "tags": "A/OW",
+      "note": "32B 稠密程式模型，網址連到官方 Instruct 權重，採 Apache 2.0。屬 11/12 擴充批次；Base、Instruct 與量化封裝不重複計入。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen2.5-coder-family/",
+        "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen2.5-VL-3B",
+      "date": "2025-01-26",
+      "category": "多模態／視覺與文字理解",
+      "tags": "MM/OW",
+      "note": "3B 原廠視覺語言模型，理解圖片、文件與影片並產出文字。原廠文章日期為 1/26，GitHub News 記為 1/28。各尺寸使用條款依其模型卡。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen2.5-vl/",
+        "https://github.com/QwenLM/Qwen3-VL#news",
+        "https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen2.5-VL-7B",
+      "date": "2025-01-26",
+      "category": "多模態／視覺與文字理解",
+      "tags": "MM/OW",
+      "note": "7B 原廠視覺語言模型，理解圖片、文件與影片並產出文字。原廠文章日期為 1/26，GitHub News 記為 1/28。各尺寸使用條款依其模型卡。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen2.5-vl/",
+        "https://github.com/QwenLM/Qwen3-VL#news",
+        "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen2.5-VL-32B",
+      "date": "2025-03-24",
+      "category": "多模態／視覺與文字理解",
+      "tags": "MM/OW",
+      "note": "32B 原廠視覺語言模型，理解圖片、文件與影片並產出文字。原廠文章日期為 3/24，GitHub News 記為 3/25。各尺寸使用條款依其模型卡。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen2.5-vl-32b/",
+        "https://github.com/QwenLM/Qwen3-VL#news",
+        "https://huggingface.co/Qwen/Qwen2.5-VL-32B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen2.5-VL-72B",
+      "date": "2025-01-26",
+      "category": "多模態／視覺與文字理解",
+      "tags": "MM/OW",
+      "note": "72B 原廠視覺語言模型，理解圖片、文件與影片並產出文字。原廠文章日期為 1/26，GitHub News 記為 1/28。各尺寸使用條款依其模型卡。",
+      "sources": [
+        "https://qwenlm.github.io/blog/qwen2.5-vl/",
+        "https://github.com/QwenLM/Qwen3-VL#news",
+        "https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-VL-2B-Instruct",
+      "date": "2025-10-21",
+      "category": "多模態／視覺與文字理解",
+      "tags": "MM/OW",
+      "note": "2B 的指令用的獨立 Instruct 權重，可理解圖片與影片並輸出文字。採 Apache 2.0；FP8 等量化封裝不另計。",
+      "sources": [
+        "https://github.com/QwenLM/Qwen3-VL#news",
+        "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-VL-2B-Thinking",
+      "date": "2025-10-21",
+      "category": "多模態／視覺推理",
+      "tags": "MM/R/OW",
+      "note": "2B 的視覺推理用的獨立 Thinking 權重，可理解圖片與影片並輸出文字。採 Apache 2.0；FP8 等量化封裝不另計。",
+      "sources": [
+        "https://github.com/QwenLM/Qwen3-VL#news",
+        "https://huggingface.co/Qwen/Qwen3-VL-2B-Thinking"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-VL-4B-Instruct",
+      "date": "2025-10-15",
+      "category": "多模態／視覺與文字理解",
+      "tags": "MM/OW",
+      "note": "4B 的指令用的獨立 Instruct 權重，可理解圖片與影片並輸出文字。採 Apache 2.0；FP8 等量化封裝不另計。",
+      "sources": [
+        "https://github.com/QwenLM/Qwen3-VL#news",
+        "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-VL-4B-Thinking",
+      "date": "2025-10-15",
+      "category": "多模態／視覺推理",
+      "tags": "MM/R/OW",
+      "note": "4B 的視覺推理用的獨立 Thinking 權重，可理解圖片與影片並輸出文字。採 Apache 2.0；FP8 等量化封裝不另計。",
+      "sources": [
+        "https://github.com/QwenLM/Qwen3-VL#news",
+        "https://huggingface.co/Qwen/Qwen3-VL-4B-Thinking"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-VL-8B-Instruct",
+      "date": "2025-10-15",
+      "category": "多模態／視覺與文字理解",
+      "tags": "MM/OW",
+      "note": "8B 的指令用的獨立 Instruct 權重，可理解圖片與影片並輸出文字。採 Apache 2.0；FP8 等量化封裝不另計。",
+      "sources": [
+        "https://github.com/QwenLM/Qwen3-VL#news",
+        "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-VL-8B-Thinking",
+      "date": "2025-10-15",
+      "category": "多模態／視覺推理",
+      "tags": "MM/R/OW",
+      "note": "8B 的視覺推理用的獨立 Thinking 權重，可理解圖片與影片並輸出文字。採 Apache 2.0；FP8 等量化封裝不另計。",
+      "sources": [
+        "https://github.com/QwenLM/Qwen3-VL#news",
+        "https://huggingface.co/Qwen/Qwen3-VL-8B-Thinking"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-VL-30B-A3B-Instruct",
+      "date": "2025-10-04",
+      "category": "多模態／視覺與文字理解",
+      "tags": "MM/OW",
+      "note": "30B-A3B 的指令用的獨立 Instruct 權重，可理解圖片與影片並輸出文字。採 Apache 2.0；FP8 等量化封裝不另計。",
+      "sources": [
+        "https://github.com/QwenLM/Qwen3-VL#news",
+        "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-VL-30B-A3B-Thinking",
+      "date": "2025-10-04",
+      "category": "多模態／視覺推理",
+      "tags": "MM/R/OW",
+      "note": "30B-A3B 的視覺推理用的獨立 Thinking 權重，可理解圖片與影片並輸出文字。採 Apache 2.0；FP8 等量化封裝不另計。",
+      "sources": [
+        "https://github.com/QwenLM/Qwen3-VL#news",
+        "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Thinking"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-VL-32B-Instruct",
+      "date": "2025-10-21",
+      "category": "多模態／視覺與文字理解",
+      "tags": "MM/OW",
+      "note": "32B 的指令用的獨立 Instruct 權重，可理解圖片與影片並輸出文字。採 Apache 2.0；FP8 等量化封裝不另計。",
+      "sources": [
+        "https://github.com/QwenLM/Qwen3-VL#news",
+        "https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-VL-32B-Thinking",
+      "date": "2025-10-21",
+      "category": "多模態／視覺推理",
+      "tags": "MM/R/OW",
+      "note": "32B 的視覺推理用的獨立 Thinking 權重，可理解圖片與影片並輸出文字。採 Apache 2.0；FP8 等量化封裝不另計。",
+      "sources": [
+        "https://github.com/QwenLM/Qwen3-VL#news",
+        "https://huggingface.co/Qwen/Qwen3-VL-32B-Thinking"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-VL-235B-A22B-Instruct",
+      "date": "2025-09-23",
+      "category": "多模態／視覺與文字理解",
+      "tags": "MM/OW",
+      "note": "235B-A22B 的指令用的獨立 Instruct 權重，可理解圖片與影片並輸出文字。採 Apache 2.0；FP8 等量化封裝不另計。",
+      "sources": [
+        "https://github.com/QwenLM/Qwen3-VL#news",
+        "https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct"
+      ]
+    },
+    {
+      "vendor": "Alibaba",
+      "model": "Qwen3-VL-235B-A22B-Thinking",
+      "date": "2025-09-23",
+      "category": "多模態／視覺推理",
+      "tags": "MM/R/OW",
+      "note": "235B-A22B 的視覺推理用的獨立 Thinking 權重，可理解圖片與影片並輸出文字。採 Apache 2.0；FP8 等量化封裝不另計。",
+      "sources": [
+        "https://github.com/QwenLM/Qwen3-VL#news",
+        "https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Thinking"
+      ]
+    },
+    {
+      "vendor": "Mistral AI",
+      "model": "Devstral Small 1.0",
+      "date": "2025-05-21",
+      "category": "專用／程式生成與軟體工程",
+      "tags": "A/OW",
+      "note": "24B 的首款 Devstral，針對跨檔案編輯與程式工具使用；原廠釋出 Apache 2.0 權重。",
+      "sources": [
+        "https://mistral.ai/news/devstral/",
+        "https://huggingface.co/mistralai/Devstral-Small-2505"
+      ]
+    },
+    {
+      "vendor": "Mistral AI",
+      "model": "Devstral Small 1.1",
+      "date": "2025-07-10",
+      "category": "專用／程式生成與軟體工程",
+      "tags": "A/OW",
+      "note": "24B 小型分支的 25.07 修訂，改善程式工具使用；Apache 2.0 權重。",
+      "sources": [
+        "https://docs.mistral.ai/resources/release-notes/2025-07-10-devstral-small-1-1-and-devstral-medium-release",
+        "https://huggingface.co/mistralai/Devstral-Small-2507"
+      ]
+    },
+    {
+      "vendor": "Mistral AI",
+      "model": "Devstral Medium 1.0",
+      "date": "2025-07-10",
+      "category": "專用／程式生成與軟體工程",
+      "tags": "A",
+      "note": "同日推出的獨立商用 API 模型 devstral-medium-2507，原廠模型目錄將其與可下載權重的 Small 分開；舊 API 已棄用。",
+      "sources": [
+        "https://docs.mistral.ai/resources/release-notes/2025-07-10-devstral-small-1-1-and-devstral-medium-release",
+        "https://docs.mistral.ai/models/devstral-medium-1-0-25-07"
+      ]
+    },
+    {
+      "vendor": "Mistral AI",
+      "model": "Devstral 2",
+      "date": "2025-12-09",
+      "category": "專用／程式生成與軟體工程",
+      "tags": "A/OW",
+      "note": "原廠標示 123B 的程式模型，權重為修改版 MIT 授權；不是同日推出的 Mistral Vibe CLI。",
+      "sources": [
+        "https://mistral.ai/news/devstral-2-vibe-cli/",
+        "https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512"
+      ]
+    },
+    {
+      "vendor": "Mistral AI",
+      "model": "Devstral Small 2",
+      "date": "2025-12-09",
+      "category": "專用／程式與視覺理解",
+      "tags": "A/MM/OW",
+      "note": "24B 程式模型，可接受圖像輸入；原廠釋出 Apache 2.0 權重。不是把 Devstral 2 量化而來。",
+      "sources": [
+        "https://mistral.ai/news/devstral-2-vibe-cli/",
+        "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512"
+      ]
+    },
+    {
+      "vendor": "Mistral AI",
+      "model": "Pixtral 12B",
+      "date": "2024-09-11",
+      "category": "多模態／視覺與文字理解",
+      "tags": "MM/OW",
+      "note": "圖像及文字理解模型；採 Mistral 法規中心記錄的 9/11 釋出日期，產品文章於 9/17 刊出。原廠權重採 Apache 2.0。",
+      "sources": [
+        "https://legal.mistral.ai/ai-governance/models/pixtral-12b/",
+        "https://mistral.ai/news/pixtral-12b/",
+        "https://huggingface.co/mistralai/Pixtral-12B-2409"
+      ]
+    },
+    {
+      "vendor": "Mistral AI",
+      "model": "Pixtral Large",
+      "date": "2024-11-18",
+      "category": "多模態／視覺與文字理解",
+      "tags": "MM/OW",
+      "note": "以 Mistral Large 2 為基礎的 124B 視覺語言模型，權重以 Mistral Large 24.11 分發，研究使用依 MRL；自架商用須另獲授權。",
+      "sources": [
+        "https://mistral.ai/news/pixtral-large/",
+        "https://huggingface.co/mistralai/Mistral-Large-Instruct-2411"
+      ]
+    },
+    {
+      "vendor": "Mistral AI",
+      "model": "Codestral 22B",
+      "date": "2024-05-29",
+      "category": "專用／程式生成與補全",
+      "tags": "A/OW",
+      "note": "首發 22B 程式模型，含中間填補（FIM）。可下載權重採原廠 Non-Production License，與可商用的託管 API 授權不同。",
+      "sources": [
+        "https://mistral.ai/news/codestral/",
+        "https://huggingface.co/mistralai/Codestral-22B-v0.1"
+      ]
+    },
+    {
+      "vendor": "Mistral AI",
+      "model": "Codestral Mamba 7B",
+      "date": "2024-07-16",
+      "category": "專用／程式生成與補全",
+      "tags": "A/OW",
+      "note": "採 Mamba 2 的程式模型，不是 22B 的量化版本；Apache 2.0 權重。",
+      "sources": [
+        "https://mistral.ai/news/codestral-mamba/",
+        "https://docs.mistral.ai/models/codestral-mamba-7b-0-1"
+      ]
+    },
+    {
+      "vendor": "Mistral AI",
+      "model": "Codestral Embed",
+      "date": "2025-05-28",
+      "category": "Embedding／程式碼向量檢索",
+      "tags": "EMBED",
+      "note": "將程式碼轉成向量，供相似搜尋與檢索使用；原廠推出 API，不是聊天或程式生成模型，未列可下載權重。",
+      "sources": [
+        "https://mistral.ai/news/codestral-embed/"
+      ]
+    },
+    {
+      "vendor": "Mistral AI",
+      "model": "Voxtral Mini 3B",
+      "date": "2025-07-15",
+      "category": "語音／音訊理解與轉寫",
+      "tags": "VOICE/OW",
+      "note": "首代 Voxtral 的 3B 版本，可轉寫及回答音訊問題，輸出文字，不是語音合成模型。原廠提供 Apache 2.0 權重。",
+      "sources": [
+        "https://mistral.ai/news/voxtral/",
+        "https://docs.mistral.ai/models/voxtral-mini-25-07"
+      ]
+    },
+    {
+      "vendor": "Mistral AI",
+      "model": "Voxtral Small 24B",
+      "date": "2025-07-15",
+      "category": "語音／音訊理解與轉寫",
+      "tags": "VOICE/OW",
+      "note": "首代 Voxtral 的 24B 版本，可轉寫及回答音訊問題，輸出文字，不是語音合成模型。原廠提供 Apache 2.0 權重。",
+      "sources": [
+        "https://mistral.ai/news/voxtral/",
+        "https://docs.mistral.ai/models/voxtral-small-25-07"
+      ]
+    },
+    {
+      "vendor": "Mistral AI",
+      "model": "Voxtral Mini Transcribe V2",
+      "date": "2026-02-04",
+      "category": "語音／批次轉寫",
+      "tags": "VOICE",
+      "note": "分辨講者並提供逐字時間戳的批次轉寫 API；官方同篇開放權重的是 Realtime，不把兩者混為一談。",
+      "sources": [
+        "https://mistral.ai/news/voxtral-transcribe-2/"
+      ]
+    },
+    {
+      "vendor": "Mistral AI",
+      "model": "Voxtral Realtime",
+      "date": "2026-02-04",
+      "category": "語音／串流轉寫",
+      "tags": "VOICE/OW",
+      "note": "4B 即時語音轉文字模型，隨音訊串流產出字幕。官方釋出 Apache 2.0 權重，不是離線批次的 Mini Transcribe V2。",
+      "sources": [
+        "https://mistral.ai/news/voxtral-transcribe-2/",
+        "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602"
+      ]
+    },
+    {
+      "vendor": "Mistral AI",
+      "model": "Voxtral TTS",
+      "date": "2026-03-23",
+      "category": "語音／文字轉語音",
+      "tags": "VOICE/OW",
+      "note": "4B 文字轉語音模型，以 3/23 官方公開公告為準；權重採 CC BY-NC 4.0。與語音轉文字的 Voxtral Transcribe 分開，商用須依原廠條款。",
+      "sources": [
+        "https://mistral.ai/news/voxtral-tts/",
+        "https://docs.mistral.ai/models/model-cards/voxtral-tts-26-03"
       ]
     }
   ]
