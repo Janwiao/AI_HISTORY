@@ -25,9 +25,9 @@ test('Agent product stays separate, carries preview scope and safe source link',
 test('changed runtime and manifest URLs use fresh cache revisions',()=>{
  const page=read('timeline.html');
  assert.ok(page.includes('assets/data.js?v=20261208-note1'));
- assert.ok(page.includes('assets/brand-data.js?v=20261208-special1'));
- assert.ok(page.includes('assets/explorer.js?v=20261208-icons3'));
- assert.ok(read('assets/explorer.js').includes('data/updates.json?v=20261208-note1'));
+ assert.ok(page.includes('assets/brand-data.js?v=20261209-models1'));
+ assert.ok(page.includes('assets/explorer.js?v=20261209-models1'));
+ assert.ok(read('assets/explorer.js').includes('data/updates.json?v=20261209-models1'));
 });
 
 
@@ -124,4 +124,19 @@ test('Kiro Crew product and latest dots availability retain categories and dated
   selectCategory(d,'coding');
   assert.equal(kiro.hidden,false);assert.equal(dots.hidden,true);
  }finally{dom.window.close()}
+});
+
+test('December 9 separates model dates, modalities and deployment aliases',()=>{
+ const rows=require('../data/updates.json').additions;
+ const D=require('../assets/data.js');
+ const names=['Nano Banana 3','Muse Ember 1.1','Cohere Transcribe 2','Cohere Transcribe 2 Nano','HappyWan','HappyWan Prime'];
+ const kinds=['image','multimodal','voice','voice','video','video'];
+ for(const [i,name] of names.entries()){
+  const matching=rows.filter(r=>r.model===name);
+  assert.equal(matching.length,1);
+  assert.equal(matching[0].date,i<2?'2026-12-08':'2026-12-07');
+  assert.ok(D.types(matching[0]).includes(kinds[i]),name);
+  assert.ok(matching[0].sources.every(s=>s.startsWith('https://')));
+ }
+ assert.equal(rows.filter(r=>/happywan-prime-us/i.test(r.model)).length,0);
 });

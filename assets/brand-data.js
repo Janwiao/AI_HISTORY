@@ -60,6 +60,7 @@
       rule('claude-mythos', 'Claude Mythos', /^Claude Mythos \d+(?:\.\d+)*$/i)
     ]],
     ['Google', [
+      rule('nano-banana', 'Nano Banana 影像', /^Nano Banana \d+(?:\.\d+)*(?: Pro)?$/i),
       rule('gemini-decision', 'Gemini Decision 決策支線', /^Gemini Decision \d+(?:\.\d+)*$/i),
       rule('gemini-omni', 'Gemini Omni 影片支線', /^Gemini Omni(?: \d+(?:\.\d+)*)? Flash$/i),
       rule('genie', 'Genie 世界模型', /^Genie \d+(?:\.\d+)*$/i),
@@ -80,6 +81,7 @@
     ]],
     ['Moonshot AI', [rule('kimi', 'Kimi', /^Kimi(?:[- ]K\d+(?:\.\d+)*(?: [a-z\d]+)*|-thinking-preview)$/i)]],
     ['Alibaba', [
+      rule('happywan', 'HappyWan 影片', /^HappyWan(?: Prime)?$/i),
       rule('alibaba-decision', 'Alibaba 決策模型', /^decision-model(?:-preview)?$/i),
       rule('qwen-image', 'Qwen Image', /^Qwen-Image(?:[- ][a-z\d.]+)*$/i),
       rule('qwen-translation', 'Qwen 翻譯', /^Qwen\d+(?:\.\d+)*-LiveTranslate(?:[- ][a-z\d]+)*$/i),
@@ -108,6 +110,7 @@
       rule('magistral', 'Magistral', /^Magistral(?: [a-z\d.]+)*$/i)
     ]],
     ['Cohere', [
+      rule('cohere-transcribe', 'Cohere 語音轉寫', /^Cohere Transcribe \d+(?:\.\d+)*(?: Nano)?$/i),
       rule('cohere-rerank', 'Rerank', /^Rerank \d+(?:\.\d+)*(?: (?:Pro|Fast))?$/i),
       rule('cohere-translation', '翻譯模型', /^(?:Command A Translate|North Small Translate \d+(?:\.\d+)*)$/i),
       rule('cohere-embedding', 'Embed', /^Embed \d+(?:\.\d+)*(?: (?:Pro|Fast))?$/i),

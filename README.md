@@ -256,3 +256,7 @@ Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 
 ### GitHub 熱門專案
 
 `python3 scripts/update-github-trends.py` 每個台灣日期最多產生一筆 GitHub Search 星數快照，保留最近 35 天的基線。查詢不完整或失敗不覆蓋既有榜單。更新只需提交 `data/github-trends.json` 給 GitHub Pages；前端不需要 GitHub Token 或資料庫。近七天榜只比較台灣日期相隔七天且兩次都收錄的專案。
+
+## 2026-12-09 自主資料增補
+
+補收 Nano Banana 3、Muse Ember 1.1、Cohere Transcribe 2／Nano、HappyWan／Prime。共 484 個時間軸節點、49 品牌。不將產品整合或美國端點另計為模型。詳見[原廠發布與存取範圍](docs/UPDATE_2026-12-09.zh-TW.md)。
