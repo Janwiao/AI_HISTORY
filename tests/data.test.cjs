@@ -603,4 +603,6 @@ test('December 10 additions keep release date and count Bolt quantizations once'
  assert.equal(bolt.length,1);
  assert.equal(bolt[0].date,'2026-12-04');
  assert.equal(bolt[0].sources.length,2);
+ assert.match(bolt[0].note,/4\.09 GB/);
+ assert.match(bolt[0].sources[1],/tree\/main$/);
 });

@@ -3371,10 +3371,10 @@
       "date": "2026-12-04",
       "category": "端側文字／工具調用",
       "tags": "A/OW",
-      "note": "NVIDIA 以 Gemma 4 E2B 再訓練的端側文字模型，原廠列 5B 總參數、2B 有效參數。Hugging Face 提供 BF16 與約 2 GB 的 Q4_K_M 量化版；兩者為同一模型，不重複計數。模型卡列 OpenMDW 1.1，基底模型另依其授權。",
+      "note": "NVIDIA 以 Gemma 4 E2B 再訓練的端側文字模型，原廠列 5B 總參數、2B 有效參數。Hugging Face 提供 BF16 與Q4_K_M 量化版（GGUF 檔案 4.09 GB；「2GB」是儲存庫名稱，不是這個檔案的大小）；兩者為同一模型，不重複計數。模型卡列 OpenMDW 1.1，基底模型另依其授權。",
       "sources": [
         "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
-        "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB"
+        "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB/tree/main"
       ]
     }
   ]
