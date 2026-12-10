@@ -119,11 +119,11 @@
     ]],
     ['AI21 Labs', [rule('jamba', 'Jamba', /^Jamba(?:\d+)?(?:[- ][a-z\d.]+)*$/i)]],
     ['Perplexity', [rule('pplx-decider', 'Decider 決策模型', /^Decider(?: Flash)? v\d+(?:\.\d+)*$/i), rule('sonar', 'Sonar', /^Sonar(?: (?:Pro|API|Deep|Research|Reasoning))*$/i)]],
-    ['NVIDIA', [rule('nemotron-parse', 'Nemotron 文件解析', /^Nemotron-3\.5-Parse$/i), rule('nemotron-embed', 'Nemotron Embed', /^Nemotron-3\.5-Embed-/i), rule('nemotron-rerank', 'Nemotron Rerank', /^Nemotron-3\.5-Rerank-/i), rule('nemotron-labs-image', 'Nemotron Labs 影像', /^Nemotron-Labs-Image-/i), rule('nemotron', 'Nemotron', /^(?:Llama Nemotron Reasoning Family|Llama-\d+(?:\.\d+)*-Nemotron-[a-z\d-]+|Nemotron \d+(?:\.\d+)*(?: [a-z\d]+)*)$/i)]],
+    ['NVIDIA', [rule('nemotron-bolt', 'Nemotron Bolt', /^Nemotron-3\.5-Bolt-E2B$/i), rule('nemotron-parse', 'Nemotron 文件解析', /^Nemotron-3\.5-Parse$/i), rule('nemotron-embed', 'Nemotron Embed', /^Nemotron-3\.5-Embed-/i), rule('nemotron-rerank', 'Nemotron Rerank', /^Nemotron-3\.5-Rerank-/i), rule('nemotron-labs-image', 'Nemotron Labs 影像', /^Nemotron-Labs-Image-/i), rule('nemotron', 'Nemotron', /^(?:Llama Nemotron Reasoning Family|Llama-\d+(?:\.\d+)*-Nemotron-[a-z\d-]+|Nemotron \d+(?:\.\d+)*(?: [a-z\d]+)*)$/i)]],
     ['StepFun', [rule('step', 'Step', /^Step \d+(?:\.\d+)*(?: Preview)?$/i)]],
     ['Upstage', [rule('solar-mini', 'Solar Mini', /^Solar Mini \d+(?:\.\d+)*(?: Preview)?$/i)]],
     ['Amazon', [rule('nova', 'Amazon Nova', /^Amazon Nova (?:Micro \/ Lite \/ Pro|Premier)$/i), rule('ergo', 'Amazon Ergo', /^Amazon Ergo[- ]/i)]],
-    ['Microsoft', [rule('aion', 'Aion 端側模型', /^Aion-\d+(?:\.\d+)*-Instruct-\d+(?:\.\d+)*B$/i), rule('phi', 'Phi', /^Phi-\d+(?:\.\d+)*(?:-reasoning(?:-vision| \/ reasoning-plus)?|-mini-(?:instruct|reasoning)|-multimodal-instruct)?$/i),
+    ['Microsoft', [rule('mai-transcribe', 'MAI 語音轉寫', /^MAI Transcribe \d+(?:\.\d+)*$/i), rule('aion', 'Aion 端側模型', /^Aion-\d+(?:\.\d+)*-Instruct-\d+(?:\.\d+)*B$/i), rule('phi', 'Phi', /^Phi-\d+(?:\.\d+)*(?:-reasoning(?:-vision| \/ reasoning-plus)?|-mini-(?:instruct|reasoning)|-multimodal-instruct)?$/i),
       rule('mai-code', 'MAI Code', /^MAI Code \d+(?:\.\d+)*(?: Flash)?$/i),
       rule('mai-image', 'MAI Image 影像支線', /^MAI Image \d+(?:\.\d+)*(?: Flash)?$/i),
       rule('microsoft-decision', 'Microsoft Decision', /^Microsoft-Decision-\d+(?:\.\d+)*$/i)

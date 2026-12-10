@@ -386,7 +386,7 @@
   async function load() {
     $('retryLoad').hidden = true;
     try {
-      manifest = await (await fetchChecked('data/updates.json?v=20261209-models1','更新資料')).json();
+      manifest = await (await fetchChecked('data/updates.json?v=20261210-models1','更新資料')).json();
       if (!Array.isArray(manifest.additions) || !D.parseDate(manifest.checkedAt)) throw Error('更新資料格式不正確');
       const base = D.parseBaseline(await (await fetchChecked(manifest.baselinePath,'歷史底稿')).text());
       brands = base.brands;

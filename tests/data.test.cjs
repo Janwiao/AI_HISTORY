@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-12-09');
-  assert.equal(updates.additions.length,276);
-  assert.equal(new Set(updates.additions.map(D.key)).size,276);
+  assert.equal(updates.checkedAt,'2026-12-10');
+  assert.equal(updates.additions.length,278);
+  assert.equal(new Set(updates.additions.map(D.key)).size,278);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,276);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,278);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -594,4 +594,13 @@ test('December 8 records preserve actual dates and distinguish medical and gener
       assert.match(row.note,/Apache 2\.0/);
     }
   }
+});
+
+test('December 10 additions keep release date and count Bolt quantizations once', () => {
+ const rows=JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../data/updates.json'),'utf8')).additions;
+ assert.equal(rows.find(r=>r.model==='MAI Transcribe 2.5').date,'2026-12-03');
+ const bolt=rows.filter(r=>r.model.includes('Bolt-E2B'));
+ assert.equal(bolt.length,1);
+ assert.equal(bolt[0].date,'2026-12-04');
+ assert.equal(bolt[0].sources.length,2);
 });
