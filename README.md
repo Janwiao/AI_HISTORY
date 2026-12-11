@@ -264,3 +264,7 @@ Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 
 ## 2026-12-11 語音轉寫與工具增補
 
 補收 Google 與 Tether 共四款轉寫模型；Muse 台灣上線補入既有工具卡，不計入模型數。目前 490 個模型／版本節點、50 品牌。詳見[本批查核](docs/UPDATE_2026-12-11.zh-TW.md)。
+
+## 2026-12-11 GPT-6.3 Astra
+
+補收 OpenAI GPT-6.3 Astra；影片、音訊及 Persistent mode 不另列模型。共 491 個模型／版本節點、50 品牌。[OpenAI 發布公告](https://openai.com/index/introducing-gpt-6-3-astra/)。
