@@ -260,3 +260,7 @@ Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 
 ## 2026-12-09 自主資料增補
 
 補收 Nano Banana 3、Muse Ember 1.1、Cohere Transcribe 2／Nano、HappyWan／Prime。共 484 個時間軸節點、49 品牌。不將產品整合或美國端點另計為模型。詳見[原廠發布與存取範圍](docs/UPDATE_2026-12-09.zh-TW.md)。
+
+## 2026-12-11 語音轉寫與工具增補
+
+補收 Google 與 Tether 共四款轉寫模型；Muse 台灣上線補入既有工具卡，不計入模型數。目前 490 個模型／版本節點、50 品牌。詳見[本批查核](docs/UPDATE_2026-12-11.zh-TW.md)。

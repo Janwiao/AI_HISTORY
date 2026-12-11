@@ -9,6 +9,7 @@
     ['Sber', [rule('gigachat', 'GigaChat', /^GigaChat\d+-\d+B-A\d+B$/i)]],
     ['Mind Lab', [rule('macaron', 'Macaron', /^Macaron-V\d+(?:\.\d+)*$/i)]],
     ['Baseten', [rule('baseten-decision', 'Base Labs 決策模型', /^(?:bison|groundhog)-\d+$/i)]],
+    ['Tether', [rule('transcribepsy', 'QVAC 語音轉寫', /^TranscribePsy2-(?:0\.6B|250M-EU-sub)$/i)]],
     ['Reson8', [rule('rumble', 'Rumble 語音轉寫', /^Rumble-\d+(?:-Flash)?$/i)]],
     ['Shanghai AI Lab', [rule('sage-science', 'Sage 科學研究支線', /^Sage-S\d+(?:\.\d+)*-Flash$/i)]],
     ['OVHcloud', [rule('olala', 'Olala', /^Olala-v\d+\.\d+-(?:mini-\d+A\d+B|translate|summarize)$/i)]],
@@ -61,6 +62,7 @@
     ]],
     ['Google', [
       rule('nano-banana', 'Nano Banana 影像', /^Nano Banana \d+(?:\.\d+)*(?: Pro)?$/i),
+      rule('gemini-transcribe', 'Gemini 語音轉寫', /^Gemini Transcribe(?: Live)? \d+(?:\.\d+)*$/i),
       rule('gemini-decision', 'Gemini Decision 決策支線', /^Gemini Decision \d+(?:\.\d+)*$/i),
       rule('gemini-omni', 'Gemini Omni 影片支線', /^Gemini Omni(?: \d+(?:\.\d+)*)? Flash$/i),
       rule('genie', 'Genie 世界模型', /^Genie \d+(?:\.\d+)*$/i),
@@ -143,7 +145,7 @@
     rule('voice', '語音（依原始類別）', /語音|音訊|text.to.speech|speech|audio/i)
   ];
   const specializedIds = new Set([
-    'granite-embedding-vision', 'clipstral', 'voxtral', 'codestral-embed', 'mai-image', 'microsoft-decision', 'liquid-decision', 'scribe', 'gemini-decision', 'embedding-gemma', 'kanana-decide', 'gpt-cyber', 'gemini-omni', 'genie', 'grok-voice', 'glm-legal', 'cohere-rerank', 'gpt-live', 'openai-image', 'openai-voice', 'openai-embedding', 'gemini-tts',
+    'granite-embedding-vision', 'clipstral', 'voxtral', 'codestral-embed', 'mai-image', 'microsoft-decision', 'liquid-decision', 'scribe', 'gemini-transcribe', 'transcribepsy', 'gemini-decision', 'embedding-gemma', 'kanana-decide', 'gpt-cyber', 'gemini-omni', 'genie', 'grok-voice', 'glm-legal', 'cohere-rerank', 'gpt-live', 'openai-image', 'openai-voice', 'openai-embedding', 'gemini-tts',
     'gemini-live', 'google-image', 'qwen-image', 'qwen-translation', 'qwen-voice',
     'qwen-embedding', 'qwen-rerank', 'translate-gemma', 'cohere-translation', 'cohere-embedding'
   ]);

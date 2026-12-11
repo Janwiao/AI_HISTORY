@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-12-10');
-  assert.equal(updates.additions.length,278);
-  assert.equal(new Set(updates.additions.map(D.key)).size,278);
+  assert.equal(updates.checkedAt,'2026-12-11');
+  assert.equal(updates.additions.length,282);
+  assert.equal(new Set(updates.additions.map(D.key)).size,282);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,278);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,282);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -605,4 +605,21 @@ test('December 10 additions keep release date and count Bolt quantizations once'
  assert.equal(bolt[0].sources.length,2);
  assert.match(bolt[0].note,/4\.09 GB/);
  assert.match(bolt[0].sources[1],/tree\/main$/);
+});
+
+test('December ASR entries distinguish hosted file/live APIs from European-only local weights',()=>{
+ const B=require('../assets/brand-data.js');
+ for (const [name,vendor,lane,open] of [
+  ['Gemini Transcribe 1','Google','gemini-transcribe',false],
+  ['Gemini Transcribe Live 1','Google','gemini-transcribe',false],
+  ['TranscribePsy2-0.6B','Tether','transcribepsy',true],
+  ['TranscribePsy2-250M-EU-sub','Tether','transcribepsy',true]
+ ]) {
+  const rows=updates.additions.filter(row=>row.model===name);
+  assert.equal(rows.length,1);const [row]=rows;
+  assert.equal(row.vendor,vendor);assert.equal(row.date,'2026-12-10');
+  assert.deepEqual(D.types(row),['voice']);assert.equal(B.family(row).id,lane);
+  assert.equal(D.tags(row).includes('OW'),open);
+  if(open)assert.match(row.note,/不含華語/);
+ }
 });

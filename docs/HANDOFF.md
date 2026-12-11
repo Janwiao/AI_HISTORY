@@ -281,3 +281,7 @@ GPT-6 Rosalind Research 以研究專用部署版本收錄（10/30），官方系
 ## 2026-12-07 模型說明與工具入口修正
 
 補正 Qwen 參數口徑、Salesforce 語音輸入限制及 Microsoft Copilot 入口；補註 Unity CLI MCP 並修正 SaaS 靜態計數。模型與卡片數不變。詳見[本批查核](UPDATE_2026-12-07.zh-TW.md)。
+
+## 2026-12-11 語音轉寫與工具增補
+
+補收 Google 與 Tether 共四款轉寫模型；Muse 台灣上線補入既有工具卡，不計入模型數。目前 490 個模型／版本節點、50 品牌。詳見[本批查核](UPDATE_2026-12-11.zh-TW.md)。

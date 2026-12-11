@@ -25,9 +25,9 @@ test('Agent product stays separate, carries preview scope and safe source link',
 test('changed runtime and manifest URLs use fresh cache revisions',()=>{
  const page=read('timeline.html');
  assert.ok(page.includes('assets/data.js?v=20261208-note1'));
- assert.ok(page.includes('assets/brand-data.js?v=20261210-models1'));
- assert.ok(page.includes('assets/explorer.js?v=20261210-models2'));
- assert.ok(read('assets/explorer.js').includes('data/updates.json?v=20261210-models2'));
+ assert.ok(page.includes('assets/brand-data.js?v=20261211-asr1'));
+ assert.ok(page.includes('assets/explorer.js?v=20261211-asr1'));
+ assert.ok(read('assets/explorer.js').includes('data/updates.json?v=20261211-asr1'));
 });
 
 
@@ -47,7 +47,7 @@ test('new Agent cards are dated product events with scoped previews and safe sou
   assert.equal(d.querySelectorAll('article.card').length,15);
   const studio=d.getElementById('mistral-studio'),muse=d.getElementById('meta-muse');
   for(const card of [studio,muse]){
-   assert.equal(card.dataset.k,'agent');assert.equal(card.dataset.checkedAt,card.id==='meta-muse'?'2026-11-09':'2026-11-06');
+   assert.equal(card.dataset.k,'agent');assert.equal(card.dataset.checkedAt,card.id==='meta-muse'?'2026-12-11':'2026-11-06');
    assert.ok(card.querySelector('time[datetime="2026-11-05"]'));
    assert.ok([...card.querySelectorAll('a')].every(a=>a.protocol==='https:'&&a.rel.includes('noopener')&&a.rel.includes('noreferrer')));
   }
@@ -66,12 +66,14 @@ test('Hermes security and Meta specialization are dated events in existing Agent
   const hermes=d.getElementById('hermes-agent'),muse=d.getElementById('meta-muse');
   assert.equal(d.querySelectorAll('article.card').length,15);
   for(const card of [hermes,muse]){
-   assert.equal(card.dataset.k,'agent');assert.equal(card.dataset.checkedAt,card===hermes?'2026-11-29':'2026-11-09');
+   assert.equal(card.dataset.k,'agent');assert.equal(card.dataset.checkedAt,card===hermes?'2026-11-29':'2026-12-11');
    assert.ok([...card.querySelectorAll('a')].every(a=>a.protocol==='https:'&&a.rel.includes('noopener')&&a.rel.includes('noreferrer')));
   }
   assert.ok(hermes.querySelector('time[datetime="2026-11-08"]'));
   assert.match(hermes.textContent,/不等於安全沙箱/);assert.match(hermes.textContent,/不是新模型/);assert.match(hermes.textContent,/Desktop 預設關閉/);
   assert.ok(muse.querySelector('time[datetime="2026-11-05"]'));assert.ok(muse.querySelector('time[datetime="2026-11-06"]'));
+  assert.ok(muse.querySelector('time[datetime="2026-12-10"]'));
+  assert.match(muse.textContent,/免費用量每週更新/);assert.match(muse.textContent,/在地合作服務陸續推出/);
   assert.match(muse.textContent,/Active Memory 與 Active Focus/);assert.match(muse.textContent,/未公布新模型型號、API 或開放權重/);
   for(const filter of ['coding','decision','agent','all']){
    selectCategory(d,filter);
