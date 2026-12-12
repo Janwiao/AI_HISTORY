@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020"><meta name="description" content="AI Note 社群模型索引：獨立開發者的微調、合併與地端模型，保留作者與原始來源。">
+<link rel="canonical" href="https://www.nori-labs.com/AI_HISTORY/community-models.html">
+<title>社群模型｜AI Note</title>
+<link rel="stylesheet" href="./assets/catalog.css?v=20261208-wiki1"><script defer src="./assets/catalog.js?v=20261208-wiki1"></script>
+<script src="./assets/theme.js?v=20261208-icons3"></script><link rel="stylesheet" href="./assets/theme.css?v=20261208-icons3"><link rel="icon" href="./favicon.ico?v=starnote1" sizes="16x16 32x32 48x48"><link rel="icon" type="image/svg+xml" href="./assets/ai-note-icon.svg" sizes="any"><link rel="stylesheet" href="./assets/site-shell.css?v=3"></head>
+<body>
+<a class="skip" href="#content">跳至內容</a>
+<header class="mast"><nav class="site-nav" aria-label="主要導覽"><a class="site-brand" href="./" aria-label="AI Note 首頁"><img src="./assets/ai-note-icon.svg" alt="" width="24" height="24">AI Note</a><div class="site-links"><a href="./">首頁</a><a href="./timeline.html">模型時間軸</a><a href="./community-models.html" aria-current="page" class="active">社群模型</a><a href="./agents.html">Agents &amp; Tools</a><a href="./skills.html">Skills</a><a href="./saas.html">產業 SaaS</a><a href="./benchmarks.html">模型評測</a><a href="./github.html">GitHub 熱門</a></div><button type="button" class="theme-picker" data-theme-picker aria-label="深色模式" aria-pressed="false"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg></button></nav></header>
+<main class="wrap" id="content">
+<section class="hero" aria-labelledby="page-title">
+<p class="eyebrow">資源索引 / 非官方發布</p><h1 id="page-title">社群模型</h1><p>收錄獨立開發者與社群發布的模型。從作者、基底與版本追溯到原始模型卡。</p>
+</section>
+<p class="notice">這裡與官方模型時間軸分開，不計入該頁的模型總數。同一模型的 GGUF 量化版本合併成一筆；本站不代管權重、不展示成人示例，也未實測模型行為。</p>
+<section class="catalog-filter" id="catalog-controls" aria-labelledby="catalog-filter-title" hidden>
+<div class="filter-heading"><h2 id="catalog-filter-title">篩選收錄</h2><button class="filter-reset" id="catalog-reset" type="button" disabled>清除篩選</button></div>
+<div class="controls">
+<label>搜尋<input type="search" id="catalog-query" placeholder="名稱、用途或標籤"></label>
+<label>分類<select id="catalog-category"><option value="all">全部</option><option value="roleplay">角色扮演</option></select></label>
+</div>
+<div class="filter-tags" id="catalog-tag-panel" role="group" aria-labelledby="catalog-tag-label">
+<p id="catalog-tag-label">主題標籤 <span>可搭配搜尋與分類使用</span></p>
+<div class="tag-list" id="catalog-tags"></div>
+</div>
+</section>
+<p class="count" id="catalog-count" role="status">1 筆收錄</p>
+<p class="notice" id="catalog-empty" hidden>沒有符合的項目。請換個關鍵字，或清除篩選再試一次。</p>
+<section class="grid" aria-label="收錄清單">
+<article class="entry" id="llama-3-taiwan-rp-nsfw-8b" data-category="roleplay" aria-labelledby="taiwan-rp-title">
+<p class="entry-kicker">角色扮演 · Ceis The Slug</p>
+<h2 id="taiwan-rp-title">Llama 3 Taiwan RP NSFW 8B 128K v1</h2>
+<div class="tag-list entry-tags" aria-label="主題標籤"><span class="tag-chip" data-tag="taiwan">台灣社群</span><span class="tag-chip" data-tag="traditional-chinese">繁體中文</span><span class="tag-chip" data-tag="local">地端模型</span><span class="tag-chip" data-tag="gguf">GGUF</span><span class="tag-chip" data-tag="nsfw">NSFW／成人向</span></div>
+<p>作者以 <strong>Llama-3-Taiwan-8B-Instruct-128k</strong> 為基底微調，用於繁中角色扮演。為社群發布版本，非 Meta 官方發布。作者標示成人向；使用前請查看模型卡與授權。</p>
+<p><strong>規格：</strong>約 8B 參數，檔案中繼資料標示 131,072 tokens 上下文，未在本站驗證實際長文表現。GGUF 提供多種量化，合併列於本卡。模型卡標示 Llama 3 授權。</p>
+<div class="entry-meta"><time datetime="2026-12-10">權重上傳 2026-12-10（台灣）</time> · <time datetime="2026-12-12">收錄查核 2026-12-12</time></div>
+<a href="https://huggingface.co/Ceistheslug/Llama-3-Taiwan-RP-NSFW-8B-128k-v1-GGUF" target="_blank" rel="noopener noreferrer">作者模型卡 ↗</a> · <a href="https://huggingface.co/Ceistheslug/Llama-3-Taiwan-RP-NSFW-8B-128k-v1-GGUF/commits/main" target="_blank" rel="noopener noreferrer">發布紀錄 ↗</a>
+</article>
+</section>
+</main>
+<footer class="wrap foot">AI Note · 社群模型與原始來源</footer>
+</body>
+</html>
