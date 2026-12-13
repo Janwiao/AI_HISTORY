@@ -9,6 +9,8 @@
     ['Sber', [rule('gigachat', 'GigaChat', /^GigaChat\d+-\d+B-A\d+B$/i)]],
     ['Mind Lab', [rule('macaron', 'Macaron', /^Macaron-V\d+(?:\.\d+)*$/i)]],
     ['Baseten', [rule('baseten-decision', 'Base Labs 決策模型', /^(?:bison|groundhog)-\d+$/i)]],
+    ['Black Forest Labs', [rule('flux-image', 'FLUX 影像', /^FLUX 3\.1 Image$/i), rule('flux-video', 'FLUX 影片', /^FLUX 3\.1 Video$/i)]],
+    ['AssemblyAI', [rule('assemblyai-tts', 'AssemblyAI 語音合成', /^AssemblyAI-TTS-\d+(?:\.\d+)*$/i)]],
     ['Tether', [rule('transcribepsy', 'QVAC 語音轉寫', /^TranscribePsy2-(?:0\.6B|250M-EU-sub)$/i)]],
     ['Reson8', [rule('rumble', 'Rumble 語音轉寫', /^Rumble-\d+(?:-Flash)?$/i)]],
     ['Shanghai AI Lab', [rule('sage-science', 'Sage 科學研究支線', /^Sage-S\d+(?:\.\d+)*-Flash$/i)]],
@@ -33,7 +35,7 @@
     ['Midjourney', [rule('niji', 'Niji 動漫影像', /^Niji \d+(?:\.\d+)*$/i)]],
     ['Ideogram', [rule('ideogram-image', 'Ideogram 影像', /^Ideogram \d+(?:\.\d+)*$/i)]],
     ['SenseTime', [rule('sensenova-u', 'SenseNova U 影像', /^SenseNova-U\d+(?:\.\d+)*-\d+B-MoT$/i), rule('sensenova-loop', 'SenseNova Loop', /^SenseNova-Loop-\d+B(?:-Preview)?$/i), rule('sensenova', 'SenseNova', /^SenseNova \d+(?:\.\d+)*(?: Flash)?$/i)]],
-    ['Thinking Machines Lab', [rule('inkling', 'Inkling', /^Inkling(?: \d+)?(?:[- ](?:Small|Mini))?$/i)]],
+    ['Thinking Machines Lab', [rule('inkling', 'Inkling', /^Inkling(?: \d+)?(?:[- ](?:Small|Mini(?: Base)?))?$/i)]],
     ['Tencent', [rule('hy-mt', '混元翻譯 Hy-MT', /^Hy-MT\d+(?:\.\d+)*-(?:1\.8B|7B|30B-A3B)$/i), rule('wepocket', 'WePocket 端側多模態', /^WePocketModel\d+\.\d+-[24]B$/i), rule('wemm-ecom', 'WeMM 電商理解', /^WeMM-Ecom-(?:0\.8B|2B|4B|9B|35B-A3B)$/i), rule('wemm-video', 'WeMM 影片理解', /^WeMM-Video-(?:2B|4B|9B|35B-A3B)$/i), rule('wevis-forensics', 'WeVis 影片鑑識', /^WeVisForensics$/i), rule('tencent-hy', 'Hy', /^Hy\d+(?:\.\d+)*(?: Preview| Flash)?$/i)]],
     ['Meituan', [rule('longcat-avatar', 'LongCat 數位人影片', /^LongCat-Video-Avatar \d+(?:\.\d+)*$/i), rule('longcat', 'LongCat', /^LongCat-\d+(?:\.\d+)*(?:-Preview)?$/i)]],
     ['OpenAI', [

@@ -268,3 +268,7 @@ Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 
 ## 2026-12-11 GPT-6.3 Astra
 
 補收 OpenAI GPT-6.3 Astra；影片、音訊及 Persistent mode 不另列模型。共 491 個模型／版本節點、50 品牌。[OpenAI 發布公告](https://openai.com/index/introducing-gpt-6-3-astra/)。
+
+## 2026-12-13 原廠模型補錄
+
+補收 Inkling 2 Mini Base、AssemblyAI-TTS-1.1、FLUX 3.1 Image／Video。官方時間軸共 495 個模型／版本節點、52 品牌；社群模型仍獨立。各節點日期為原廠發布日，不是本次收錄日。
