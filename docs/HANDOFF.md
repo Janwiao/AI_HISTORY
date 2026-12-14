@@ -293,3 +293,7 @@ GPT-6 Rosalind Research 以研究專用部署版本收錄（10/30），官方系
 ## 2026-12-13 原廠模型補錄
 
 補收 Inkling 2 Mini Base、AssemblyAI-TTS-1.1、FLUX 3.1 Image／Video。官方時間軸共 495 個模型／版本節點、52 品牌；社群模型仍獨立。各節點日期為原廠發布日，不是本次收錄日。
+
+## 2026-12-14 多模態與語音模型補錄
+
+補收 Kakao Kanana-2-o-1.3b、AssemblyAI-TTS-1 與 STT-3.7 三款轉寫模型。共 500 個官方時間軸節點、52 品牌，社群模型不列入。使用原廠發布日期，TTS-1 另註 changelog 的 GA 日期。
