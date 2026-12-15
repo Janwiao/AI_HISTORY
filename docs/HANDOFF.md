@@ -297,3 +297,7 @@ GPT-6 Rosalind Research 以研究專用部署版本收錄（10/30），官方系
 ## 2026-12-14 多模態與語音模型補錄
 
 補收 Kakao Kanana-2-o-1.3b、AssemblyAI-TTS-1 與 STT-3.7 三款轉寫模型。共 500 個官方時間軸節點、52 品牌，社群模型不列入。使用原廠發布日期，TTS-1 另註 changelog 的 GA 日期。
+
+## 2026-12-15 DeepSeek 修訂與 ChatGPT 產品整合
+
+補收原廠 12/14 發布的 DeepSeek-V4.1-Flash-1214，沿用既有 API 名稱並提供 MIT 權重。Chat 與 Work 的整合另記於工具目錄，不計入模型。模型時間軸共 501 筆、52 品牌；本輪不代表全史重驗。

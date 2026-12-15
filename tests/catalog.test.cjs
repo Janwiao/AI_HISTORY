@@ -63,7 +63,7 @@ test('Copilot and Doubao product cards are separate from model nodes', () => {
     const select=d.querySelector('#catalog-category');
     const choose=kind=>{select.value=kind;select.dispatchEvent(new w.Event('change'));};
     choose('assistant');
-    assert.deepEqual([...d.querySelectorAll('.card:not([hidden])')].map(c=>c.id),['microsoft-copilot','doubao-app']);
+    assert.deepEqual([...d.querySelectorAll('.card:not([hidden])')].map(c=>c.id),['microsoft-copilot','doubao-app','chatgpt']);
     choose('coding');
     assert.equal(d.getElementById('github-copilot').hidden,false);
     assert.equal(d.getElementById('microsoft-copilot').hidden,true);
@@ -151,4 +151,16 @@ test('chips from the filter or record intersect with category and text, and rest
       assert.equal(visible().length,total);
     } finally {dom.window.close();}
   }
+});
+
+test('ChatGPT integration is a dated product event with Codex still separate', () => {
+ const dom=new JSDOM(read('agents.html'));
+ try {
+  const d=dom.window.document,c=d.querySelector('#chatgpt');
+  assert.equal(c.dataset.category,'assistant');
+  assert.equal(c.querySelector('.event time').dateTime,'2026-12-14');
+  assert.match(c.querySelector('.event').textContent,/分批推出/);
+  assert.ok(c.querySelector('a[href$="20001733-bringing-chat-and-work-together-in-chatgpt"]'));
+  assert.ok(d.querySelector('#codex'));
+ } finally {dom.window.close();}
 });

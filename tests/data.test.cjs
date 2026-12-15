@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-12-14');
-  assert.equal(updates.additions.length,292);
-  assert.equal(new Set(updates.additions.map(D.key)).size,292);
+  assert.equal(updates.checkedAt,'2026-12-15');
+  assert.equal(updates.additions.length,293);
+  assert.equal(new Set(updates.additions.map(D.key)).size,293);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,292);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,293);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -673,4 +673,16 @@ test('Kakao omni and AssemblyAI speech backfill keep unique releases and API rol
  const omni=updates.additions.find(r=>r.model==='Kanana-2-o-1.3b');
  assert.equal(omni.date,'2026-12-11');assert.ok(D.tags(omni).includes('OW'));
  assert.ok(D.types(omni).includes('multimodal'));assert.equal(B.family(omni).id,'kanana-omni');
+});
+
+test('DeepSeek Flash 1214 is a dated open-weight revision, not a new API alias', () => {
+ const rows=updates.additions;
+ const latest=rows.find(r=>r.model==='DeepSeek-V4.1-Flash-1214');
+ const prev=rows.find(r=>r.model==='DeepSeek-V4.1-Flash-1017');
+ assert.equal(latest.date,'2026-12-14');
+ assert.equal(prev.date,'2026-10-17');
+ assert.ok(D.tags(latest).includes('OW'));
+ assert.match(latest.note,/deepseek-flash/);
+ assert.equal(require('../assets/brand-data.js').family(latest).id,'deepseek-v');
+ assert.ok(!rows.some(r=>r.model==='ChatGPT'));
 });

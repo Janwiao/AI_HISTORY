@@ -16,7 +16,7 @@ function selectCategory(d,category){
 }
 test('Agent product stays separate, carries preview scope and safe source link',()=>{
  const page=read('agents.html');
- assert.equal((page.match(/<article class="[^"]*\bcard\b[^"]*"/g)||[]).length,15);
+ assert.equal((page.match(/<article class="[^"]*\bcard\b[^"]*"/g)||[]).length,16);
  for(const name of ['dots','Hermes Agent','OpenClaw','Jev','Codex','Claude Code','Claude Duet']) assert.ok(page.includes(name));
  assert.match(page,/id="claude-duet" data-checked-at="2026-10-26"/);
  assert.match(page,/美國 Pro／Max 使用者候補申請/);
@@ -25,9 +25,9 @@ test('Agent product stays separate, carries preview scope and safe source link',
 test('changed runtime and manifest URLs use fresh cache revisions',()=>{
  const page=read('timeline.html');
  assert.ok(page.includes('assets/data.js?v=20261208-note1'));
- assert.ok(page.includes('assets/brand-data.js?v=20261214-catalog1'));
- assert.ok(page.includes('assets/explorer.js?v=20261214-catalog1'));
- assert.ok(read('assets/explorer.js').includes('data/updates.json?v=20261214-catalog1'));
+ assert.ok(page.includes('assets/brand-data.js?v=20261215-catalog1'));
+ assert.ok(page.includes('assets/explorer.js?v=20261215-catalog1'));
+ assert.ok(read('assets/explorer.js').includes('data/updates.json?v=20261215-catalog1'));
 });
 
 
@@ -36,7 +36,7 @@ test('dots texting stays a US Pro beta product event, preserving original cards'
  assert.match(page,/data-product="openai-dots" data-checked-at="2026-12-03"/);
  assert.match(page,/2026-10-28 · Texting beta/);assert.match(page,/美國 Pro/);assert.match(page,/iMessage 或 RCS/);
  assert.match(page,/不是新模型或全球全面開放/);
- assert.equal((page.match(/<article class="[^"]*\bcard\b[^"]*"/g)||[]).length,15);
+ assert.equal((page.match(/<article class="[^"]*\bcard\b[^"]*"/g)||[]).length,16);
 });
 
 
@@ -44,7 +44,7 @@ test('dots texting stays a US Pro beta product event, preserving original cards'
 test('new Agent cards are dated product events with scoped previews and safe sources',()=>{
  const dom=bootAgents();const d=dom.window.document;
  try{
-  assert.equal(d.querySelectorAll('article.card').length,15);
+  assert.equal(d.querySelectorAll('article.card').length,16);
   const studio=d.getElementById('mistral-studio'),muse=d.getElementById('meta-muse');
   for(const card of [studio,muse]){
    assert.equal(card.dataset.k,'agent');assert.equal(card.dataset.checkedAt,card.id==='meta-muse'?'2026-12-11':'2026-11-06');
@@ -64,7 +64,7 @@ test('Hermes security and Meta specialization are dated events in existing Agent
  const dom=bootAgents();const d=dom.window.document;
  try{
   const hermes=d.getElementById('hermes-agent'),muse=d.getElementById('meta-muse');
-  assert.equal(d.querySelectorAll('article.card').length,15);
+  assert.equal(d.querySelectorAll('article.card').length,16);
   for(const card of [hermes,muse]){
    assert.equal(card.dataset.k,'agent');assert.equal(card.dataset.checkedAt,card===hermes?'2026-11-29':'2026-12-11');
    assert.ok([...card.querySelectorAll('a')].every(a=>a.protocol==='https:'&&a.rel.includes('noopener')&&a.rel.includes('noreferrer')));
@@ -112,7 +112,7 @@ test('Hermes and OpenClaw milestones retain Agent classification, dates and sour
     assert.equal(card.hidden,filter==='coding');
    }
   }
-  assert.equal(d.querySelectorAll('article.card').length,15);
+  assert.equal(d.querySelectorAll('article.card').length,16);
  }finally{dom.window.close()}
 });
 
