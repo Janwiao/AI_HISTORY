@@ -46,10 +46,10 @@ test('UMD exposes the same small API in a browser without dependencies', () => {
   assert.equal(context.window.BrandEvolutionData.family({ vendor: 'OpenAI', model: 'GPT-4' }).id, 'gpt');
 });
 
-test('all 501 merged nodes are retained exactly once with no product injection', () => {
+test('all 503 merged nodes are retained exactly once with no product injection', () => {
   assert.equal(baseline().length, 208);
-  assert.equal(records.length, 501);
-  assert.equal(new Set(records.map(D.key)).size, 501);
+  assert.equal(records.length, 503);
+  assert.equal(new Set(records.map(D.key)).size, 503);
   const all = [];
   for (const vendor of new Set(records.map(row => row.vendor))) {
     const lanes = B.group(records, vendor);
@@ -176,7 +176,7 @@ test('Qwen preview retains Qwen family while Decision and Scribe have distinct s
  for(const [name,id] of [['Qwen4-Max-Preview','qwen'],['Gemini Decision 1','gemini-decision'],['Scribe v3','scribe'],['Scribe v3 Live','scribe']]){
   const row=updates.additions.find(r=>r.model===name);assert.equal(B.family(row).id,id);
  }
- assert.equal(new Set(records.map(r=>r.vendor)).size,52);
+ assert.equal(new Set(records.map(r=>r.vendor)).size,54);
  assert.equal(B.group(records,'ElevenLabs').length,1);
  assert.equal(B.group(records,'ElevenLabs')[0].rows.length,2);
 });
@@ -258,4 +258,20 @@ test('specialist backfill keeps code generation, image inputs, and transcription
   assert.ok(D.tags(get('Voxtral Realtime')).includes('OW'));
   assert.ok(!D.types(get('Pixtral Large')).includes('image'));
   assert.match(get('Voxtral TTS').note,/CC BY-NC/);
+});
+
+test('PixVerse V7 and Clef 2 retain primary dates, source URLs and distinct model lanes', () => {
+  for (const [model,date,lane,type,source] of [
+    ['PixVerse V7','2026-12-15','pixverse-video','video','https://pixverse.ai/en/blog/pixverse-unveils-v7'],
+    ['Clef 2','2026-12-11','clef-decision','decision','https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/']
+  ]) {
+    const matches=records.filter(r=>r.model===model);
+    assert.equal(matches.length,1,model);
+    const [row]=matches;
+    assert.equal(row.date,date);
+    assert.equal(row.sources[0],source);
+    assert.equal(B.family(row).id,lane);
+    assert.ok(D.types(row).includes(type));
+    assert.ok(!D.types(row).includes('general'));
+  }
 });

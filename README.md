@@ -280,3 +280,7 @@ Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 
 ## 2026-12-15 DeepSeek 修訂與 ChatGPT 產品整合
 
 補收原廠 12/14 發布的 DeepSeek-V4.1-Flash-1214，沿用既有 API 名稱並提供 MIT 權重。Chat 與 Work 的整合另記於工具目錄，不計入模型。模型時間軸共 501 筆、52 品牌；本輪不代表全史重驗。
+
+## 2026-12-16 影片與決策模型增補
+
+補收 12/15 正式發布的 PixVerse V7，以及 12/11 在 Workers AI 推出的 Cloudflare Clef 2。前者是影片模型，後者是多模態決策模型，並提供 Apache-2.0 權重。時間軸共 503 筆、54 品牌；本次僅查核這兩筆。

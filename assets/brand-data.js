@@ -5,6 +5,8 @@
   const OTHER = { id: 'other', label: '其他／未分類' };
   const rule = (id, label, pattern) => ({ id, label, pattern });
   const catalogs = new Map([
+    ['PixVerse', [rule('pixverse-video', 'PixVerse 影片', /^PixVerse V\d+(?:\.\d+)*$/i)]],
+    ['Cloudflare', [rule('clef-decision', 'Clef 決策模型', /^Clef(?: \d+|-flash)?$/i)]],
     ['MemTensor', [rule('memt', 'MemT 原生記憶', /^MemT-\d+(?:\.\d+)*-(?:Nano|Flash|Pro)$/i)]],
     ['Sber', [rule('gigachat', 'GigaChat', /^GigaChat\d+-\d+B-A\d+B$/i)]],
     ['Mind Lab', [rule('macaron', 'Macaron', /^Macaron-V\d+(?:\.\d+)*$/i)]],
