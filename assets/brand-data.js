@@ -70,8 +70,9 @@
       rule('gemini-decision', 'Gemini Decision 決策支線', /^Gemini Decision \d+(?:\.\d+)*$/i),
       rule('gemini-omni', 'Gemini Omni 影片支線', /^Gemini Omni(?: \d+(?:\.\d+)*)? Flash$/i),
       rule('genie', 'Genie 世界模型', /^Genie \d+(?:\.\d+)*$/i),
+      rule('lyria', 'Lyria 音樂生成', /^Lyria \d+(?:\.\d+)*$/i),
       rule('gemini-tts', 'Gemini TTS', /^Gemini \d+(?:\.\d+)* Flash(?:-Lite)? TTS$/i),
-      rule('gemini-live', 'Gemini Live', /^Gemini \d+(?:\.\d+)* Live(?: with Live Avatar| Translate)?$/i),
+      rule('gemini-live', 'Gemini Live', /^Gemini (?:\d+(?:\.\d+)* Live(?: with Live Avatar| Translate)?|Live(?: Duplex)? \d+(?:\.\d+)*)$/i),
       rule('gemini', 'Gemini', /^Gemini (?:\d+(?:\.\d+)*(?: [a-z\d-]+)*|Omni Flash)$/i),
       rule('embedding-gemma', 'EmbeddingGemma', /^EmbeddingGemma \d+(?:\.\d+)*$/i),
       rule('translate-gemma', 'TranslateGemma', /^TranslateGemma \d+B$/i),
@@ -125,7 +126,7 @@
     ]],
     ['AI21 Labs', [rule('jamba', 'Jamba', /^Jamba(?:\d+)?(?:[- ][a-z\d.]+)*$/i)]],
     ['Perplexity', [rule('pplx-decider', 'Decider 決策模型', /^Decider(?: Flash)? v\d+(?:\.\d+)*$/i), rule('sonar', 'Sonar', /^Sonar(?: (?:Pro|API|Deep|Research|Reasoning))*$/i)]],
-    ['NVIDIA', [rule('nemotron-bolt', 'Nemotron Bolt', /^Nemotron-3\.5-Bolt-E2B$/i), rule('nemotron-parse', 'Nemotron 文件解析', /^Nemotron-3\.5-Parse$/i), rule('nemotron-embed', 'Nemotron Embed', /^Nemotron-3\.5-Embed-/i), rule('nemotron-rerank', 'Nemotron Rerank', /^Nemotron-3\.5-Rerank-/i), rule('nemotron-labs-image', 'Nemotron Labs 影像', /^Nemotron-Labs-Image-/i), rule('nemotron', 'Nemotron', /^(?:Llama Nemotron Reasoning Family|Llama-\d+(?:\.\d+)*-Nemotron-[a-z\d-]+|Nemotron \d+(?:\.\d+)*(?: [a-z\d]+)*)$/i)]],
+    ['NVIDIA', [rule('nemotron-decision', 'Nemotron Decision', /^Nemotron \d+(?:\.\d+)* Decision \d+B$/i), rule('nemotron-bolt', 'Nemotron Bolt', /^Nemotron-3\.5-Bolt-E2B$/i), rule('nemotron-parse', 'Nemotron 文件解析', /^Nemotron-3\.5-Parse$/i), rule('nemotron-embed', 'Nemotron Embed', /^Nemotron-3\.5-Embed-/i), rule('nemotron-rerank', 'Nemotron Rerank', /^Nemotron-3\.5-Rerank-/i), rule('nemotron-labs-image', 'Nemotron Labs 影像', /^Nemotron-Labs-Image-/i), rule('nemotron', 'Nemotron', /^(?:Llama Nemotron Reasoning Family|Llama-\d+(?:\.\d+)*-Nemotron-[a-z\d-]+|Nemotron \d+(?:\.\d+)*(?: [a-z\d]+)*)$/i)]],
     ['StepFun', [rule('step', 'Step', /^Step \d+(?:\.\d+)*(?: Preview)?$/i)]],
     ['Upstage', [rule('solar-mini', 'Solar Mini', /^Solar Mini \d+(?:\.\d+)*(?: Preview)?$/i)]],
     ['Amazon', [rule('nova', 'Amazon Nova', /^Amazon Nova (?:Micro \/ Lite \/ Pro|Premier)$/i), rule('ergo', 'Amazon Ergo', /^Amazon Ergo[- ]/i)]],
@@ -150,7 +151,7 @@
   ];
   const specializedIds = new Set([
     'granite-embedding-vision', 'clipstral', 'voxtral', 'codestral-embed', 'mai-image', 'microsoft-decision', 'liquid-decision', 'scribe', 'gemini-transcribe', 'transcribepsy', 'gemini-decision', 'embedding-gemma', 'kanana-decide', 'gpt-cyber', 'gemini-omni', 'genie', 'grok-voice', 'glm-legal', 'cohere-rerank', 'gpt-live', 'openai-image', 'openai-voice', 'openai-embedding', 'gemini-tts',
-    'gemini-live', 'google-image', 'qwen-image', 'qwen-translation', 'qwen-voice',
+    'gemini-live', 'lyria', 'nemotron-decision', 'google-image', 'qwen-image', 'qwen-translation', 'qwen-voice',
     'qwen-embedding', 'qwen-rerank', 'translate-gemma', 'cohere-translation', 'cohere-embedding'
   ]);
   function resolve(row) {

@@ -46,10 +46,10 @@ test('UMD exposes the same small API in a browser without dependencies', () => {
   assert.equal(context.window.BrandEvolutionData.family({ vendor: 'OpenAI', model: 'GPT-4' }).id, 'gpt');
 });
 
-test('all 503 merged nodes are retained exactly once with no product injection', () => {
+test('all 508 merged nodes are retained exactly once with no product injection', () => {
   assert.equal(baseline().length, 208);
-  assert.equal(records.length, 503);
-  assert.equal(new Set(records.map(D.key)).size, 503);
+  assert.equal(records.length, 508);
+  assert.equal(new Set(records.map(D.key)).size, 508);
   const all = [];
   for (const vendor of new Set(records.map(row => row.vendor))) {
     const lanes = B.group(records, vendor);
@@ -274,4 +274,30 @@ test('PixVerse V7 and Clef 2 retain primary dates, source URLs and distinct mode
     assert.ok(D.types(row).includes(type));
     assert.ok(!D.types(row).includes('general'));
   }
+});
+
+test('December 17 catalog preserves release, rollout and deprecation distinctions', () => {
+  const get = name => {
+    const rows = records.filter(row => row.model === name);
+    assert.equal(rows.length, 1, name);
+    return rows[0];
+  };
+  for (const [name,date,lane,type] of [
+    ['Gemini Live 1','2026-12-16','gemini-live','voice'],
+    ['Gemini Live Duplex 1','2026-12-16','gemini-live','voice'],
+    ['Gemini Decision 2','2026-12-15','gemini-decision','decision'],
+    ['Lyria 4','2026-12-15','lyria','music'],
+    ['Nemotron 3.5 Decision 8B','2026-12-15','nemotron-decision','decision']
+  ]) {
+    const row=get(name);
+    assert.equal(row.date,date);
+    assert.equal(B.family(row).id,lane);
+    assert.ok(D.matches(row,{type}));
+    assert.ok(!D.types(row).includes('general'));
+  }
+  assert.match(get('Gemini Live Duplex 1').note,/v1beta/);
+  assert.match(get('Lyria 4').note,/付費層/);
+  assert.match(get('Nemotron 3.5 Decision 8B').note,/OpenMDW 1\.1/);
+  assert.equal(get('Gemini 4 Argon').date,'2026-09-30');
+  assert.match(get('Gemini 4 Argon').note,/12\/15 已從 AI Studio/);
 });

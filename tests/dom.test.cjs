@@ -76,9 +76,9 @@ test('new brands and decision filter retain list, timeline, details and brand na
   }finally{c.dom.window.close()}
  }
 });
-test('desktop loads 503 unique records, all dates and 54 brands at readable scale; updates closed', async()=>{
+test('desktop loads 508 unique records, all dates and 54 brands at readable scale; updates closed', async()=>{
   const c=await boot();try{
-    assert.deepEqual(c.errors,[]);assert.equal(c.d.querySelectorAll('.node').length,503);assert.equal(c.d.querySelectorAll('.model-card').length,503);
+    assert.deepEqual(c.errors,[]);assert.equal(c.d.querySelectorAll('.node').length,508);assert.equal(c.d.querySelectorAll('.model-card').length,508);
     assert.equal(c.d.querySelectorAll('#brandJump option[value]:not([value=""])').length,54);assert.equal(c.d.getElementById('pct').textContent,'100%');
     assert.equal(c.d.getElementById('updatesPanel').open,false);assert.equal(c.d.getElementById('listResults').hidden,true);
     assert.equal(c.d.querySelectorAll('.model-card time[datetime="2026-05"]').length,1);
@@ -99,7 +99,7 @@ test('filter intersections, empty/reset, capability search and URL restoration',
     assert.equal(c.d.querySelectorAll('.node').length,1);assert.match(c.w.location.search,/brand=Alibaba/);
     c.d.getElementById('search').value='nonexistent';c.d.getElementById('search').dispatchEvent(new c.w.Event('input'));await wait(170);
     assert.equal(c.d.getElementById('emptyState').hidden,false);assert.equal(c.v.hidden,true);
-    c.click('emptyReset');assert.equal(c.d.querySelectorAll('.node').length,503);assert.equal(c.d.getElementById('emptyState').hidden,true);
+    c.click('emptyReset');assert.equal(c.d.querySelectorAll('.node').length,508);assert.equal(c.d.getElementById('emptyState').hidden,true);
     c.d.getElementById('search').value='推理';c.d.getElementById('search').dispatchEvent(new c.w.Event('input'));await wait(170);
     assert.ok(c.d.querySelectorAll('.node').length>=75);
     c.w.history.pushState({},'', '?brand=Alibaba&year=2026&type=image&view=list');c.w.dispatchEvent(new c.w.PopStateEvent('popstate'));
@@ -219,7 +219,7 @@ test('Rerank filter is selectable and excludes Embed while cumulative scope is e
   const cards=[...c.d.querySelectorAll('.model-card')];
   assert.equal(cards.length,7);
   for(const name of ['Rerank 5 Fast','Rerank 5 Pro','Nemotron-3.5-Rerank-1B-BF16','Nemotron-3.5-Rerank-8B-BF16','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-Reranker-8B']) assert.ok(cards.some(card=>card.textContent.includes(name)));
-  assert.match(c.d.getElementById('scope').textContent,/累計收錄 295 筆增量/);
+  assert.match(c.d.getElementById('scope').textContent,/累計收錄 300 筆增量/);
   assert.match(c.d.getElementById('scope').textContent,/不代表全部當日發布或重新查核/);
  }finally{c.dom.window.close()}
 });
@@ -368,7 +368,7 @@ test('November 12 models support capability filters, timeline, details, sources 
  for(const [brand,name,type,date] of [['Alibaba','Qwen4-Max-Preview','general','2026-11-11'],['Google','Gemini Decision 1','decision','2026-11-11'],['ElevenLabs','Scribe v3 Live','voice','2026-11-10']]){
   const c=await boot({mobile:true,url:`https://example.test/AI_HISTORY/?brand=${brand}&q=${encodeURIComponent(name)}&type=${type}&view=list`});try{
    assert.deepEqual(c.errors,[]);assert.equal(c.d.getElementById('brandJump').value,brand);
-   const count=brand==='Alibaba'?2:1; // GA notes refer back to the exact Preview name.
+   const count=brand==='Alibaba'||brand==='Google'?2:1; // Later releases can refer back to the exact prior model name.
    assert.equal(c.d.querySelectorAll('.model-card').length,count);assert.equal(c.d.querySelectorAll('.node').length,count);
    [...c.d.querySelectorAll('.model-card .model-title')].find(btn=>btn.textContent===name).click();assert.equal(c.d.getElementById('detailTitle').textContent,name);
    assert.ok(c.d.getElementById('detailMeta').textContent.includes(date));
@@ -505,4 +505,16 @@ test('every brand has an accessible-name-preserving icon or initials in the time
     assert.ok(c.d.querySelector('#listResults [data-brand="Google"] use[href$="#google-brand"]'));
     assert.equal(c.d.querySelector('.lane-label [data-brand="SenseTime"] .vendor-icon text').textContent, 'SE');
   } finally { c.dom.window.close(); }
+});
+
+test('Lyria can be found with the music capability filter in the mobile list and timeline', async()=>{
+ const c=await boot({mobile:true,url:'https://example.test/AI_HISTORY/?brand=Google&type=music&view=list'});try{
+  assert.deepEqual(c.errors,[]);
+  assert.equal(c.d.getElementById('typeFilter').value,'music');
+  assert.equal(c.d.querySelectorAll('.node').length,1);
+  const title=c.d.querySelector('#listResults .model-title');
+  assert.equal(title.textContent,'Lyria 4'); title.click();
+  assert.match(c.d.getElementById('detailMeta').textContent,/2026-12-15/);
+  assert.match(c.d.getElementById('detailTags').textContent,/音樂生成/);
+ }finally{c.dom.window.close()}
 });

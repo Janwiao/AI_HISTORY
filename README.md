@@ -284,3 +284,7 @@ Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 
 ## 2026-12-16 影片與決策模型增補
 
 補收 12/15 正式發布的 PixVerse V7，以及 12/11 在 Workers AI 推出的 Cloudflare Clef 2。前者是影片模型，後者是多模態決策模型，並提供 Apache-2.0 權重。時間軸共 503 筆、54 品牌；本次僅查核這兩筆。
+
+## 2026-12-17 即時語音、音樂與決策模型
+
+增補 Gemini Live 1／Live Duplex 1（12/16），以及 Gemini Decision 2、Lyria 4、Nemotron 3.5 Decision 8B（12/15）。既有 Gemini 4 Argon 補記 12/15 退場，不新增版本。共 508 筆、54 品牌；本批局部查核。
