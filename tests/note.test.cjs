@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const {JSDOM} = require('jsdom');
 const read = f => readFileSync(path.join(__dirname,'..',f),'utf8');
 const base = 'https://www.nori-labs.com/AI_HISTORY/';
-const routes = ['index.html','qwen3-vl.html','timeline.html','agents.html','skills.html','saas.html','benchmarks.html'];
+const routes = ['index.html','qwen3-vl.html','timeline.html','agents.html','skills.html','saas.html','benchmarks.html','features.html'];
 
 test('root canonical and verification tag remain; seven pages share theme switch and sitemap', () => {
   for (const file of routes) {
@@ -69,7 +69,7 @@ test('home searches historical models and catalog cards through current source d
   await find(()=>!!d.querySelector('#matches a[href="./qwen3-vl.html"]'));
   assert.ok(d.querySelector('#matches a[href*="timeline.html?view=list#model="]'));
   const form=d.querySelector('.search');
-  for (const [q, url] of [['GitHub Copilot','agents.html?q=GitHub%20Copilot#github-copilot'],['Terminal-Bench','benchmarks.html?q=']]) {
+  for (const [q, url] of [['GitHub Copilot','agents.html?q=GitHub%20Copilot#github-copilot'],['Terminal-Bench','benchmarks.html?q='],['Skydive','features.html?q=Skydive#skydive']]) {
     form.elements.q.value=q;form.dispatchEvent(new w.Event('submit',{cancelable:true}));
     await find(()=>[...d.querySelectorAll('#matches a')].some(x=>x.getAttribute('href').includes(url)));
   }

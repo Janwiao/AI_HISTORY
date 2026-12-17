@@ -1,0 +1,47 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+const {JSDOM} = require('jsdom');
+const read = p => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
+const home = 'https://www.nori-labs.com/AI_HISTORY/';
+test('product features are linked on all public pages and do not enter the model data', () => {
+  const xml = new JSDOM(read('sitemap.xml'), {contentType:'text/xml'});
+  const urls = [...xml.window.document.querySelectorAll('loc')].map(x => x.textContent);
+  assert.ok(urls.includes(home + 'features.html'));
+  for (const url of urls) {
+    const file = url.slice(home.length) || 'index.html';
+    const view = new JSDOM(read(file), {url});
+    const matches = [...view.window.document.querySelectorAll('.site-links a')].filter(a => a.href === home + 'features.html');
+    assert.equal(matches.length, 1, file);
+    assert.equal(matches[0].getAttribute('aria-current'), file === 'features.html' ? 'page' : null, file);
+    view.window.close();
+  }
+  xml.window.close();
+  assert.doesNotMatch(read('assets/data.js'), /model:\s*['"]Skydive/);
+});
+test('feature index supports combined use and brand filters, direct search, reset and stable links', () => {
+  const {window:w} = new JSDOM(read('features.html'), {url:home+'features.html?category=operate&tag=openai',runScripts:'outside-only'});
+  const d = w.document;
+  const all = [...d.querySelectorAll('article.entry')];
+  const visible = () => [...d.querySelectorAll('.entry:not([hidden])')].map(x => x.id);
+  assert.equal(new Set(all.map(x => x.id)).size, all.length);
+  assert.equal(new Set(all.map(x => x.querySelector('[data-tag]').dataset.tag)).size, 7);
+  assert.ok(all.every(x => /^https:\/\//.test(x.querySelector('.links a').href)));
+  w.eval(read('assets/catalog.js'));
+  assert.deepEqual(visible(), ['skydive']);
+  d.getElementById('catalog-reset').click();
+  assert.equal(visible().length, all.length);
+  const category = d.getElementById('catalog-category');
+  category.value = 'research';
+  category.dispatchEvent(new w.Event('change'));
+  assert.equal(visible().length, 4);
+  d.querySelector('#catalog-tags [data-tag="google"]').click();
+  assert.deepEqual(visible(), ['gemini-deep-research']);
+  assert.equal(new URL(w.location.href).searchParams.get('tag'), 'google');
+  const field = d.getElementById('catalog-query');
+  field.value = 'not-a-feature';
+  field.dispatchEvent(new w.Event('input'));
+  assert.equal(d.getElementById('catalog-empty').hidden, false);
+  w.close();
+});

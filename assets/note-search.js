@@ -7,7 +7,7 @@
   const list = document.getElementById('matches');
   const status = area.querySelector('[role=status]');
   const more = document.getElementById('more-results');
-  const groups = [['agents', 'Agents 與工具'], ['skills', 'Skills'], ['saas', '產業 SaaS'], ['benchmarks', '模型評測']];
+  const groups = [['agents', 'Agents 與工具'], ['features', '產品功能'], ['skills', 'Skills'], ['saas', '產業 SaaS'], ['benchmarks', '模型評測']];
   const norm = value => String(value).toLocaleLowerCase().normalize('NFKC').trim();
   const parse = text => new DOMParser().parseFromString(text, 'text/html');
   async function fetchChecked(url) {
