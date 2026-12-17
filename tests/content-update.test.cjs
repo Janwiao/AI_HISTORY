@@ -18,9 +18,15 @@ test('Agent product stays separate, carries preview scope and safe source link',
  const page=read('agents.html');
  assert.equal((page.match(/<article class="[^"]*\bcard\b[^"]*"/g)||[]).length,16);
  for(const name of ['dots','Hermes Agent','OpenClaw','Jev','Codex','Claude Code','Claude Duet']) assert.ok(page.includes(name));
- assert.match(page,/id="claude-duet" data-checked-at="2026-10-26"/);
+ assert.match(page,/id="claude-duet" data-checked-at="2026-12-17"/);
  assert.match(page,/美國 Pro／Max 使用者候補申請/);
  assert.match(page,/href="https:\/\/claude.com\/resources\/articles\/claude-duet" target="_blank" rel="noopener noreferrer"/);
+ const duet=page.match(/id="claude-duet"[\s\S]*?<\/article>/)?.[0] || '';
+ assert.match(duet,/2026-10-21[\s\S]*2026-12-10/);
+ assert.match(duet,/台灣在支援名單內/);
+ assert.match(duet,/不計入五小時額度/);
+ assert.ok(duet.includes('https://claude.com/changelog/claude-duet-out-of-research-preview'));
+ assert.ok(duet.includes('https://support.claude.com/en/articles/17631495-get-started-with-claude-duet'));
 });
 test('changed runtime and manifest URLs use fresh cache revisions',()=>{
  const page=read('timeline.html');
