@@ -76,9 +76,9 @@ test('new brands and decision filter retain list, timeline, details and brand na
   }finally{c.dom.window.close()}
  }
 });
-test('desktop loads 508 unique records, all dates and 54 brands at readable scale; updates closed', async()=>{
+test('desktop loads 511 unique records, all dates and 54 brands at readable scale; updates closed', async()=>{
   const c=await boot();try{
-    assert.deepEqual(c.errors,[]);assert.equal(c.d.querySelectorAll('.node').length,508);assert.equal(c.d.querySelectorAll('.model-card').length,508);
+    assert.deepEqual(c.errors,[]);assert.equal(c.d.querySelectorAll('.node').length,511);assert.equal(c.d.querySelectorAll('.model-card').length,511);
     assert.equal(c.d.querySelectorAll('#brandJump option[value]:not([value=""])').length,54);assert.equal(c.d.getElementById('pct').textContent,'100%');
     assert.equal(c.d.getElementById('updatesPanel').open,false);assert.equal(c.d.getElementById('listResults').hidden,true);
     assert.equal(c.d.querySelectorAll('.model-card time[datetime="2026-05"]').length,1);
@@ -99,7 +99,7 @@ test('filter intersections, empty/reset, capability search and URL restoration',
     assert.equal(c.d.querySelectorAll('.node').length,1);assert.match(c.w.location.search,/brand=Alibaba/);
     c.d.getElementById('search').value='nonexistent';c.d.getElementById('search').dispatchEvent(new c.w.Event('input'));await wait(170);
     assert.equal(c.d.getElementById('emptyState').hidden,false);assert.equal(c.v.hidden,true);
-    c.click('emptyReset');assert.equal(c.d.querySelectorAll('.node').length,508);assert.equal(c.d.getElementById('emptyState').hidden,true);
+    c.click('emptyReset');assert.equal(c.d.querySelectorAll('.node').length,511);assert.equal(c.d.getElementById('emptyState').hidden,true);
     c.d.getElementById('search').value='推理';c.d.getElementById('search').dispatchEvent(new c.w.Event('input'));await wait(170);
     assert.ok(c.d.querySelectorAll('.node').length>=75);
     c.w.history.pushState({},'', '?brand=Alibaba&year=2026&type=image&view=list');c.w.dispatchEvent(new c.w.PopStateEvent('popstate'));
@@ -219,7 +219,7 @@ test('Rerank filter is selectable and excludes Embed while cumulative scope is e
   const cards=[...c.d.querySelectorAll('.model-card')];
   assert.equal(cards.length,7);
   for(const name of ['Rerank 5 Fast','Rerank 5 Pro','Nemotron-3.5-Rerank-1B-BF16','Nemotron-3.5-Rerank-8B-BF16','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-Reranker-8B']) assert.ok(cards.some(card=>card.textContent.includes(name)));
-  assert.match(c.d.getElementById('scope').textContent,/累計收錄 300 筆增量/);
+  assert.match(c.d.getElementById('scope').textContent,/累計收錄 303 筆增量/);
   assert.match(c.d.getElementById('scope').textContent,/不代表全部當日發布或重新查核/);
  }finally{c.dom.window.close()}
 });
@@ -306,7 +306,7 @@ test('new cyber and video filters retain detail and brand lanes',async()=>{
 test('Tencent new brand is present in filter, timeline, list and brand dialog',async()=>{
  const c=await boot({url:'https://example.test/AI_HISTORY/?brand=Tencent&view=list'});try{
   assert.deepEqual(c.errors,[]);assert.equal(c.d.getElementById('brandJump').value,'Tencent');
-  assert.equal(c.d.querySelectorAll('.model-card').length,17);assert.equal(c.d.querySelectorAll('.node').length,17);
+  assert.equal(c.d.querySelectorAll('.model-card').length,20);assert.equal(c.d.querySelectorAll('.node').length,20);
   assert.match(c.d.getElementById('listResults').textContent,/Hy4 flash/);
   assert.match(c.d.getElementById('listResults').textContent,/WeMM-Video-35B-A3B/);
   assert.match(c.d.getElementById('listResults').textContent,/WeVisForensics/);
@@ -516,5 +516,15 @@ test('Lyria can be found with the music capability filter in the mobile list and
   assert.equal(title.textContent,'Lyria 4'); title.click();
   assert.match(c.d.getElementById('detailMeta').textContent,/2026-12-15/);
   assert.match(c.d.getElementById('detailTags').textContent,/音樂生成/);
+ }finally{c.dom.window.close()}
+});
+
+test('3D capability lists just the two Hy3D models and restores a mobile deep link',async()=>{
+ const c=await boot({mobile:true,url:'https://example.test/AI_HISTORY/?brand=Tencent&type=3d&view=list'});try{
+  assert.deepEqual(c.errors,[]);
+  assert.equal(c.d.getElementById('typeFilter').value,'3d');
+  assert.equal(c.d.querySelectorAll('.model-card').length,2);
+  assert.match(c.d.getElementById('listResults').textContent,/Hy3D 3\.6 flash/);
+  assert.doesNotMatch(c.d.getElementById('listResults').textContent,/Hy Image/);
  }finally{c.dom.window.close()}
 });

@@ -288,3 +288,7 @@ Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 
 ## 2026-12-17 即時語音、音樂與決策模型
 
 增補 Gemini Live 1／Live Duplex 1（12/16），以及 Gemini Decision 2、Lyria 4、Nemotron 3.5 Decision 8B（12/15）。既有 Gemini 4 Argon 補記 12/15 退場，不新增版本。共 508 筆、54 品牌；本批局部查核。
+
+## 2026-12-18 騰訊 3D 與影像模型補錄
+
+補收 Hy3D 3.6（11/30）、Hy3D 3.6 flash（12/15）與 Hy Image 3.5 正式版（官方部落格 12/16，另有 12/17 社群公告）。新增 3D 資產生成能力篩選；官方模型時間軸共 511 筆、54 品牌，不包含產品功能與社群模型。僅查核本批。

@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-12-17');
-  assert.equal(updates.additions.length,300);
-  assert.equal(new Set(updates.additions.map(D.key)).size,300);
+  assert.equal(updates.checkedAt,'2026-12-18');
+  assert.equal(updates.additions.length,303);
+  assert.equal(new Set(updates.additions.map(D.key)).size,303);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,300);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,303);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -685,4 +685,25 @@ test('DeepSeek Flash 1214 is a dated open-weight revision, not a new API alias',
  assert.match(latest.note,/deepseek-flash/);
  assert.equal(require('../assets/brand-data.js').family(latest).id,'deepseek-v');
  assert.ok(!rows.some(r=>r.model==='ChatGPT'));
+});
+
+test('December 18 Tencent additions retain official dates and distinct capabilities',()=>{
+ const B=require("../assets/brand-data.js");
+ const expected=[
+   ['Hy3D 3.6','2026-11-30','3d','hy-3d'],
+   ['Hy3D 3.6 flash','2026-12-15','3d','hy-3d'],
+   ['Hy Image 3.5','2026-12-16','image','hy-image-image']
+ ];
+ for(const [model,date,capability,family] of expected){
+  const rows=updates.additions.filter(r=>r.vendor==='Tencent'&&r.model===model);
+  assert.equal(rows.length,1);
+  const [row]=rows;
+  assert.equal(row.date,date);
+  assert.deepEqual(D.types(row),[capability]);
+  assert.equal(B.family(row).id,family);
+  assert.ok(row.sources.every(s=>new URL(s).protocol==='https:'));
+ }
+ const image=updates.additions.find(r=>r.model==='Hy Image 3.5');
+ assert.match(image.note,/12\/17.*社群公告/);
+ assert.match(image.note,/hy-image-v3\.5/);
 });
