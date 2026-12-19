@@ -45,3 +45,17 @@ test('feature index supports combined use and brand filters, direct search, rese
   assert.equal(d.getElementById('catalog-empty').hidden, false);
   w.close();
 });
+
+test('live cards describe different capabilities without adding product entries', () => {
+  const {window:w} = new JSDOM(read('features.html'));
+  const d=w.document;
+  assert.equal(d.querySelectorAll('.entry').length,22);
+  const voice=d.getElementById('chatgpt-voice');
+  const gemini=d.getElementById('gemini-live');
+  assert.equal(voice.dataset.category,'voice');
+  assert.equal(gemini.dataset.category,'voice');
+  assert.match(voice.textContent,/GPT-Live-1\.2.*iOS／Android.*Quip/);
+  assert.match(gemini.textContent,/通話結束後.*Google 服務/);
+  assert.match(gemini.textContent,/不等於替你點按電腦/);
+  w.close();
+});

@@ -292,3 +292,7 @@ Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 
 ## 2026-12-18 騰訊 3D 與影像模型補錄
 
 補收 Hy3D 3.6（11/30）、Hy3D 3.6 flash（12/15）與 Hy Image 3.5 正式版（官方部落格 12/16，另有 12/17 社群公告）。新增 3D 資產生成能力篩選；官方模型時間軸共 511 筆、54 品牌，不包含產品功能與社群模型。僅查核本批。
+
+## 2026-12-19 即時語音與低模補錄
+
+依 OpenAI 12/18 公告收錄 GPT-Live-1.2 與 Quip；依騰訊 TokenHub 上架日補收 Hy3D PolyGen 3.0（11/27）及 Flash（12/02），Image／Mesh 依標準版及速度版各合一筆。時間軸共 515 筆、54 品牌。產品功能頁另更新 ChatGPT Voice、Gemini Live，維持 22 張卡，不另計入模型；僅查核本批。
