@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-12-19');
-  assert.equal(updates.additions.length,307);
-  assert.equal(new Set(updates.additions.map(D.key)).size,307);
+  assert.equal(updates.checkedAt,'2026-12-20');
+  assert.equal(updates.additions.length,312);
+  assert.equal(new Set(updates.additions.map(D.key)).size,312);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,307);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,312);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -724,4 +724,23 @@ test('December 19 batch uses vendor dates and separates Voice and 3D model famil
    assert.ok(!D.types(row).includes('video'));
    assert.equal(B.family(row).id,family);
  }
+});
+
+test('December 20 entries preserve original dates, capabilities and series',()=>{
+ const B=require('../assets/brand-data.js');
+ for(const [model,date,type,family] of [
+  ['Muse Image 2','2026-12-15','image','muse-image-image'],
+  ['Muse Video 2','2026-12-15','video','muse-video-voice'],
+  ['Mistral 5 Nano','2026-12-17','multimodal','mistral-5'],
+  ['Mistral 5 Flash','2026-12-17','multimodal','mistral-5'],
+  ['Gemini Helium','2026-12-18','multimodal','gemini']
+ ]){
+  const matches=updates.additions.filter(x=>x.model===model);
+  assert.equal(matches.length,1);
+  const [row]=matches;
+  assert.equal(row.date,date);
+  assert.ok(D.types(row).includes(type));
+  assert.equal(B.family(row).id,family);
+ }
+ assert.ok(!updates.additions.some(x=>x.model==='Perplexity for Engineering'||x.model==='Skydive'));
 });

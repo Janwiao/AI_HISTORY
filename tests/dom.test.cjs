@@ -76,9 +76,9 @@ test('new brands and decision filter retain list, timeline, details and brand na
   }finally{c.dom.window.close()}
  }
 });
-test('desktop loads 515 unique records, all dates and 54 brands at readable scale; updates closed', async()=>{
+test('desktop loads 520 unique records, all dates and 54 brands at readable scale; updates closed', async()=>{
   const c=await boot();try{
-    assert.deepEqual(c.errors,[]);assert.equal(c.d.querySelectorAll('.node').length,515);assert.equal(c.d.querySelectorAll('.model-card').length,515);
+    assert.deepEqual(c.errors,[]);assert.equal(c.d.querySelectorAll('.node').length,520);assert.equal(c.d.querySelectorAll('.model-card').length,520);
     assert.equal(c.d.querySelectorAll('#brandJump option[value]:not([value=""])').length,54);assert.equal(c.d.getElementById('pct').textContent,'100%');
     assert.equal(c.d.getElementById('updatesPanel').open,false);assert.equal(c.d.getElementById('listResults').hidden,true);
     assert.equal(c.d.querySelectorAll('.model-card time[datetime="2026-05"]').length,1);
@@ -99,7 +99,7 @@ test('filter intersections, empty/reset, capability search and URL restoration',
     assert.equal(c.d.querySelectorAll('.node').length,1);assert.match(c.w.location.search,/brand=Alibaba/);
     c.d.getElementById('search').value='nonexistent';c.d.getElementById('search').dispatchEvent(new c.w.Event('input'));await wait(170);
     assert.equal(c.d.getElementById('emptyState').hidden,false);assert.equal(c.v.hidden,true);
-    c.click('emptyReset');assert.equal(c.d.querySelectorAll('.node').length,515);assert.equal(c.d.getElementById('emptyState').hidden,true);
+    c.click('emptyReset');assert.equal(c.d.querySelectorAll('.node').length,520);assert.equal(c.d.getElementById('emptyState').hidden,true);
     c.d.getElementById('search').value='推理';c.d.getElementById('search').dispatchEvent(new c.w.Event('input'));await wait(170);
     assert.ok(c.d.querySelectorAll('.node').length>=75);
     c.w.history.pushState({},'', '?brand=Alibaba&year=2026&type=image&view=list');c.w.dispatchEvent(new c.w.PopStateEvent('popstate'));
@@ -219,7 +219,7 @@ test('Rerank filter is selectable and excludes Embed while cumulative scope is e
   const cards=[...c.d.querySelectorAll('.model-card')];
   assert.equal(cards.length,7);
   for(const name of ['Rerank 5 Fast','Rerank 5 Pro','Nemotron-3.5-Rerank-1B-BF16','Nemotron-3.5-Rerank-8B-BF16','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-Reranker-8B']) assert.ok(cards.some(card=>card.textContent.includes(name)));
-  assert.match(c.d.getElementById('scope').textContent,/累計收錄 307 筆增量/);
+  assert.match(c.d.getElementById('scope').textContent,/累計收錄 312 筆增量/);
   assert.match(c.d.getElementById('scope').textContent,/不代表全部當日發布或重新查核/);
  }finally{c.dom.window.close()}
 });
@@ -232,11 +232,11 @@ test('Duet participates in original Agent filters without changing existing card
  };
  try{
   const d=dom.window.document,duet=d.getElementById('claude-duet');
-  assert.equal(d.querySelectorAll('.card').length,16);
+  assert.equal(d.querySelectorAll('.card').length,17);
   choose('coding');assert.equal(duet.hidden,true);
   choose('agent');assert.equal(duet.hidden,false);
   assert.equal(d.querySelectorAll('.card:not([hidden])').length,6);
-  choose('all');assert.equal(d.querySelectorAll('.card:not([hidden])').length,16);
+  choose('all');assert.equal(d.querySelectorAll('.card:not([hidden])').length,17);
  }finally{dom.window.close()}
 });
 
@@ -391,7 +391,8 @@ test('ElevenLabs new brand includes both distinct transcription models and no ge
 
 test('Hydrogen appears once with correct date and official sources in mobile list and timeline',async()=>{
  const c=await boot({mobile:true,url:'https://example.test/AI_HISTORY/?brand=Google&q=Hydrogen&type=general&view=list'});try{
- assert.deepEqual(c.errors,[]);assert.equal(c.d.querySelectorAll('.model-card').length,2);assert.equal(c.d.querySelectorAll('.node').length,2);
+ assert.deepEqual(c.errors,[]);assert.equal(c.d.querySelectorAll('.model-card').length,3);assert.equal(c.d.querySelectorAll('.node').length,3);
+ assert.ok([...c.d.querySelectorAll('.model-title')].some(button=>button.textContent==='Gemini Helium'));
  const hydrogen=[...c.d.querySelectorAll('.model-title')].filter(button=>button.textContent==='Gemini 4 Hydrogen');assert.equal(hydrogen.length,1);hydrogen[0].click();assert.equal(c.d.getElementById('detailTitle').textContent,'Gemini 4 Hydrogen');
  assert.ok(c.d.getElementById('detailMeta').textContent.includes('2026-11-12'));assert.equal(c.d.querySelectorAll('#detailSources a').length,3);
  c.click('closeDetail');c.click('timelineView');assert.equal(c.v.hidden,false);

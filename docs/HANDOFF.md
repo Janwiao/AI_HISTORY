@@ -309,3 +309,9 @@ GPT-6 Rosalind Research 以研究專用部署版本收錄（10/30），官方系
 ## 2026-12-19 即時語音與低模補錄
 
 依 OpenAI 12/18 公告收錄 GPT-Live-1.2 與 Quip；依騰訊 TokenHub 上架日補收 Hy3D PolyGen 3.0（11/27）及 Flash（12/02），Image／Mesh 依標準版及速度版各合一筆。時間軸共 515 筆、54 品牌。產品功能頁另更新 ChatGPT Voice、Gemini Live，維持 22 張卡，不另計入模型；僅查核本批。
+
+
+## 2026-12-20：模型與產品目錄
+
+- 新增 5 筆：Muse Image 2、Muse Video 2、Mistral 5 Nano、Mistral 5 Flash、Gemini Helium；合計 520 筆、54 品牌。採原廠發布日，不代表全史重驗。
+- 更新既有 Skydive 功能卡的 Windows 支援與節慶試用，另將 Perplexity for Engineering 收入 Agents & Tools，不計入模型。
