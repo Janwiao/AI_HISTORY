@@ -50,7 +50,7 @@
     return { rows, invalid, mergedCount: base.length + additions.length - map.size };
   }
   function matches(row, filters) {
-    const haystack = `${row.vendor} ${row.vendor === 'Alibaba' ? 'Qwen 阿里 通義千問' : ''} ${row.vendor === 'xAI' ? 'Grok' : ''} ${row.model} ${row.category || ''} ${row.note || ''} ${row.tags || ''} ${types(row).map(type => labels[type]).join(' ')} ${category(row)}`.toLocaleLowerCase().normalize('NFKC');
+    const haystack = `${row.vendor} ${row.vendor === 'Kling AI' ? '可靈 可灵 快手 Kuaishou' : ''} ${row.vendor === 'Alibaba' ? 'Qwen 阿里 通義千問' : ''} ${row.vendor === 'xAI' ? 'Grok' : ''} ${row.model} ${row.category || ''} ${row.note || ''} ${row.tags || ''} ${types(row).map(type => labels[type]).join(' ')} ${category(row)}`.toLocaleLowerCase().normalize('NFKC');
     const words = (filters.query || '').toLocaleLowerCase().normalize('NFKC').trim().split(/\s+/).filter(Boolean);
     return words.every(word => haystack.includes(word)) && (!filters.brand || row.vendor === filters.brand) && (!filters.year || String(row.year) === filters.year) && (!filters.type || types(row).includes(filters.type));
   }

@@ -315,3 +315,9 @@ GPT-6 Rosalind Research 以研究專用部署版本收錄（10/30），官方系
 
 - 新增 5 筆：Muse Image 2、Muse Video 2、Mistral 5 Nano、Mistral 5 Flash、Gemini Helium；合計 520 筆、54 品牌。採原廠發布日，不代表全史重驗。
 - 更新既有 Skydive 功能卡的 Windows 支援與節慶試用，另將 Perplexity for Engineering 收入 Agents & Tools，不計入模型。
+
+## 2026-12-20 可靈影像補錄
+
+- Kling AI 新增七筆，合計 527 筆、55 品牌。影片與圖片用既有能力篩選分開，品牌演進再區分影片、Omni、Flash、圖片；可用「可靈」或「Kling」搜尋。
+- 4.0 採 10/15 正式上線日，並註先行體驗；Flash 採 9/28 限定先行。4.5 Preview 採 12/14 原廠首發；後續擴大開放不是正式版。草稿模式、解析度及文字／圖片入口不重複計數。
+- 後續維護同樣查核各家影片及圖片模型；產品模式或接入事件不能替代原廠模型發佈記錄。這批不是全部影片模型的歷史盤點。

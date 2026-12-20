@@ -46,10 +46,10 @@ test('UMD exposes the same small API in a browser without dependencies', () => {
   assert.equal(context.window.BrandEvolutionData.family({ vendor: 'OpenAI', model: 'GPT-4' }).id, 'gpt');
 });
 
-test('all 520 merged nodes are retained exactly once with no product injection', () => {
+test('all 527 merged nodes are retained exactly once with no product injection', () => {
   assert.equal(baseline().length, 208);
-  assert.equal(records.length, 520);
-  assert.equal(new Set(records.map(D.key)).size, 520);
+  assert.equal(records.length, 527);
+  assert.equal(new Set(records.map(D.key)).size, 527);
   const all = [];
   for (const vendor of new Set(records.map(row => row.vendor))) {
     const lanes = B.group(records, vendor);
@@ -176,7 +176,7 @@ test('Qwen preview retains Qwen family while Decision and Scribe have distinct s
  for(const [name,id] of [['Qwen4-Max-Preview','qwen'],['Gemini Decision 1','gemini-decision'],['Scribe v3','scribe'],['Scribe v3 Live','scribe']]){
   const row=updates.additions.find(r=>r.model===name);assert.equal(B.family(row).id,id);
  }
- assert.equal(new Set(records.map(r=>r.vendor)).size,54);
+ assert.equal(new Set(records.map(r=>r.vendor)).size,55);
  assert.equal(B.group(records,'ElevenLabs').length,1);
  assert.equal(B.group(records,'ElevenLabs')[0].rows.length,2);
 });
@@ -300,4 +300,26 @@ test('December 17 catalog preserves release, rollout and deprecation distinction
   assert.match(get('Nemotron 3.5 Decision 8B').note,/OpenMDW 1\.1/);
   assert.equal(get('Gemini 4 Argon').date,'2026-09-30');
   assert.match(get('Gemini 4 Argon').note,/12\/15 已從 AI Studio/);
+});
+
+test('Kling entries preserve launch dates and separate video, Omni, Flash and images',()=>{
+ const rows=records.filter(r=>r.vendor==='Kling AI');
+ assert.equal(rows.length,7);
+ for(const [name,date,type,id] of [
+  ['Kling Video 3.0','2026-02-05','video','kling-video'],
+  ['Kling Video 3.0 Omni','2026-02-05','video','kling-video-omni'],
+  ['Kling Image 3.0','2026-02-05','image','kling-image'],
+  ['Kling 4.0 Flash','2026-09-28','video','kling-video-flash'],
+  ['Kling 4.0','2026-10-15','video','kling-video'],
+  ['Kling Image 4.0','2026-11-17','image','kling-image'],
+  ['Kling 4.5 Preview','2026-12-14','video','kling-video']
+ ]){
+  const row=rows.find(r=>r.model===name);
+  assert.equal(row.date,date);
+  assert.ok(D.types(row).includes(type));
+  assert.ok(!D.types(row).includes(type==='video'?'image':'video'));
+  assert.equal(B.family(row).id,id);
+  assert.ok(row.sources.every(s=>/^https:\/\/(kling\.ai|ir\.kuaishou\.com)\//.test(s)));
+  assert.ok(D.matches(row,{query:'可靈'}));
+ }
 });
