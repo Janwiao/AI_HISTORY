@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-12-20');
-  assert.equal(updates.additions.length,319);
-  assert.equal(new Set(updates.additions.map(D.key)).size,319);
+  assert.equal(updates.checkedAt,'2026-12-21');
+  assert.equal(updates.additions.length,333);
+  assert.equal(new Set(updates.additions.map(D.key)).size,333);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,319);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,333);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -743,4 +743,14 @@ test('December 20 entries preserve original dates, capabilities and series',()=>
   assert.equal(B.family(row).id,family);
  }
  assert.ok(!updates.additions.some(x=>x.model==='Perplexity for Engineering'||x.model==='Skydive'));
+});
+
+test('creative coverage keeps mesh, video and world model types and Tripo month precision distinct', () => {
+  const row = model => updates.additions.find(r => r.model === model);
+  for (const model of ['Seed3D 3.0','Meshy 7.5','Meshy T3 Preview','Tripo P2.0','Tripo H3.5 Preview','Rodin Gen-2.5']) assert.ok(D.types(row(model)).includes('3d'), model);
+  for (const model of ['Seedance 2.6','Seedance 2.6 Flash','Vidu S3 Avatar Pro','Vidu S3 Avatar Mini','Vidu S3 Editing Pro','Vidu S3 Editing Mini']) assert.ok(D.types(row(model)).includes('video'), model);
+  assert.deepEqual(D.types(row('Seed-World 1.0 Preview')),['world']);
+  assert.equal(D.parseDate(row('Tripo P2.0').date).precision,'month');
+  assert.equal(D.parseDate(row('Tripo H3.5 Preview').date).precision,'month');
+  assert.ok(!row('Seedance 3.0') && !row('Vidu S3 Game') && !row('Meshy 7.5 Add Low-Poly'));
 });

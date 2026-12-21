@@ -302,3 +302,7 @@ Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 
 
 - 新增 5 筆：Muse Image 2、Muse Video 2、Mistral 5 Nano、Mistral 5 Flash、Gemini Helium；合計 520 筆、54 品牌。採原廠發布日，不代表全史重驗。
 - 更新既有 Skydive 功能卡的 Windows 支援與節慶試用，另將 Perplexity for Engineering 收入 Agents & Tools，不計入模型。
+
+## 2026-12-21：影片、3D 與世界模型補錄
+
+補收 14 筆（ByteDance、ShengShu、Meshy、Tripo、Hyper3D），時間軸共 541 筆、59 品牌。Tripo 首發僅能確認到月，保留月份精度；同一模型的功能和開放管道不重複列入。

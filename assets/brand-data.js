@@ -146,7 +146,11 @@
     ['PrismML', [rule('ternary-bonsai', 'Ternary Bonsai 本機模型', /^Ternary Bonsai \d+(?:\.\d+)* \d+B$/i)]],
     ['Liquid AI', [rule('liquid-decision', 'Liquid d 決策模型', /^d\d+(?:\.\d+)*(?:-ultra)?$/i)]],
     ['Baidu', [rule('ernie-flash', 'ERNIE Flash', /^ERNIE \d+(?:\.\d+)* Flash (?:Base|Preview)$/i), rule('ernie', 'ERNIE', /^ERNIE (?:\d+(?:\.\d+)*(?: Open-source Family)?|X\d+)$/i)]],
-    ['ByteDance', [rule('seedream', 'Seedream 影像支線', /^Seedream \d+(?:\.\d+)*(?: Pro)?$/i), rule('seed', 'Seed／豆包', /^(?:Seed\d+(?:\.\d+)*(?:-VL)?|豆包通用模型 (?:Pro|Lite))$/i)]]
+    ['Meshy', [rule('meshy-t3', 'Meshy T3 四邊面', /^Meshy T3 Preview$/i), rule('meshy-geometry', 'Meshy 網格', /^Meshy \d+(?:\.\d+)*$/i)]],
+    ['Tripo', [rule('tripo-p', 'Tripo P 網格', /^Tripo P\d+(?:\.\d+)*$/i), rule('tripo-h', 'Tripo H 高模', /^Tripo H\d+(?:\.\d+)*(?: Preview)?$/i)]],
+    ['Hyper3D', [rule('rodin', 'Rodin 3D', /^Rodin Gen-\d+(?:\.\d+)*$/i)]],
+    ['ShengShu', [rule('vidu-avatar', 'Vidu 互動角色', /^Vidu S\d+ Avatar (?:Pro|Mini)$/i), rule('vidu-editing', 'Vidu 影片編輯', /^Vidu S\d+ Editing (?:Pro|Mini)$/i)]],
+    ['ByteDance', [rule('seedance', 'Seedance 影片', /^Seedance \d+(?:\.\d+)*(?: Flash)?$/i), rule('seed3d', 'Seed3D 資產', /^Seed3D \d+(?:\.\d+)*$/i), rule('seed-world', 'Seed-World 世界模型', /^Seed-World \d+(?:\.\d+)*(?: Preview)?$/i), rule('seed-turbo', 'Seed turbo', /^Seed \d+(?:\.\d+)* turbo$/i), rule('seedream', 'Seedream 影像支線', /^Seedream \d+(?:\.\d+)*(?: Pro)?$/i), rule('seed', 'Seed／豆包', /^(?:Seed\d+(?:\.\d+)*(?:-VL)?|豆包通用模型 (?:Pro|Lite))$/i)]]
   ]);
   // Only explicit specialized categories may split an otherwise recognized name.
   // General, reasoning, coding, and multimodal tags never imply a family.

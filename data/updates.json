@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-20",
+  "checkedAt": "2026-12-21",
   "baselinePath": "archive/2026-10-01-base.html",
-  "note": "以 2026-10-01 更新前的網站作為歷史底稿，新增節點採官方／原廠來源確認。語音、翻譯、Embedding、影像等支線會標示類別，避免與通用旗艦升代混淆。 2026-10-26 為本批增補查核日期，不代表全部歷史節點已重新查核。 2026-10-28 僅增補 Genie 4；查核日期不代表所有歷史資料均已重驗。 2026-10-29 增補 Gemini 4 Carbon 與兩款 GPT-Live-1.1 語音模型；不代表全部歷史資料已重驗。 2026-10-30 僅增補 GPT-6 Luna 的 10/29 ChatGPT 修訂，並於 Agent 頁更新 dots 簡訊 beta 事件。 2026-10-31 僅補 GLM 法律支線的後續 AutoClaw 可用公告，不增加模型數或推論名稱等同。 2026-11-03 增補 Rosalind Research 專用部署支線及 Argon 10/13 開放狀態，不代表全部歷史均已重驗。 2026-11-04 僅增補 LongCat-2.5 正式版及美團品牌；採 11/2 官方發布與 API 可用日，另註技術文章 11/1 日期，不代表全部歷史已重驗。 2026-11-05 增補 GPT-Image-2.6 Sunburst／Flare 兩款影像模型，並補 Cohere 四款模型的 11/4 OpenRouter 上架狀態；不代表全部歷史已重驗。 2026-11-06 增補 GPT-6 Cyber、Gemini Omni 1.2 Flash 與 Tencent Hy4；資安及影片模型獨立標示，有限存取與權重釋出計畫不等於全面開放；不代表全部歷史已重驗。 2026-11-07 增補 Kanana-2-v-decide、Inkling 2 Small，並補收 Kimi K3.1 Pro 與 SenseNova 6.8 Flash；公告、託管存取與權重釋出分開記錄，不代表全部歷史已重驗。 2026-11-08 補收 Mistral Large 4 的 10/6 公開預覽與 10/29 改良權重版本，以及 EmbeddingGemma 2；本批為歷史補漏，不是 11/8 新發布，也不代表全部歷史已重驗。 2026-11-09 補收 Arete-27B、Ampersand v0.1 與 Ripple-65B Preview；另於 Agent 頁記錄 Hermes Security plugin 及 Meta 專用模型推出事件，不把產品事件另計為模型，也不代表全部歷史已重驗。 2026-11-10 增補 11/9 發布的 Claude Fable 5.2／Mythos 5.2；相同底層模型以不同防護與存取版本分列，不代表兩組不同權重或全部歷史已重驗。 2026-11-11 增補 11/9 公告的 Seedream 5.5 與 Muse Ember 1.0，另補 Carbon 的 11/10 API GA 狀態；不代表全量歷史重驗。 2026-11-12 增補 Qwen4-Max-Preview、Gemini Decision 1 及 Scribe v3／v3 Live；預覽、決策分類與語音轉寫支線分開標示，不代表全量歷史重驗。 2026-11-13 增補 Gemini 4 Hydrogen，採 11/12 官方 GA 日期；產品分批推出與 API 可用範圍分開，不代表全量歷史重驗。 2026-11-14 補收 SOV-Transcribe-1，採 11/12 官方發布日；非串流語音轉寫與通用模型分開，不代表全量歷史重驗。 2026-11-15 補收 IBM LLMON 兩款實驗預覽及 Duo v1 的 1.0／1.2 版本；採官方模型發布日期，非全量歷史重驗。 2026-11-16 補收華為雲 openPangu-2.1-Pro（11/15 指定區域 MaaS 發布）及 Perplexity Decider v1.3／Flash v1.3（11/12 發布）；區分 API 與權重的存取證據，非全量歷史重驗。 2026-11-17 增補 Qwen4-Max 正式 API（11/16），補收 ERNIE 5.5 Flash Base／Preview 與 MiniMax H3-Image；區分託管存取、預訓練權重及後訓練權重預告，非全量歷史重驗。 2026-11-18 增補 GPT-6.2 Astra／Sol、Microsoft 的程式／影像／決策與 Liquid d1.2 支線；保留 MAI Image 2.7 的 10/27 編輯預覽及 11/17 Foundry 公開預覽，未重新查核全部歷史。 2026-11-19 新增 Gemini 4 Neon、Hy4 flash 與 DaisyRose-27B，並補既有 Genie 4 的 11/18 存取狀態；不代表全部歷史資料已重驗。 2026-11-20 補收 Sage-S2.1-Flash 與 Olala 三款已列官方 API 的模型；未重新查驗全部歷史。 2026-11-21 補收 Aion Instruct、Ideogram 4.6 與 SenseNova-Loop-9B，另補 GPT-Live-1.1、Genie 4 的 API 事件與 Hy4 權重發布；未重新查驗全部歷史。 2026-11-22 增補 Inkling 2 Mini、WeMM-Video 四款、WeVisForensics 研究套件及 LongCat-Video-Avatar 1.6，補記 Inkling 2 Small 權重已開放；不代表全部歷史已重驗。 2026-11-23 補收 Macaron-V1.1、Baseten 兩款決策模型與 Reson8 兩款語音轉寫模型；區分模型首發、權重發布及地區 API 上架，不代表全部歷史已重驗。 2026-11-24 增補 GLM-5.4、LingSante 兩款醫療模型、Ling-3.2-flash、Ming 語音合成、Sarvam 新 checkpoint 、WePocketModel 兩款與 WeMM-Ecom 五款；既有 GPT-6.2 Sol 補 Chat 分頁推出事件，並未重驗全部歷史。 2026-11-25 增補 Hy-MT3 三款翻譯模型與 SenseNova-U1.6 影像模型，並補既有 ERNIE 5.5 Flash Preview 的權重開放；不代表全部歷史已重驗。 2026-11-26 增補 MAGI-2 旗艦、8 月研究預覽及 Ternary Bonsai 2.5 27B；區分權重、託管 API 與不同模型版本，未重驗全部歷史。 2026-11-27 新增阿里雲 decision-model 的區域上架，補正 Qwen4-Max-Preview 的退場與轉送；Agent 頁另補 Jules 與 Antigravity CLI 遷移，不代表全史已重驗。 2026-11-28 補收 Niji 8 與 Ming-Image-0.2-Design；區分網頁／Discord 與開放權重，未重驗全部歷史。 2026-11-29 補收 GigaChat 4 兩款權重、NVIDIA Nemotron-Labs 影像研究模型及 Ling-3.2-air；另補兩個 Agent 的里程碑，不代表全史已重驗。 2026-11-30 補收 MemTensor 的 MemT-1.0 三款開放權重模型，區分 10/20 首發及 Pro 11/23 美國東部時間發布；未重驗全部歷史。 2026-12-01 補收 NVIDIA Nemotron 3.5 文件解析及檢索系列五款，區分官方權重發布日與系列公告，未重驗全部歷史。 2026-12-02 補收 IBM 文件系列、Mistral Clipstral 與 Ai2 Olmicro Base 共十個公開權重，採 11/30 原廠公告日期；不代表全史重驗。 2026-12-03 補收 Amazon Ergo-1.0；另記 Kiro Crew 與 dots 的產品事件，不代表全史重驗。 2026-12-04 補收兩款 Gemini 4 Live 語音模型、Step 5 正式版與 Solar Mini 4.5，另補 Argon 預定轉送與 Antigravity 語音事件；不代表全史重驗。 同日補錄六筆豆包／Seed 通用模型歷史；Seed1.5-VL 與 Seed1.6 已在底稿，保留不重複計入。 2026-12-05 補收 MiniMax M4 與 Ai2 的 Molmo 3、MolmoWeb 2、DR Tulu 2 正式發布權重；未重驗全部歷史。 2026-12-06 補收 Qwen4-35B-A3B 與 SOV-Omni-1-Mini 的開放權重，並非全史重驗。 2026-12-07 僅補正 Qwen4-35B-A3B 的參數口徑及 SOV-Omni-1-Mini 的語音語言範圍。 2026-12-08 補收 MedGemma 2 兩款、Qwen3.5 小型系列四款及 Gemma 4 12B；採原廠發布日期，未重驗全部歷史。 2026-12-08 第二批依原廠發布紀錄補齊六家模型家族的 61 筆歷史節點；保留原有系列節點，未把量化檔、同款 Base 與工具當作新模型。 2026-12-08 再補 37 筆程式、視覺與音訊模型；本批為歷史增補，非當日發布，保留原廠日期與權重／API 差異。 2026-12-09 依 Google、Meta、Cohere 與阿里雲公告補入六個模型／版本；保留模型發布日與區域端點、產品功能的區分。 2026-12-10 補收 Microsoft 語音轉寫及 NVIDIA 地端文字模型；量化版不另計。 2026-12-11 補收 12/10 發布的四款語音轉寫模型；區分 Google 託管 API 與 Tether 開放權重，未重驗全部歷史。 同日增補 OpenAI GPT-6.3 Astra；產品功能與使用額度不另列模型。 2026-12-13 補收 Inkling 2 Mini Base、AssemblyAI-TTS-1.1、FLUX 3.1 Image／Video，採原廠發布日；研究用基礎權重與託管 API 分開，未重驗全部歷史。 2026-12-14 補收 Kakao 的端側多模態權重，以及 AssemblyAI 四筆語音歷史；區分公告、一般開放的紀錄與既有 API 預設變更，未重驗全部歷史。 2026-12-15 補收 12/14 發布的 DeepSeek-V4.1-Flash-1214；ChatGPT 整合另記在工具目錄，未重驗全部歷史。 2026-12-16 補收 PixVerse V7 與 Cloudflare Clef 2，採原廠公布的發布日，不代表全史重驗。 2026-12-17 補收兩款 Gemini Live、Gemini Decision 2、Lyria 4 及 NVIDIA Nemotron 3.5 Decision 8B；另更新既有 Argon 退場狀態，未重驗全史。 2026-12-18 補收騰訊 Hy3D 3.6、Hy3D 3.6 flash 與 Hy Image 3.5 正式版，採可核對的原廠公告日；未重驗全部歷史。 2026-12-19 收錄 GPT-Live-1.2 及 Quip，補錄兩款 Hy3D PolyGen；語音功能卡更新不另計模型，未重驗全史。 2026-12-20 補收 Muse Image 2／Video 2、Mistral 5 Nano／Flash 與 Gemini Helium；日期按原廠發布，產品更新不計模型。 同日補收可靈／Kling AI 七款影像模型；影片、圖片、Preview 與 Flash 各依原廠版名分類，草稿模式及解析度不另計模型。",
+  "note": "以 2026-10-01 更新前的網站作為歷史底稿，新增節點採官方／原廠來源確認。語音、翻譯、Embedding、影像等支線會標示類別，避免與通用旗艦升代混淆。 2026-10-26 為本批增補查核日期，不代表全部歷史節點已重新查核。 2026-10-28 僅增補 Genie 4；查核日期不代表所有歷史資料均已重驗。 2026-10-29 增補 Gemini 4 Carbon 與兩款 GPT-Live-1.1 語音模型；不代表全部歷史資料已重驗。 2026-10-30 僅增補 GPT-6 Luna 的 10/29 ChatGPT 修訂，並於 Agent 頁更新 dots 簡訊 beta 事件。 2026-10-31 僅補 GLM 法律支線的後續 AutoClaw 可用公告，不增加模型數或推論名稱等同。 2026-11-03 增補 Rosalind Research 專用部署支線及 Argon 10/13 開放狀態，不代表全部歷史均已重驗。 2026-11-04 僅增補 LongCat-2.5 正式版及美團品牌；採 11/2 官方發布與 API 可用日，另註技術文章 11/1 日期，不代表全部歷史已重驗。 2026-11-05 增補 GPT-Image-2.6 Sunburst／Flare 兩款影像模型，並補 Cohere 四款模型的 11/4 OpenRouter 上架狀態；不代表全部歷史已重驗。 2026-11-06 增補 GPT-6 Cyber、Gemini Omni 1.2 Flash 與 Tencent Hy4；資安及影片模型獨立標示，有限存取與權重釋出計畫不等於全面開放；不代表全部歷史已重驗。 2026-11-07 增補 Kanana-2-v-decide、Inkling 2 Small，並補收 Kimi K3.1 Pro 與 SenseNova 6.8 Flash；公告、託管存取與權重釋出分開記錄，不代表全部歷史已重驗。 2026-11-08 補收 Mistral Large 4 的 10/6 公開預覽與 10/29 改良權重版本，以及 EmbeddingGemma 2；本批為歷史補漏，不是 11/8 新發布，也不代表全部歷史已重驗。 2026-11-09 補收 Arete-27B、Ampersand v0.1 與 Ripple-65B Preview；另於 Agent 頁記錄 Hermes Security plugin 及 Meta 專用模型推出事件，不把產品事件另計為模型，也不代表全部歷史已重驗。 2026-11-10 增補 11/9 發布的 Claude Fable 5.2／Mythos 5.2；相同底層模型以不同防護與存取版本分列，不代表兩組不同權重或全部歷史已重驗。 2026-11-11 增補 11/9 公告的 Seedream 5.5 與 Muse Ember 1.0，另補 Carbon 的 11/10 API GA 狀態；不代表全量歷史重驗。 2026-11-12 增補 Qwen4-Max-Preview、Gemini Decision 1 及 Scribe v3／v3 Live；預覽、決策分類與語音轉寫支線分開標示，不代表全量歷史重驗。 2026-11-13 增補 Gemini 4 Hydrogen，採 11/12 官方 GA 日期；產品分批推出與 API 可用範圍分開，不代表全量歷史重驗。 2026-11-14 補收 SOV-Transcribe-1，採 11/12 官方發布日；非串流語音轉寫與通用模型分開，不代表全量歷史重驗。 2026-11-15 補收 IBM LLMON 兩款實驗預覽及 Duo v1 的 1.0／1.2 版本；採官方模型發布日期，非全量歷史重驗。 2026-11-16 補收華為雲 openPangu-2.1-Pro（11/15 指定區域 MaaS 發布）及 Perplexity Decider v1.3／Flash v1.3（11/12 發布）；區分 API 與權重的存取證據，非全量歷史重驗。 2026-11-17 增補 Qwen4-Max 正式 API（11/16），補收 ERNIE 5.5 Flash Base／Preview 與 MiniMax H3-Image；區分託管存取、預訓練權重及後訓練權重預告，非全量歷史重驗。 2026-11-18 增補 GPT-6.2 Astra／Sol、Microsoft 的程式／影像／決策與 Liquid d1.2 支線；保留 MAI Image 2.7 的 10/27 編輯預覽及 11/17 Foundry 公開預覽，未重新查核全部歷史。 2026-11-19 新增 Gemini 4 Neon、Hy4 flash 與 DaisyRose-27B，並補既有 Genie 4 的 11/18 存取狀態；不代表全部歷史資料已重驗。 2026-11-20 補收 Sage-S2.1-Flash 與 Olala 三款已列官方 API 的模型；未重新查驗全部歷史。 2026-11-21 補收 Aion Instruct、Ideogram 4.6 與 SenseNova-Loop-9B，另補 GPT-Live-1.1、Genie 4 的 API 事件與 Hy4 權重發布；未重新查驗全部歷史。 2026-11-22 增補 Inkling 2 Mini、WeMM-Video 四款、WeVisForensics 研究套件及 LongCat-Video-Avatar 1.6，補記 Inkling 2 Small 權重已開放；不代表全部歷史已重驗。 2026-11-23 補收 Macaron-V1.1、Baseten 兩款決策模型與 Reson8 兩款語音轉寫模型；區分模型首發、權重發布及地區 API 上架，不代表全部歷史已重驗。 2026-11-24 增補 GLM-5.4、LingSante 兩款醫療模型、Ling-3.2-flash、Ming 語音合成、Sarvam 新 checkpoint 、WePocketModel 兩款與 WeMM-Ecom 五款；既有 GPT-6.2 Sol 補 Chat 分頁推出事件，並未重驗全部歷史。 2026-11-25 增補 Hy-MT3 三款翻譯模型與 SenseNova-U1.6 影像模型，並補既有 ERNIE 5.5 Flash Preview 的權重開放；不代表全部歷史已重驗。 2026-11-26 增補 MAGI-2 旗艦、8 月研究預覽及 Ternary Bonsai 2.5 27B；區分權重、託管 API 與不同模型版本，未重驗全部歷史。 2026-11-27 新增阿里雲 decision-model 的區域上架，補正 Qwen4-Max-Preview 的退場與轉送；Agent 頁另補 Jules 與 Antigravity CLI 遷移，不代表全史已重驗。 2026-11-28 補收 Niji 8 與 Ming-Image-0.2-Design；區分網頁／Discord 與開放權重，未重驗全部歷史。 2026-11-29 補收 GigaChat 4 兩款權重、NVIDIA Nemotron-Labs 影像研究模型及 Ling-3.2-air；另補兩個 Agent 的里程碑，不代表全史已重驗。 2026-11-30 補收 MemTensor 的 MemT-1.0 三款開放權重模型，區分 10/20 首發及 Pro 11/23 美國東部時間發布；未重驗全部歷史。 2026-12-01 補收 NVIDIA Nemotron 3.5 文件解析及檢索系列五款，區分官方權重發布日與系列公告，未重驗全部歷史。 2026-12-02 補收 IBM 文件系列、Mistral Clipstral 與 Ai2 Olmicro Base 共十個公開權重，採 11/30 原廠公告日期；不代表全史重驗。 2026-12-03 補收 Amazon Ergo-1.0；另記 Kiro Crew 與 dots 的產品事件，不代表全史重驗。 2026-12-04 補收兩款 Gemini 4 Live 語音模型、Step 5 正式版與 Solar Mini 4.5，另補 Argon 預定轉送與 Antigravity 語音事件；不代表全史重驗。 同日補錄六筆豆包／Seed 通用模型歷史；Seed1.5-VL 與 Seed1.6 已在底稿，保留不重複計入。 2026-12-05 補收 MiniMax M4 與 Ai2 的 Molmo 3、MolmoWeb 2、DR Tulu 2 正式發布權重；未重驗全部歷史。 2026-12-06 補收 Qwen4-35B-A3B 與 SOV-Omni-1-Mini 的開放權重，並非全史重驗。 2026-12-07 僅補正 Qwen4-35B-A3B 的參數口徑及 SOV-Omni-1-Mini 的語音語言範圍。 2026-12-08 補收 MedGemma 2 兩款、Qwen3.5 小型系列四款及 Gemma 4 12B；採原廠發布日期，未重驗全部歷史。 2026-12-08 第二批依原廠發布紀錄補齊六家模型家族的 61 筆歷史節點；保留原有系列節點，未把量化檔、同款 Base 與工具當作新模型。 2026-12-08 再補 37 筆程式、視覺與音訊模型；本批為歷史增補，非當日發布，保留原廠日期與權重／API 差異。 2026-12-09 依 Google、Meta、Cohere 與阿里雲公告補入六個模型／版本；保留模型發布日與區域端點、產品功能的區分。 2026-12-10 補收 Microsoft 語音轉寫及 NVIDIA 地端文字模型；量化版不另計。 2026-12-11 補收 12/10 發布的四款語音轉寫模型；區分 Google 託管 API 與 Tether 開放權重，未重驗全部歷史。 同日增補 OpenAI GPT-6.3 Astra；產品功能與使用額度不另列模型。 2026-12-13 補收 Inkling 2 Mini Base、AssemblyAI-TTS-1.1、FLUX 3.1 Image／Video，採原廠發布日；研究用基礎權重與託管 API 分開，未重驗全部歷史。 2026-12-14 補收 Kakao 的端側多模態權重，以及 AssemblyAI 四筆語音歷史；區分公告、一般開放的紀錄與既有 API 預設變更，未重驗全部歷史。 2026-12-15 補收 12/14 發布的 DeepSeek-V4.1-Flash-1214；ChatGPT 整合另記在工具目錄，未重驗全部歷史。 2026-12-16 補收 PixVerse V7 與 Cloudflare Clef 2，採原廠公布的發布日，不代表全史重驗。 2026-12-17 補收兩款 Gemini Live、Gemini Decision 2、Lyria 4 及 NVIDIA Nemotron 3.5 Decision 8B；另更新既有 Argon 退場狀態，未重驗全史。 2026-12-18 補收騰訊 Hy3D 3.6、Hy3D 3.6 flash 與 Hy Image 3.5 正式版，採可核對的原廠公告日；未重驗全部歷史。 2026-12-19 收錄 GPT-Live-1.2 及 Quip，補錄兩款 Hy3D PolyGen；語音功能卡更新不另計模型，未重驗全史。 2026-12-20 補收 Muse Image 2／Video 2、Mistral 5 Nano／Flash 與 Gemini Helium；日期按原廠發布，產品更新不計模型。 同日補收可靈／Kling AI 七款影像模型；影片、圖片、Preview 與 Flash 各依原廠版名分類，草稿模式及解析度不另計模型。 2026-12-21 補錄 ByteDance、Vidu、Meshy、Tripo、Hyper3D 共 14 筆；保留原廠日期或月份精度，未重驗全史。",
   "additions": [
     {
       "vendor": "DeepSeek",
@@ -3874,6 +3874,177 @@
         "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access",
         "https://kling.ai/feature/kling-4-5-preview",
         "https://kling.ai/dev/model-release/kling-4-5-preview"
+      ]
+    },
+    {
+      "vendor": "ByteDance",
+      "model": "Seedance 2.6",
+      "date": "2026-12-16",
+      "category": "影片生成／編輯",
+      "tags": "VIDEO",
+      "note": "12/16 火山引擎大會公告。BytePlus 對應規格最長 30 秒、最高 4K；文字、圖片、影片與音訊為輸入方式，不另計模型。未查核台灣消費版的開放範圍。",
+      "sources": [
+        "https://docs.volcengine.com/docs/force/02-efficiency-growth-agent-foundation?lang=zh",
+        "https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-6"
+      ]
+    },
+    {
+      "vendor": "ByteDance",
+      "model": "Seedance 2.6 Flash",
+      "date": "2026-12-16",
+      "category": "影片生成／編輯",
+      "tags": "VIDEO",
+      "note": "12/16 火山引擎大會公告。BytePlus 對應規格最長 30 秒、最高 1080p；文字、圖片、影片與音訊為輸入方式，不另計模型。未查核台灣消費版的開放範圍。",
+      "sources": [
+        "https://docs.volcengine.com/docs/force/02-efficiency-growth-agent-foundation?lang=zh",
+        "https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-6-flash"
+      ]
+    },
+    {
+      "vendor": "ByteDance",
+      "model": "Seed3D 3.0",
+      "date": "2026-12-14",
+      "category": "3D 資產生成",
+      "tags": "3D",
+      "note": "12/14 ByteDance Seed 首發，12/16 火山引擎活動再介紹。可依多視角參考生成 3D 資產，提供部件級控制與最高 8K 紋理；不等於已完成遊戲用低模或骨架。",
+      "sources": [
+        "https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control",
+        "https://docs.volcengine.com/docs/force/02-efficiency-growth-agent-foundation?lang=zh"
+      ]
+    },
+    {
+      "vendor": "ByteDance",
+      "model": "Seed-World 1.0 Preview",
+      "date": "2026-12-16",
+      "category": "世界模型／互動探索",
+      "tags": "WORLD",
+      "note": "12/16 官方預覽公告，展示可探索的環境和互動後狀態保留；不等於可匯出的 3D 資產，也未確認一般 API 或權重已開放。",
+      "sources": [
+        "https://docs.volcengine.com/docs/force/02-efficiency-growth-agent-foundation?lang=zh"
+      ]
+    },
+    {
+      "vendor": "ByteDance",
+      "model": "Seed 2.2 turbo",
+      "date": "2026-12-16",
+      "category": "多模態／通用",
+      "tags": "MM",
+      "note": "12/16 火山引擎公告，新增音訊輸入；不等於語音生成，也不代表在所有地區與帳號已開放。",
+      "sources": [
+        "https://docs.volcengine.com/docs/force/02-efficiency-growth-agent-foundation?lang=zh"
+      ]
+    },
+    {
+      "vendor": "ShengShu",
+      "model": "Vidu S3 Avatar Pro",
+      "date": "2026-12-07",
+      "category": "互動角色影片生成",
+      "tags": "VIDEO",
+      "note": "Pro 權重採 12/07 初始釋出日。以參考角色生成連續表情及動作。適用 Vidu S3 Community Model License；不等於不受限制的開放權重。",
+      "sources": [
+        "https://github.com/shengshu-ai/Vidu-S3",
+        "https://huggingface.co/GensPI/Vidu-S3/commits/main",
+        "https://huggingface.co/GensPI/Vidu-S3/blob/main/LICENSE"
+      ]
+    },
+    {
+      "vendor": "ShengShu",
+      "model": "Vidu S3 Avatar Mini",
+      "date": "2026-12-07",
+      "category": "互動角色影片生成",
+      "tags": "VIDEO",
+      "note": "Mini 權重採 12/07 初始釋出日。以參考角色生成連續表情及動作。適用 Vidu S3 Community Model License；不等於不受限制的開放權重。",
+      "sources": [
+        "https://github.com/shengshu-ai/Vidu-S3",
+        "https://huggingface.co/GensPI/Vidu-S3/commits/main",
+        "https://huggingface.co/GensPI/Vidu-S3/blob/main/LICENSE"
+      ]
+    },
+    {
+      "vendor": "ShengShu",
+      "model": "Vidu S3 Editing Pro",
+      "date": "2026-12-07",
+      "category": "影片編輯／影片轉影片",
+      "tags": "VIDEO",
+      "note": "Pro 權重採 12/07 初始釋出日。依指令與參考圖編輯現有影片。適用 Vidu S3 Community Model License；不等於不受限制的開放權重。",
+      "sources": [
+        "https://github.com/shengshu-ai/Vidu-S3",
+        "https://huggingface.co/GensPI/Vidu-S3/commits/main",
+        "https://huggingface.co/GensPI/Vidu-S3/blob/main/LICENSE"
+      ]
+    },
+    {
+      "vendor": "ShengShu",
+      "model": "Vidu S3 Editing Mini",
+      "date": "2026-12-07",
+      "category": "影片編輯／影片轉影片",
+      "tags": "VIDEO",
+      "note": "Mini 權重採 12/07 初始釋出日。依指令與參考圖編輯現有影片。適用 Vidu S3 Community Model License；不等於不受限制的開放權重。",
+      "sources": [
+        "https://github.com/shengshu-ai/Vidu-S3",
+        "https://huggingface.co/GensPI/Vidu-S3/commits/main",
+        "https://huggingface.co/GensPI/Vidu-S3/blob/main/LICENSE"
+      ]
+    },
+    {
+      "vendor": "Meshy",
+      "model": "Meshy 7.5",
+      "date": "2026-11-27",
+      "category": "3D 資產生成",
+      "tags": "3D",
+      "note": "11/27 網頁首發，12/04 API 收錄。Add Low-Poly 是同一模型的可選輸出，不另列模型。",
+      "sources": [
+        "https://www.meshy.ai/blog/meshy-7-5-launch",
+        "https://docs.meshy.ai/en/api/changelog"
+      ]
+    },
+    {
+      "vendor": "Meshy",
+      "model": "Meshy T3 Preview",
+      "date": "2026-12-07",
+      "category": "3D 資產生成／四邊面",
+      "tags": "3D",
+      "note": "12/07 API 新增，12/09 網頁公告。主打原生四邊面網格，可選輸出三角面；可編輯網格不等於已完成骨架。",
+      "sources": [
+        "https://docs.meshy.ai/en/api/changelog",
+        "https://www.meshy.ai/blog/meshy-t3-preview"
+      ]
+    },
+    {
+      "vendor": "Tripo",
+      "model": "Tripo P2.0",
+      "date": "2026-08",
+      "category": "3D 資產生成／四邊面",
+      "tags": "3D",
+      "note": "官方資料確認 8 月 Studio 預覽與 API 紀錄，9 月 Studio 正式推出；首次日期僅確認到月。可控制面數與四邊面輸出。",
+      "sources": [
+        "https://www.tripo3d.ai/blog/tripo-august-update",
+        "https://developers.tripo3d.ai/en/docs/changelog",
+        "https://www.tripo3d.ai/blog/tripo-september-update"
+      ]
+    },
+    {
+      "vendor": "Tripo",
+      "model": "Tripo H3.5 Preview",
+      "date": "2026-11",
+      "category": "3D 資產生成／高模",
+      "tags": "3D",
+      "note": "11 月 Studio 首次預覽；12/09 API 預覽，12/16 Studio 獨立公告。高細節三角面網格，不代表已可直接用於即時渲染。",
+      "sources": [
+        "https://www.tripo3d.ai/blog/tripo-november-update",
+        "https://developers.tripo3d.ai/en/blog/h35-preview-launch",
+        "https://www.tripo3d.ai/blog/tripo-h3-5"
+      ]
+    },
+    {
+      "vendor": "Hyper3D",
+      "model": "Rodin Gen-2.5",
+      "date": "2026-05-24",
+      "category": "3D 資產生成",
+      "tags": "3D",
+      "note": "採原廠模型更新紀錄所列日期；用於生成 3D 網格及材質。",
+      "sources": [
+        "https://hyper3d.ai/changelog/rodin-gen-2-5"
       ]
     }
   ]
