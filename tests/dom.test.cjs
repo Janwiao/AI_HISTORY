@@ -76,10 +76,10 @@ test('new brands and decision filter retain list, timeline, details and brand na
   }finally{c.dom.window.close()}
  }
 });
-test('desktop loads 541 unique records, all dates and 59 brands at readable scale; updates closed', async()=>{
+test('desktop loads 554 unique records, all dates and 61 brands at readable scale; updates closed', async()=>{
   const c=await boot();try{
-    assert.deepEqual(c.errors,[]);assert.equal(c.d.querySelectorAll('.node').length,541);assert.equal(c.d.querySelectorAll('.model-card').length,541);
-    assert.equal(c.d.querySelectorAll('#brandJump option[value]:not([value=""])').length,59);assert.equal(c.d.getElementById('pct').textContent,'100%');
+    assert.deepEqual(c.errors,[]);assert.equal(c.d.querySelectorAll('.node').length,554);assert.equal(c.d.querySelectorAll('.model-card').length,554);
+    assert.equal(c.d.querySelectorAll('#brandJump option[value]:not([value=""])').length,61);assert.equal(c.d.getElementById('pct').textContent,'100%');
     assert.equal(c.d.getElementById('updatesPanel').open,false);assert.equal(c.d.getElementById('listResults').hidden,true);
     assert.equal(c.d.querySelectorAll('.model-card time[datetime="2026-05"]').length,1);
   }finally{c.dom.window.close()}
@@ -99,7 +99,7 @@ test('filter intersections, empty/reset, capability search and URL restoration',
     assert.equal(c.d.querySelectorAll('.node').length,1);assert.match(c.w.location.search,/brand=Alibaba/);
     c.d.getElementById('search').value='nonexistent';c.d.getElementById('search').dispatchEvent(new c.w.Event('input'));await wait(170);
     assert.equal(c.d.getElementById('emptyState').hidden,false);assert.equal(c.v.hidden,true);
-    c.click('emptyReset');assert.equal(c.d.querySelectorAll('.node').length,541);assert.equal(c.d.getElementById('emptyState').hidden,true);
+    c.click('emptyReset');assert.equal(c.d.querySelectorAll('.node').length,554);assert.equal(c.d.getElementById('emptyState').hidden,true);
     c.d.getElementById('search').value='推理';c.d.getElementById('search').dispatchEvent(new c.w.Event('input'));await wait(170);
     assert.ok(c.d.querySelectorAll('.node').length>=75);
     c.w.history.pushState({},'', '?brand=Alibaba&year=2026&type=image&view=list');c.w.dispatchEvent(new c.w.PopStateEvent('popstate'));
@@ -168,7 +168,7 @@ test('brand dialog opens from existing labels, retains all brand nodes and main 
  c.set('brandJump','OpenAI');c.set('yearFilter','2026');const mainCount=c.d.querySelectorAll('.model-card').length;
  c.v.scrollLeft=1234;c.v.scrollTop=789;c.d.getElementById('listResults').scrollTop=333;
  const entry=c.d.querySelector('#listResults [data-brand="OpenAI"]');entry.focus();entry.click();
- assert.equal(c.d.getElementById('brandEvolution').open,true);assert.equal(c.d.querySelectorAll('[data-brand-node]').length,45);
+ assert.equal(c.d.getElementById('brandEvolution').open,true);assert.equal(c.d.querySelectorAll('[data-brand-node]').length,46);
  assert.match(c.d.getElementById('brandCanvas').textContent,/X：發布時間/);assert.match(c.d.getElementById('brandCanvas').textContent,/Y：模型系列/);
  const node=c.d.querySelector('[data-brand-node]');node.dispatchEvent(new c.w.MouseEvent('click',{bubbles:true,cancelable:true}));
  assert.equal(c.d.getElementById('brandNodeDetail').hidden,false);assert.ok(c.d.querySelectorAll('#brandNodeSources a').length);
@@ -219,7 +219,7 @@ test('Rerank filter is selectable and excludes Embed while cumulative scope is e
   const cards=[...c.d.querySelectorAll('.model-card')];
   assert.equal(cards.length,7);
   for(const name of ['Rerank 5 Fast','Rerank 5 Pro','Nemotron-3.5-Rerank-1B-BF16','Nemotron-3.5-Rerank-8B-BF16','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-Reranker-8B']) assert.ok(cards.some(card=>card.textContent.includes(name)));
-  assert.match(c.d.getElementById('scope').textContent,/累計收錄 333 筆增量/);
+  assert.match(c.d.getElementById('scope').textContent,/累計收錄 346 筆增量/);
   assert.match(c.d.getElementById('scope').textContent,/不代表全部當日發布或重新查核/);
  }finally{c.dom.window.close()}
 });
@@ -494,7 +494,7 @@ test('every brand has an accessible-name-preserving icon or initials in the time
   try {
     const lanes = [...c.d.querySelectorAll('.lane-label .brand-entry')];
     const sprite = new JSDOM(fs.readFileSync(path.join(root,'assets/brand-icons.svg'),'utf8'), {contentType:'image/svg+xml'});
-    assert.equal(lanes.length, 59);
+    assert.equal(lanes.length, 61);
     for (const lane of lanes) {
       const icon = lane.querySelector('svg.vendor-icon');
       assert.equal(icon.getAttribute('aria-hidden'),'true');
@@ -544,5 +544,21 @@ test('Kling Preview is searchable on mobile and video/image filters stay separat
   assert.equal(c.d.querySelectorAll('.model-card').length,2);
   assert.match(c.d.getElementById('listResults').textContent,/Kling Image 4\.0/);
   assert.doesNotMatch(c.d.getElementById('listResults').textContent,/Kling 4\.5/);
+ }finally{c.dom.window.close()}
+});
+
+test('mobile sound effects filter separates SFX from speech and preserves music overlap',async()=>{
+ const c=await boot({mobile:true,url:'https://example.test/AI_HISTORY/?type=sfx&view=list'});
+ try{
+  assert.deepEqual(c.errors,[]);
+  assert.equal(c.d.getElementById('typeFilter').value,'sfx');
+  const titles=()=>[...c.d.querySelectorAll('#listResults .model-title')].map(n=>n.textContent);
+  assert.deepEqual(new Set(titles()),new Set(['ElevenLabs SFX v3','Stable Audio 3.0 Small SFX','Stable Audio 3.0 Medium','Stable Audio 3.0 Large']));
+  c.set('typeFilter','music');
+  assert.ok(titles().includes('Suno v6.1-wild')&&titles().includes('Lyria 4')&&titles().includes('Stable Audio 3.0 Medium'));
+  assert.ok(!titles().includes('ElevenLabs SFX v3'));
+  c.set('typeFilter','voice');
+  assert.ok(titles().includes('Scribe v3'));
+  assert.ok(!titles().some(t=>t.includes('SFX')));
  }finally{c.dom.window.close()}
 });

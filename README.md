@@ -306,3 +306,7 @@ Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 
 ## 2026-12-21：影片、3D 與世界模型補錄
 
 補收 14 筆（ByteDance、ShengShu、Meshy、Tripo、Hyper3D），時間軸共 541 筆、59 品牌。Tripo 首發僅能確認到月，保留月份精度；同一模型的功能和開放管道不重複列入。
+
+## 2026-12-22：Claude 5.6、GPT-Ada 與音樂／音效
+
+新增 13 個節點，計 554 筆、61 個品牌。Claude Opus／Sonnet 5.6 與 GPT-Ada 採原廠 12/21 發布日，Ada 限受邀企業。補收 Suno v6／v6.1 系列、Stable Audio 3.0 系列、ElevenLabs SFX v3；音效與語音分開。既有歷史與產品卡不變，本次僅查核新增條目。

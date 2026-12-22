@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-12-21');
-  assert.equal(updates.additions.length,333);
-  assert.equal(new Set(updates.additions.map(D.key)).size,333);
+  assert.equal(updates.checkedAt,'2026-12-22');
+  assert.equal(updates.additions.length,346);
+  assert.equal(new Set(updates.additions.map(D.key)).size,346);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,333);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,346);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -753,4 +753,16 @@ test('creative coverage keeps mesh, video and world model types and Tripo month 
   assert.equal(D.parseDate(row('Tripo P2.0').date).precision,'month');
   assert.equal(D.parseDate(row('Tripo H3.5 Preview').date).precision,'month');
   assert.ok(!row('Seedance 3.0') && !row('Vidu S3 Game') && !row('Meshy 7.5 Add Low-Poly'));
+});
+
+test('December 22 uses original launch dates and separates Voyager from GPT-Ada',()=>{
+ const r=Object.fromEntries(updates.additions.map(x=>[x.model,x]));
+ for(const n of ['Claude Opus 5.6','Claude Sonnet 5.6','GPT-Ada']) assert.equal(r[n].date,'2026-12-21');
+ assert.match(r['GPT-Ada'].note,/企業預覽/);
+ assert.equal(r['OpenAI Voyager'],undefined);
+ assert.equal(r['Suno v6-mini'].date,'2026-09-09');
+ assert.equal(r['Suno v6.1-wild'].date,'2026-12-14');
+ assert.equal(r['Stable Audio 3.0 Small SFX'].date,'2026-05-20');
+ assert.deepEqual(D.types(r['ElevenLabs SFX v3']),['sfx']);
+ assert.equal(r['ElevenLabs SFX v3'].date,'2026-10-29');
 });

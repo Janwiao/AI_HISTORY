@@ -5,6 +5,8 @@
   const OTHER = { id: 'other', label: '其他／未分類' };
   const rule = (id, label, pattern) => ({ id, label, pattern });
   const catalogs = new Map([
+    ['Suno', [rule('suno-music', 'Suno 音樂生成', /^Suno v\d+(?:\.\d+)*(?:-wild|-mini)?$/i)]],
+    ['Stability AI', [rule('stable-audio', 'Stable Audio', /^Stable Audio 3\.0 (?:Small-Music|Small SFX|Medium|Large)$/i)]],
     ['Kling AI', [
       rule('kling-video-omni', '可靈影片 Omni', /^Kling Video \d+(?:\.\d+)* Omni$/i),
       rule('kling-video-flash', '可靈影片 Flash', /^Kling \d+(?:\.\d+)* Flash$/i),
@@ -34,7 +36,7 @@
     ['InclusionAI', [rule('duo', 'Duo 視聽互動', /^Duo-\d+\.\d+$/i), rule('lingsante', 'LingSante 醫療健康', /^LingSante-/i), rule('ant-ling', 'Ling 多模態', /^Ling-/i), rule('ming-image-design', 'Ming 視覺設計', /^Ming-Image-\d+(?:\.\d+)*-Design(?:-Layer)?$/i), rule('ming-tts', 'Ming 語音合成', /^Ming-.*-tts-/i)]],
     ['Sarvam AI', [rule('sarvam', 'Sarvam', /^Sarvam-/i)]],
     ['Salesforce', [rule('sov-omni', 'SOV 語音理解', /^SOV-Omni-\d+-Mini$/i), rule('sov-transcribe', 'SOV 語音轉寫', /^SOV-Transcribe-\d+$/i)]],
-    ['ElevenLabs', [rule('scribe', 'Scribe 語音轉寫', /^Scribe v\d+(?:\.\d+)*(?: Live)?$/i)]],
+    ['ElevenLabs', [rule('eleven-sfx', 'ElevenLabs 音效生成', /^ElevenLabs SFX v\d+$/i), rule('scribe', 'Scribe 語音轉寫', /^Scribe v\d+(?:\.\d+)*(?: Live)?$/i)]],
     ['RadixArk', [rule('daisyrose', 'DaisyRose 後訓練支線', /^DaisyRose-\d+B$/i)]],
     ['Nous Research', [rule('arete', 'Arete 後訓練支線', /^Arete-\d+B$/i)]],
     ['humans&', [rule('ampersand', 'Ampersand 協作模型', /^Ampersand v\d+(?:\.\d+)*$/i)]],
@@ -47,6 +49,7 @@
     ['Tencent', [rule('hy-3d', 'Hy3D 三維資產', /^Hy3D (?:PolyGen (?:Flash )?)?\d+(?:\.\d+)*(?: flash)?$/i), rule('hy-image', 'Hy Image 影像', /^Hy Image \d+(?:\.\d+)*$/i), rule('hy-mt', '混元翻譯 Hy-MT', /^Hy-MT\d+(?:\.\d+)*-(?:1\.8B|7B|30B-A3B)$/i), rule('wepocket', 'WePocket 端側多模態', /^WePocketModel\d+\.\d+-[24]B$/i), rule('wemm-ecom', 'WeMM 電商理解', /^WeMM-Ecom-(?:0\.8B|2B|4B|9B|35B-A3B)$/i), rule('wemm-video', 'WeMM 影片理解', /^WeMM-Video-(?:2B|4B|9B|35B-A3B)$/i), rule('wevis-forensics', 'WeVis 影片鑑識', /^WeVisForensics$/i), rule('tencent-hy', 'Hy', /^Hy\d+(?:\.\d+)*(?: Preview| Flash)?$/i)]],
     ['Meituan', [rule('longcat-avatar', 'LongCat 數位人影片', /^LongCat-Video-Avatar \d+(?:\.\d+)*$/i), rule('longcat', 'LongCat', /^LongCat-\d+(?:\.\d+)*(?:-Preview)?$/i)]],
     ['OpenAI', [
+      rule('gpt-ada', 'GPT Ada 邀請預覽', /^GPT-Ada$/i),
       rule('gpt-cyber', 'GPT Cyber 資安支線', /^GPT-\d+(?:\.\d+)* Cyber$/i),
       rule('gpt-rosalind', 'GPT Rosalind 研究支線', /^GPT-\d+(?:\.\d+)* Rosalind Research$/i),
       rule('gpt', 'GPT', /^GPT-\d+(?:\.\d+)*(?:o)?(?: (?:Turbo|mini|nano|Instant))?$/i),

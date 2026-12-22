@@ -16,6 +16,7 @@
     const t = tags(row), c = row.category || '';
     const found = [];
     if (t.includes('MUSIC')) found.push('music');
+    if (t.includes('SFX')) found.push('sfx');
     if (t.includes('DECISION')) found.push('decision');
     if (t.includes('CYBER')) found.push('cyber');
     if (t.includes('VIDEO') || /影片生成|影片編輯/.test(c)) found.push('video');
@@ -30,10 +31,10 @@
     if (t.includes('RERANK') || /Rerank|重排序/i.test(c)) found.push('rerank');
     else if (t.includes('EMBED') || /Embedding|檢索/i.test(c)) found.push('embedding');
     if (t.includes('MT') || /翻譯/.test(c)) found.push('translation');
-    if (!found.some(x => ['3d','music','decision','cyber','video','science','world','voice','image','embedding','rerank','translation'].includes(x))) found.push('general');
+    if (!found.some(x => ['3d','music','sfx','decision','cyber','video','science','world','voice','image','embedding','rerank','translation'].includes(x))) found.push('general');
     return found;
   }
-  const labels = { '3d': '3D 資產生成', music: '音樂生成', decision: '決策／分類模型', cyber: '資安研究專用', video: '影片', science: '科學研究專用', general: '通用模型', world: '世界模型', reasoning: '推理', coding: '程式／Agent 能力', multimodal: '多模態', voice: '語音', image: '影像', embedding: 'Embedding', rerank: '檢索重排序', translation: '翻譯' };
+  const labels = { '3d': '3D 資產生成', music: '音樂生成', sfx: '音效生成', decision: '決策／分類模型', cyber: '資安研究專用', video: '影片', science: '科學研究專用', general: '通用模型', world: '世界模型', reasoning: '推理', coding: '程式／Agent 能力', multimodal: '多模態', voice: '語音', image: '影像', embedding: 'Embedding', rerank: '檢索重排序', translation: '翻譯' };
   function category(row) {
     return row.category && row.category !== '歷史節點' ? row.category : types(row).filter(x => x !== 'general').map(x => labels[x]).join('／') || '通用模型';
   }
