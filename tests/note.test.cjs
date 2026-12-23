@@ -58,7 +58,7 @@ test('home searches historical models and catalog cards through current source d
   const dom = new JSDOM(read('index.html'),{url:base+'?search=Qwen3-VL',runScripts:'outside-only'});
   const w=dom.window,d=w.document;
   w.fetch=async url => {
-    const data=read(String(url).replace(/^\.\//,''));
+    const data=read(String(url).replace(/^\.\//,'').split('?')[0]);
     return {ok:true,text:async()=>data,json:async()=>JSON.parse(data)};
   };
   w.eval(read('assets/data.js'));w.eval(read('assets/note-search.js'));
@@ -84,7 +84,7 @@ test('home retries a failed model manifest without losing catalog results or ref
   const d = w.document, form = d.querySelector('.search');
   let manifestCalls = 0;
   w.fetch = async url => {
-    const file = String(url).replace(/^\.\//,'');
+    const file = String(url).replace(/^\.\//,'').split('?')[0];
     if (file === 'data/updates.json' && ++manifestCalls === 1) return {ok:false};
     const data = read(file);
     return {ok:true,text:async()=>data,json:async()=>JSON.parse(data)};

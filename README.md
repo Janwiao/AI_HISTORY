@@ -310,3 +310,7 @@ Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 
 ## 2026-12-22：Claude 5.6、GPT-Ada 與音樂／音效
 
 新增 13 個節點，計 554 筆、61 個品牌。Claude Opus／Sonnet 5.6 與 GPT-Ada 採原廠 12/21 發布日，Ada 限受邀企業。補收 Suno v6／v6.1 系列、Stable Audio 3.0 系列、ElevenLabs SFX v3；音效與語音分開。既有歷史與產品卡不變，本次僅查核新增條目。
+
+## 2026-12-23：Kimi Flash、語音及產品功能
+
+新增 Kimi K3.2 Flash（原廠研究索引 12/22，Code 更新紀錄另標 12/21）及 Eleven v4／Turbo 歷史補錄（9/28 官方 API 日誌）。時間軸共 557 筆、61 品牌；API 與權重預告不視為已開放。產品功能頁修正 Claude Computer Use 的桌面與 CLI 範圍，另增 3D Builds beta，合計 23 張功能卡；產品不列入模型，共用版型維持。本次只查核上述條目。

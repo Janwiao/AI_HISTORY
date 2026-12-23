@@ -49,7 +49,7 @@ test('feature index supports combined use and brand filters, direct search, rese
 test('live cards describe different capabilities without adding product entries', () => {
   const {window:w} = new JSDOM(read('features.html'));
   const d=w.document;
-  assert.equal(d.querySelectorAll('.entry').length,22);
+  assert.equal(d.querySelectorAll('.entry').length,23);
   const voice=d.getElementById('chatgpt-voice');
   const gemini=d.getElementById('gemini-live');
   assert.equal(voice.dataset.category,'voice');
@@ -58,4 +58,10 @@ test('live cards describe different capabilities without adding product entries'
   assert.match(gemini.textContent,/通話結束後.*Google 服務/);
   assert.match(gemini.textContent,/不等於替你點按電腦/);
   w.close();
+});
+
+test('Claude computer use platforms and 3D Builds are scoped product features',()=>{
+ const {window:w}=new JSDOM(read('features.html'));const d=w.document;
+ const use=d.getElementById('claude-computer-use');assert.match(use.textContent,/macOS／Windows/);assert.match(use.textContent,/CLI/);
+ const builds=d.getElementById('claude-3d-builds');assert.equal(builds.dataset.category,'create');assert.match(builds.textContent,/STL、3MF、STEP/);assert.match(builds.textContent,/Beta/);w.close();
 });

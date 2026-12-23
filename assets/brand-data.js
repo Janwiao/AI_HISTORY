@@ -36,7 +36,7 @@
     ['InclusionAI', [rule('duo', 'Duo 視聽互動', /^Duo-\d+\.\d+$/i), rule('lingsante', 'LingSante 醫療健康', /^LingSante-/i), rule('ant-ling', 'Ling 多模態', /^Ling-/i), rule('ming-image-design', 'Ming 視覺設計', /^Ming-Image-\d+(?:\.\d+)*-Design(?:-Layer)?$/i), rule('ming-tts', 'Ming 語音合成', /^Ming-.*-tts-/i)]],
     ['Sarvam AI', [rule('sarvam', 'Sarvam', /^Sarvam-/i)]],
     ['Salesforce', [rule('sov-omni', 'SOV 語音理解', /^SOV-Omni-\d+-Mini$/i), rule('sov-transcribe', 'SOV 語音轉寫', /^SOV-Transcribe-\d+$/i)]],
-    ['ElevenLabs', [rule('eleven-sfx', 'ElevenLabs 音效生成', /^ElevenLabs SFX v\d+$/i), rule('scribe', 'Scribe 語音轉寫', /^Scribe v\d+(?:\.\d+)*(?: Live)?$/i)]],
+    ['ElevenLabs', [rule('eleven-tts', 'Eleven 語音合成', /^Eleven v\d+(?: Turbo)?$/i), rule('eleven-sfx', 'ElevenLabs 音效生成', /^ElevenLabs SFX v\d+$/i), rule('scribe', 'Scribe 語音轉寫', /^Scribe v\d+(?:\.\d+)*(?: Live)?$/i)]],
     ['RadixArk', [rule('daisyrose', 'DaisyRose 後訓練支線', /^DaisyRose-\d+B$/i)]],
     ['Nous Research', [rule('arete', 'Arete 後訓練支線', /^Arete-\d+B$/i)]],
     ['humans&', [rule('ampersand', 'Ampersand 協作模型', /^Ampersand v\d+(?:\.\d+)*$/i)]],

@@ -46,10 +46,10 @@ test('UMD exposes the same small API in a browser without dependencies', () => {
   assert.equal(context.window.BrandEvolutionData.family({ vendor: 'OpenAI', model: 'GPT-4' }).id, 'gpt');
 });
 
-test('all 554 merged nodes are retained exactly once with no product injection', () => {
+test('all 557 merged nodes are retained exactly once with no product injection', () => {
   assert.equal(baseline().length, 208);
-  assert.equal(records.length, 554);
-  assert.equal(new Set(records.map(D.key)).size, 554);
+  assert.equal(records.length, 557);
+  assert.equal(new Set(records.map(D.key)).size, 557);
   const all = [];
   for (const vendor of new Set(records.map(row => row.vendor))) {
     const lanes = B.group(records, vendor);
@@ -177,7 +177,7 @@ test('Qwen preview retains Qwen family while Decision and Scribe have distinct s
   const row=updates.additions.find(r=>r.model===name);assert.equal(B.family(row).id,id);
  }
  assert.equal(new Set(records.map(r=>r.vendor)).size,61);
- assert.deepEqual(B.group(records,'ElevenLabs').map(l=>l.rows.length).sort(),[1,2]);
+ assert.deepEqual(B.group(records,'ElevenLabs').map(l=>l.rows.length).sort(),[1,2,2]);
 });
 
 test('Huawei and Perplexity new models have scoped name lanes and original event dates',()=>{
@@ -321,4 +321,11 @@ test('Kling entries preserve launch dates and separate video, Omni, Flash and im
   assert.ok(row.sources.every(s=>/^https:\/\/(kling\.ai|ir\.kuaishou\.com)\//.test(s)));
   assert.ok(D.matches(row,{query:'可靈'}));
  }
+});
+
+test('Eleven v4 standard and Turbo share the TTS lane, separate from effects and transcription',()=>{
+ assert.equal(classify('ElevenLabs','Eleven v4').id,'eleven-tts');
+ assert.equal(classify('ElevenLabs','Eleven v4 Turbo').id,'eleven-tts');
+ assert.equal(classify('ElevenLabs','ElevenLabs SFX v3').id,'eleven-sfx');
+ assert.equal(classify('Moonshot AI','Kimi K3.2 Flash').id,'kimi');
 });
