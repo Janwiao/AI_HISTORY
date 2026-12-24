@@ -30,10 +30,10 @@ test('Agent product stays separate, carries preview scope and safe source link',
 });
 test('changed runtime and manifest URLs use fresh cache revisions',()=>{
  const page=read('timeline.html');
- assert.ok(page.includes('assets/data.js?v=20261223-kimi-voice'));
- assert.ok(page.includes('assets/brand-data.js?v=20261223-kimi-voice'));
- assert.ok(page.includes('assets/explorer.js?v=20261223-kimi-voice'));
- assert.ok(read('assets/explorer.js').includes('data/updates.json?v=20261223-kimi-voice'));
+ assert.ok(page.includes('assets/data.js?v=20261224-local-agents'));
+ assert.ok(page.includes('assets/brand-data.js?v=20261224-local-agents'));
+ assert.ok(page.includes('assets/explorer.js?v=20261224-local-agents'));
+ assert.ok(read('assets/explorer.js').includes('data/updates.json?v=20261224-local-agents'));
 });
 
 

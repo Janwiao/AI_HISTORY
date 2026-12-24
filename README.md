@@ -314,3 +314,7 @@ Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 
 ## 2026-12-23：Kimi Flash、語音及產品功能
 
 新增 Kimi K3.2 Flash（原廠研究索引 12/22，Code 更新紀錄另標 12/21）及 Eleven v4／Turbo 歷史補錄（9/28 官方 API 日誌）。時間軸共 557 筆、61 品牌；API 與權重預告不視為已開放。產品功能頁修正 Claude Computer Use 的桌面與 CLI 範圍，另增 3D Builds beta，合計 23 張功能卡；產品不列入模型，共用版型維持。本次只查核上述條目。
+
+## 2026-12-24：地端模型與 AI 協作功能補錄
+
+新增三張產品功能卡：Claude Projects 跨專案訊息（12/22 beta）、Kimi Code Tower（8/27 實驗功能）、OpenAI Developers／API 額度（10/28 福利公告）。保留各功能存取與權限限制，非跨品牌帳號互通或 Codex 額度重置。功能頁由 23 增至 26 筆（8 個品牌標籤）；另新增 Muse Glimmer 兩版、NVIDIA Nemotron Labs Cascade-3／Dory2.0 及 Prime Intellect INTELLECT-4，均有原廠權重資料；依原廠發布日收錄。模型時間軸共 562 筆、62 品牌。詳見 [本批查核](docs/UPDATE_2026-12-24.zh-TW.md)。

@@ -46,10 +46,10 @@ test('UMD exposes the same small API in a browser without dependencies', () => {
   assert.equal(context.window.BrandEvolutionData.family({ vendor: 'OpenAI', model: 'GPT-4' }).id, 'gpt');
 });
 
-test('all 557 merged nodes are retained exactly once with no product injection', () => {
+test('all 562 merged nodes are retained exactly once with no product injection', () => {
   assert.equal(baseline().length, 208);
-  assert.equal(records.length, 557);
-  assert.equal(new Set(records.map(D.key)).size, 557);
+  assert.equal(records.length, 562);
+  assert.equal(new Set(records.map(D.key)).size, 562);
   const all = [];
   for (const vendor of new Set(records.map(row => row.vendor))) {
     const lanes = B.group(records, vendor);
@@ -176,7 +176,7 @@ test('Qwen preview retains Qwen family while Decision and Scribe have distinct s
  for(const [name,id] of [['Qwen4-Max-Preview','qwen'],['Gemini Decision 1','gemini-decision'],['Scribe v3','scribe'],['Scribe v3 Live','scribe']]){
   const row=updates.additions.find(r=>r.model===name);assert.equal(B.family(row).id,id);
  }
- assert.equal(new Set(records.map(r=>r.vendor)).size,61);
+ assert.equal(new Set(records.map(r=>r.vendor)).size,62);
  assert.deepEqual(B.group(records,'ElevenLabs').map(l=>l.rows.length).sort(),[1,2,2]);
 });
 
@@ -328,4 +328,17 @@ test('Eleven v4 standard and Turbo share the TTS lane, separate from effects and
  assert.equal(classify('ElevenLabs','Eleven v4 Turbo').id,'eleven-tts');
  assert.equal(classify('ElevenLabs','ElevenLabs SFX v3').id,'eleven-sfx');
  assert.equal(classify('Moonshot AI','Kimi K3.2 Flash').id,'kimi');
+});
+
+test('Glimmer, Cascade, Dory and INTELLECT use explicit family lanes',()=>{
+ for (const [vendor,name,family] of [
+ ['Meta','Muse Glimmer 30B','muse-glimmer'],
+ ['Meta','Muse Glimmer 1.5 30B','muse-glimmer'],
+ ['NVIDIA','Nemotron-Labs Cascade-3-30B-A3B','nemotron-labs-cascade'],
+ ['NVIDIA','Nemotron-Labs Dory2.0-4B','nemotron-labs-dory'],
+ ['Prime Intellect','INTELLECT-4','intellect']
+ ]) {
+  const row=records.find(r=>r.vendor===vendor&&r.model===name);
+  assert.ok(row);assert.equal(B.family(row).id,family);
+ }
 });

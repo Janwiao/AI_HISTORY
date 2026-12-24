@@ -112,7 +112,7 @@
     ]],
     ['Z.ai / Zhipu', [rule('glm-legal', 'GLM Legal', /^GLM-Legal$/i), rule('glm', 'GLM', /^GLM-\d+(?:\.\d+)*V?(?:[- ][a-z\d]+)*$/i)]],
     ['MiniMax', [rule('minimax-h', 'MiniMax H', /^MiniMax H\d+(?:\.\d+)*[- ]Image$/i), rule('minimax-m', 'MiniMax M', /^MiniMax M\d+(?:\.\d+)*$/i)]],
-    ['Meta', [rule('muse-image', 'Muse Image', /^Muse Image \d+(?:\.\d+)*$/i), rule('muse-video', 'Muse Video', /^Muse Video \d+(?:\.\d+)*$/i), rule('muse-ember', 'Muse Ember', /^Muse Ember(?: \d+(?:\.\d+)*)?$/i), rule('llama', 'Llama', /^Llama \d+(?:\.\d+)*(?: [a-z\d]+)*$/i)]],
+    ['Meta', [rule('muse-glimmer', 'Muse Glimmer 地端模型', /^Muse Glimmer (?:1\.5 )?30B$/i), rule('muse-image', 'Muse Image', /^Muse Image \d+(?:\.\d+)*$/i), rule('muse-video', 'Muse Video', /^Muse Video \d+(?:\.\d+)*$/i), rule('muse-ember', 'Muse Ember', /^Muse Ember(?: \d+(?:\.\d+)*)?$/i), rule('llama', 'Llama', /^Llama \d+(?:\.\d+)*(?: [a-z\d]+)*$/i)]],
     ['Mistral AI', [
       rule('mistral-5', 'Mistral 5', /^Mistral 5 (?:Nano|Flash)$/i),
       rule('clipstral', 'Clipstral 多模態向量檢索', /^Mistral Multimodal Embed \(Clipstral\)$/i),
@@ -136,7 +136,8 @@
     ]],
     ['AI21 Labs', [rule('jamba', 'Jamba', /^Jamba(?:\d+)?(?:[- ][a-z\d.]+)*$/i)]],
     ['Perplexity', [rule('pplx-decider', 'Decider 決策模型', /^Decider(?: Flash)? v\d+(?:\.\d+)*$/i), rule('sonar', 'Sonar', /^Sonar(?: (?:Pro|API|Deep|Research|Reasoning))*$/i)]],
-    ['NVIDIA', [rule('nemotron-decision', 'Nemotron Decision', /^Nemotron \d+(?:\.\d+)* Decision \d+B$/i), rule('nemotron-bolt', 'Nemotron Bolt', /^Nemotron-3\.5-Bolt-E2B$/i), rule('nemotron-parse', 'Nemotron 文件解析', /^Nemotron-3\.5-Parse$/i), rule('nemotron-embed', 'Nemotron Embed', /^Nemotron-3\.5-Embed-/i), rule('nemotron-rerank', 'Nemotron Rerank', /^Nemotron-3\.5-Rerank-/i), rule('nemotron-labs-image', 'Nemotron Labs 影像', /^Nemotron-Labs-Image-/i), rule('nemotron', 'Nemotron', /^(?:Llama Nemotron Reasoning Family|Llama-\d+(?:\.\d+)*-Nemotron-[a-z\d-]+|Nemotron \d+(?:\.\d+)*(?: [a-z\d]+)*)$/i)]],
+    ['Prime Intellect', [rule('intellect', 'INTELLECT', /^INTELLECT-\d+(?:\.\d+)*$/i)]],
+    ['NVIDIA', [rule('nemotron-labs-cascade', 'Nemotron Labs Cascade', /^Nemotron-Labs Cascade-/i), rule('nemotron-labs-dory', 'Nemotron Labs Dory', /^Nemotron-Labs Dory/i), rule('nemotron-decision', 'Nemotron Decision', /^Nemotron \d+(?:\.\d+)* Decision \d+B$/i), rule('nemotron-bolt', 'Nemotron Bolt', /^Nemotron-3\.5-Bolt-E2B$/i), rule('nemotron-parse', 'Nemotron 文件解析', /^Nemotron-3\.5-Parse$/i), rule('nemotron-embed', 'Nemotron Embed', /^Nemotron-3\.5-Embed-/i), rule('nemotron-rerank', 'Nemotron Rerank', /^Nemotron-3\.5-Rerank-/i), rule('nemotron-labs-image', 'Nemotron Labs 影像', /^Nemotron-Labs-Image-/i), rule('nemotron', 'Nemotron', /^(?:Llama Nemotron Reasoning Family|Llama-\d+(?:\.\d+)*-Nemotron-[a-z\d-]+|Nemotron \d+(?:\.\d+)*(?: [a-z\d]+)*)$/i)]],
     ['StepFun', [rule('step', 'Step', /^Step \d+(?:\.\d+)*(?: Preview)?$/i)]],
     ['Upstage', [rule('solar-mini', 'Solar Mini', /^Solar Mini \d+(?:\.\d+)*(?: Preview)?$/i)]],
     ['Amazon', [rule('nova', 'Amazon Nova', /^Amazon Nova (?:Micro \/ Lite \/ Pro|Premier)$/i), rule('ergo', 'Amazon Ergo', /^Amazon Ergo[- ]/i)]],

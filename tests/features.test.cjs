@@ -26,7 +26,7 @@ test('feature index supports combined use and brand filters, direct search, rese
   const all = [...d.querySelectorAll('article.entry')];
   const visible = () => [...d.querySelectorAll('.entry:not([hidden])')].map(x => x.id);
   assert.equal(new Set(all.map(x => x.id)).size, all.length);
-  assert.equal(new Set(all.map(x => x.querySelector('[data-tag]').dataset.tag)).size, 7);
+  assert.equal(new Set(all.map(x => x.querySelector('[data-tag]').dataset.tag)).size, 8);
   assert.ok(all.every(x => /^https:\/\//.test(x.querySelector('.links a').href)));
   w.eval(read('assets/catalog.js'));
   assert.deepEqual(visible(), ['skydive']);
@@ -46,10 +46,10 @@ test('feature index supports combined use and brand filters, direct search, rese
   w.close();
 });
 
-test('live cards describe different capabilities without adding product entries', () => {
+test('live cards describe different capabilities in the feature index', () => {
   const {window:w} = new JSDOM(read('features.html'));
   const d=w.document;
-  assert.equal(d.querySelectorAll('.entry').length,23);
+  assert.equal(d.querySelectorAll('.entry').length,26);
   const voice=d.getElementById('chatgpt-voice');
   const gemini=d.getElementById('gemini-live');
   assert.equal(voice.dataset.category,'voice');
@@ -64,4 +64,27 @@ test('Claude computer use platforms and 3D Builds are scoped product features',(
  const {window:w}=new JSDOM(read('features.html'));const d=w.document;
  const use=d.getElementById('claude-computer-use');assert.match(use.textContent,/macOS／Windows/);assert.match(use.textContent,/CLI/);
  const builds=d.getElementById('claude-3d-builds');assert.equal(builds.dataset.category,'create');assert.match(builds.textContent,/STL、3MF、STEP/);assert.match(builds.textContent,/Beta/);w.close();
+});
+
+test('cross-project collaboration, Tower and API credits are scoped product features',()=>{
+ const {window:w}=new JSDOM(read('features.html'), {url:home+'features.html?category=organize&tag=moonshot',runScripts:'outside-only'});
+ const d=w.document;
+ const cross=d.getElementById('claude-project-messaging');
+ const tower=d.getElementById('kimi-code-tower');
+ const credits=d.getElementById('openai-developers-api-credits');
+ for(const card of [cross,tower,credits]){
+  assert.equal(card.dataset.category,'organize');
+  assert.ok([...card.querySelectorAll('.links a')].every(a=>a.protocol==='https:'&&a.rel.includes('noopener')&&a.rel.includes('noreferrer')));
+ }
+ assert.match(cross.textContent,/2026-12-22.*Pro／Max／Ultra.*需允許/);
+ assert.match(tower.textContent,/2026-08-27.*實驗功能.*不逐項詢問權限/);
+ assert.match(credits.textContent,/2026-10-28.*首期按比例.*不支援 Codex API 金鑰用量/);
+ const modelNames=require('../data/updates.json').additions.map(row=>row.model);
+ assert.ok(!modelNames.some(name=>/Claude Projects|Kimi Code Tower|OpenAI Developers/.test(name)));
+ w.eval(read('assets/catalog.js'));
+ assert.deepEqual([...d.querySelectorAll('.entry:not([hidden])')].map(card=>card.id),['kimi-code-tower']);
+ assert.equal(d.getElementById('catalog-count').textContent,'1 / 26 筆收錄');
+ d.getElementById('catalog-reset').click();
+ assert.equal(d.getElementById('catalog-count').textContent,'26 / 26 筆收錄');
+ w.close();
 });

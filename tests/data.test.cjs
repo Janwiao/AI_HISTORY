@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-12-23');
-  assert.equal(updates.additions.length,349);
-  assert.equal(new Set(updates.additions.map(D.key)).size,349);
+  assert.equal(updates.checkedAt,'2026-12-24');
+  assert.equal(updates.additions.length,354);
+  assert.equal(new Set(updates.additions.map(D.key)).size,354);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,349);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,354);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -772,4 +772,24 @@ test('Kimi Flash and Eleven v4 retain model dates, capability and release scope'
  const kimi=map['Kimi K3.2 Flash'];assert.equal(kimi.date,'2026-12-22');assert.match(kimi.note,/12\/21/);assert.match(kimi.note,/後續計畫/);assert.ok(!D.types(kimi).includes('video'));assert.ok(D.types(kimi).includes('multimodal'));
  for(const name of ['Eleven v4','Eleven v4 Turbo']){assert.equal(map[name].date,'2026-09-28');assert.deepEqual(D.types(map[name]),['voice']);}
  assert.ok(!map['Claude 3D Builds']);
+});
+
+test('December 24 local agent models preserve dates, original publishers and weights formats',()=>{
+ const records=updates.additions;
+ const expected=[
+ ['Muse Glimmer 30B','2026-08-10','Apache 2.0'],
+ ['Muse Glimmer 1.5 30B','2026-12-18','Apache 2.0'],
+ ['Nemotron-Labs Cascade-3-30B-A3B','2026-12-18','OpenMDW 1.1'],
+ ['Nemotron-Labs Dory2.0-4B','2026-12-22','OpenMDW 1.1'],
+ ['INTELLECT-4','2026-12-18','MIT']
+ ];
+ for(const [name,date,license] of expected){
+  const found=records.filter(r=>r.model===name);
+  assert.equal(found.length,1,name);
+  assert.equal(found[0].date,date);
+  assert.ok(found[0].note.includes(license));
+  assert.ok(found[0].tags.includes('OW'));
+  assert.ok(found[0].sources.every(s=>s.startsWith('https://')));
+ }
+ assert.equal(records.filter(r=>r.model.includes('Dory2.0')).length,1);
 });
