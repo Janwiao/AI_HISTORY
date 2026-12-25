@@ -329,3 +329,8 @@ GPT-6 Rosalind Research 以研究專用部署版本收錄（10/30），官方系
 ## 2026-12-24：地端模型與 AI 協作功能補錄
 
 新增三張產品功能卡：Claude Projects 跨專案訊息（12/22 beta）、Kimi Code Tower（8/27 實驗功能）、OpenAI Developers／API 額度（10/28 福利公告）。保留各功能存取與權限限制，非跨品牌帳號互通或 Codex 額度重置。功能頁由 23 增至 26 筆（8 個品牌標籤）；另新增 Muse Glimmer 兩版、NVIDIA Nemotron Labs Cascade-3／Dory2.0 及 Prime Intellect INTELLECT-4，均有原廠權重資料；依原廠發布日收錄。模型時間軸共 562 筆、62 品牌。詳見 [本批查核](UPDATE_2026-12-24.zh-TW.md)。
+
+
+## 2026-12-25：醫療嵌入、即時語音與模組化模型補錄
+
+補收 12/17 原廠發布的 EmbeddingGemma for Biomedicine、Muse Realtime Voice（開發者 API）及 Granite Switch 4.2 8B Preview。區分受使用條款限制的開放權重、託管語音 API 與權重預覽。時間軸共 565 筆、62 品牌，產品功能維持 26 筆；本次僅查核新增條目。詳見 [本批查核](UPDATE_2026-12-25.zh-TW.md)。

@@ -32,7 +32,7 @@
       rule('molmoweb', 'MolmoWeb 視覺瀏覽', /^MolmoWeb 2 (?:4|9|27)B$/i),
       rule('dr-tulu', 'DR Tulu 深度研究', /^DR Tulu 2 4B$/i),
     ]],
-    ['IBM', [rule('granite-docling', 'Granite Docling 文件解析', /^Granite Docling V\d+ \d+[MB]$/i), rule('granite-vision', 'Granite Vision 文件視覺', /^Granite Vision \d+(?:\.\d+)* \d+B$/i), rule('granite-embedding-vision', 'Granite Embedding Vision', /^Granite Embedding \d+M Vision R\d+$/i), rule('granite-llmon', 'Granite LLMON 實驗支線', /^Granite-4\.1-\d+B-LLMON-preview$/i)]],
+    ['IBM', [rule('granite-switch', 'Granite Switch 模組化模型', /^Granite Switch \d+(?:\.\d+)* \d+B(?: Preview)?$/i), rule('granite-docling', 'Granite Docling 文件解析', /^Granite Docling V\d+ \d+[MB]$/i), rule('granite-vision', 'Granite Vision 文件視覺', /^Granite Vision \d+(?:\.\d+)* \d+B$/i), rule('granite-embedding-vision', 'Granite Embedding Vision', /^Granite Embedding \d+M Vision R\d+$/i), rule('granite-llmon', 'Granite LLMON 實驗支線', /^Granite-4\.1-\d+B-LLMON-preview$/i)]],
     ['InclusionAI', [rule('duo', 'Duo 視聽互動', /^Duo-\d+\.\d+$/i), rule('lingsante', 'LingSante 醫療健康', /^LingSante-/i), rule('ant-ling', 'Ling 多模態', /^Ling-/i), rule('ming-image-design', 'Ming 視覺設計', /^Ming-Image-\d+(?:\.\d+)*-Design(?:-Layer)?$/i), rule('ming-tts', 'Ming 語音合成', /^Ming-.*-tts-/i)]],
     ['Sarvam AI', [rule('sarvam', 'Sarvam', /^Sarvam-/i)]],
     ['Salesforce', [rule('sov-omni', 'SOV 語音理解', /^SOV-Omni-\d+-Mini$/i), rule('sov-transcribe', 'SOV 語音轉寫', /^SOV-Transcribe-\d+$/i)]],
@@ -83,7 +83,7 @@
       rule('gemini-tts', 'Gemini TTS', /^Gemini \d+(?:\.\d+)* Flash(?:-Lite)? TTS$/i),
       rule('gemini-live', 'Gemini Live', /^Gemini (?:\d+(?:\.\d+)* Live(?: with Live Avatar| Translate)?|Live(?: Duplex)? \d+(?:\.\d+)*)$/i),
       rule('gemini', 'Gemini', /^Gemini (?:\d+(?:\.\d+)*(?: [a-z\d-]+)*|Omni Flash|Helium)$/i),
-      rule('embedding-gemma', 'EmbeddingGemma', /^EmbeddingGemma \d+(?:\.\d+)*$/i),
+      rule('embedding-gemma', 'EmbeddingGemma', /^EmbeddingGemma (?:\d+(?:\.\d+)*|for Biomedicine)$/i),
       rule('translate-gemma', 'TranslateGemma', /^TranslateGemma \d+B$/i),
       rule('medgemma', 'MedGemma', /^MedGemma \d+(?:\.\d+)*(?: [a-z\d-]+)*$/i),
       rule('gemma', 'Gemma', /^Gemma \d+(?:\.\d+)*n?(?: [a-z\d-]+)*$/i),
@@ -112,7 +112,7 @@
     ]],
     ['Z.ai / Zhipu', [rule('glm-legal', 'GLM Legal', /^GLM-Legal$/i), rule('glm', 'GLM', /^GLM-\d+(?:\.\d+)*V?(?:[- ][a-z\d]+)*$/i)]],
     ['MiniMax', [rule('minimax-h', 'MiniMax H', /^MiniMax H\d+(?:\.\d+)*[- ]Image$/i), rule('minimax-m', 'MiniMax M', /^MiniMax M\d+(?:\.\d+)*$/i)]],
-    ['Meta', [rule('muse-glimmer', 'Muse Glimmer 地端模型', /^Muse Glimmer (?:1\.5 )?30B$/i), rule('muse-image', 'Muse Image', /^Muse Image \d+(?:\.\d+)*$/i), rule('muse-video', 'Muse Video', /^Muse Video \d+(?:\.\d+)*$/i), rule('muse-ember', 'Muse Ember', /^Muse Ember(?: \d+(?:\.\d+)*)?$/i), rule('llama', 'Llama', /^Llama \d+(?:\.\d+)*(?: [a-z\d]+)*$/i)]],
+    ['Meta', [rule('muse-realtime-voice', 'Muse 即時語音', /^Muse Realtime Voice$/i), rule('muse-glimmer', 'Muse Glimmer 地端模型', /^Muse Glimmer (?:1\.5 )?30B$/i), rule('muse-image', 'Muse Image', /^Muse Image \d+(?:\.\d+)*$/i), rule('muse-video', 'Muse Video', /^Muse Video \d+(?:\.\d+)*$/i), rule('muse-ember', 'Muse Ember', /^Muse Ember(?: \d+(?:\.\d+)*)?$/i), rule('llama', 'Llama', /^Llama \d+(?:\.\d+)*(?: [a-z\d]+)*$/i)]],
     ['Mistral AI', [
       rule('mistral-5', 'Mistral 5', /^Mistral 5 (?:Nano|Flash)$/i),
       rule('clipstral', 'Clipstral 多模態向量檢索', /^Mistral Multimodal Embed \(Clipstral\)$/i),
@@ -165,7 +165,7 @@
     rule('voice', '語音（依原始類別）', /語音|音訊|text.to.speech|speech|audio/i)
   ];
   const specializedIds = new Set([
-    'granite-embedding-vision', 'clipstral', 'voxtral', 'codestral-embed', 'mai-image', 'microsoft-decision', 'liquid-decision', 'scribe', 'gemini-transcribe', 'transcribepsy', 'gemini-decision', 'embedding-gemma', 'kanana-decide', 'gpt-cyber', 'gemini-omni', 'genie', 'grok-voice', 'glm-legal', 'cohere-rerank', 'gpt-live', 'openai-image', 'openai-voice', 'openai-embedding', 'gemini-tts',
+    'granite-embedding-vision', 'muse-realtime-voice', 'clipstral', 'voxtral', 'codestral-embed', 'mai-image', 'microsoft-decision', 'liquid-decision', 'scribe', 'gemini-transcribe', 'transcribepsy', 'gemini-decision', 'embedding-gemma', 'kanana-decide', 'gpt-cyber', 'gemini-omni', 'genie', 'grok-voice', 'glm-legal', 'cohere-rerank', 'gpt-live', 'openai-image', 'openai-voice', 'openai-embedding', 'gemini-tts',
     'gemini-live', 'lyria', 'nemotron-decision', 'google-image', 'qwen-image', 'qwen-translation', 'qwen-voice',
     'qwen-embedding', 'qwen-rerank', 'translate-gemma', 'cohere-translation', 'cohere-embedding'
   ]);

@@ -18,7 +18,7 @@
   let pendingManifest;
   function loadManifest() {
     return pendingManifest ??= (async () => {
-      const data = await (await fetchChecked('./data/updates.json?v=20261224-local-agents')).json();
+      const data = await (await fetchChecked('./data/updates.json?v=20261225-specialists')).json();
       if (!Array.isArray(data.additions) || !D.parseDate(data.checkedAt)) throw Error('模型資料格式錯誤');
       document.getElementById('latest-checked').textContent = '最近查核 ' + data.checkedAt;
       const entry = document.getElementById('latest-manifest');
