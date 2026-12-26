@@ -79,10 +79,10 @@ test('new brands and decision filter retain list, timeline, details and brand na
   }finally{c.dom.window.close()}
  }
 });
-test('desktop loads 565 unique records, all dates and 62 brands at readable scale; updates closed', async()=>{
+test('desktop loads 567 unique records, all dates and 63 brands at readable scale; updates closed', async()=>{
   const c=await boot();try{
-    assert.deepEqual(c.errors,[]);assert.equal(c.d.querySelectorAll('.node').length,565);assert.equal(c.d.querySelectorAll('.model-card').length,565);
-    assert.equal(c.d.querySelectorAll('#brandJump option[value]:not([value=""])').length,62);assert.equal(c.d.getElementById('pct').textContent,'100%');
+    assert.deepEqual(c.errors,[]);assert.equal(c.d.querySelectorAll('.node').length,567);assert.equal(c.d.querySelectorAll('.model-card').length,567);
+    assert.equal(c.d.querySelectorAll('#brandJump option[value]:not([value=""])').length,63);assert.equal(c.d.getElementById('pct').textContent,'100%');
     assert.equal(c.d.getElementById('updatesPanel').open,false);assert.equal(c.d.getElementById('listResults').hidden,true);
     assert.equal(c.d.querySelectorAll('.model-card time[datetime="2026-05"]').length,1);
   }finally{c.dom.window.close()}
@@ -102,7 +102,7 @@ test('filter intersections, empty/reset, capability search and URL restoration',
     assert.equal(c.d.querySelectorAll('.node').length,1);assert.match(c.w.location.search,/brand=Alibaba/);
     c.d.getElementById('search').value='nonexistent';c.d.getElementById('search').dispatchEvent(new c.w.Event('input'));await wait(170);
     assert.equal(c.d.getElementById('emptyState').hidden,false);assert.equal(c.v.hidden,true);
-    c.click('emptyReset');assert.equal(c.d.querySelectorAll('.node').length,565);assert.equal(c.d.getElementById('emptyState').hidden,true);
+    c.click('emptyReset');assert.equal(c.d.querySelectorAll('.node').length,567);assert.equal(c.d.getElementById('emptyState').hidden,true);
     c.d.getElementById('search').value='推理';c.d.getElementById('search').dispatchEvent(new c.w.Event('input'));await wait(170);
     assert.ok(c.d.querySelectorAll('.node').length>=75);
     c.w.history.pushState({},'', '?brand=Alibaba&year=2026&type=image&view=list');c.w.dispatchEvent(new c.w.PopStateEvent('popstate'));
@@ -222,7 +222,7 @@ test('Rerank filter is selectable and excludes Embed while cumulative scope is e
   const cards=[...c.d.querySelectorAll('.model-card')];
   assert.equal(cards.length,7);
   for(const name of ['Rerank 5 Fast','Rerank 5 Pro','Nemotron-3.5-Rerank-1B-BF16','Nemotron-3.5-Rerank-8B-BF16','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-Reranker-8B']) assert.ok(cards.some(card=>card.textContent.includes(name)));
-  assert.match(c.d.getElementById('scope').textContent,/累計收錄 357 筆增量/);
+  assert.match(c.d.getElementById('scope').textContent,/累計收錄 359 筆增量/);
   assert.match(c.d.getElementById('scope').textContent,/不代表全部當日發布或重新查核/);
  }finally{c.dom.window.close()}
 });
@@ -310,7 +310,7 @@ test('new cyber and video filters retain detail and brand lanes',async()=>{
 test('Tencent new brand is present in filter, timeline, list and brand dialog',async()=>{
  const c=await boot({url:'https://example.test/AI_HISTORY/?brand=Tencent&view=list'});try{
   assert.deepEqual(c.errors,[]);assert.equal(c.d.getElementById('brandJump').value,'Tencent');
-  assert.equal(c.d.querySelectorAll('.model-card').length,22);assert.equal(c.d.querySelectorAll('.node').length,22);
+  assert.equal(c.d.querySelectorAll('.model-card').length,23);assert.equal(c.d.querySelectorAll('.node').length,23);
   assert.match(c.d.getElementById('listResults').textContent,/Hy4 flash/);
   assert.match(c.d.getElementById('listResults').textContent,/WeMM-Video-35B-A3B/);
   assert.match(c.d.getElementById('listResults').textContent,/WeVisForensics/);
@@ -497,7 +497,7 @@ test('every brand has an accessible-name-preserving icon or initials in the time
   try {
     const lanes = [...c.d.querySelectorAll('.lane-label .brand-entry')];
     const sprite = new JSDOM(fs.readFileSync(path.join(root,'assets/brand-icons.svg'),'utf8'), {contentType:'image/svg+xml'});
-    assert.equal(lanes.length, 62);
+    assert.equal(lanes.length, 63);
     for (const lane of lanes) {
       const icon = lane.querySelector('svg.vendor-icon');
       assert.equal(icon.getAttribute('aria-hidden'),'true');

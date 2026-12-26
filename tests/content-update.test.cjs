@@ -53,7 +53,7 @@ test('new Agent cards are dated product events with scoped previews and safe sou
   assert.equal(d.querySelectorAll('article.card').length,17);
   const studio=d.getElementById('mistral-studio'),muse=d.getElementById('meta-muse');
   for(const card of [studio,muse]){
-   assert.equal(card.dataset.k,'agent');assert.equal(card.dataset.checkedAt,card.id==='meta-muse'?'2026-12-11':'2026-11-06');
+   assert.equal(card.dataset.k,'agent');assert.equal(card.dataset.checkedAt,card.id==='meta-muse'?'2026-12-26':'2026-11-06');
    assert.ok(card.querySelector('time[datetime="2026-11-05"]'));
    assert.ok([...card.querySelectorAll('a')].every(a=>a.protocol==='https:'&&a.rel.includes('noopener')&&a.rel.includes('noreferrer')));
   }
@@ -72,7 +72,7 @@ test('Hermes security and Meta specialization are dated events in existing Agent
   const hermes=d.getElementById('hermes-agent'),muse=d.getElementById('meta-muse');
   assert.equal(d.querySelectorAll('article.card').length,17);
   for(const card of [hermes,muse]){
-   assert.equal(card.dataset.k,'agent');assert.equal(card.dataset.checkedAt,card===hermes?'2026-11-29':'2026-12-11');
+   assert.equal(card.dataset.k,'agent');assert.equal(card.dataset.checkedAt,card===hermes?'2026-11-29':'2026-12-26');
    assert.ok([...card.querySelectorAll('a')].every(a=>a.protocol==='https:'&&a.rel.includes('noopener')&&a.rel.includes('noreferrer')));
   }
   assert.ok(hermes.querySelector('time[datetime="2026-11-08"]'));
@@ -157,4 +157,16 @@ test('Perplexity Engineering is a coding tool with platform boundaries',()=>{
  assert.match(card,/2026-12-17/);
  assert.match(card,/macOS／Linux CLI/);
  assert.match(card,/Computer 額度/);
+});
+
+test('Muse Network is a dated collaboration event rather than a new model or agent card',()=>{
+ const dom=bootAgents();
+ try{
+  const d=dom.window.document,card=d.getElementById('meta-muse');
+  assert.equal(d.querySelectorAll('article.card').length,17);
+  assert.ok(card.querySelector('time[datetime="2026-12-21"]'));
+  assert.match(card.textContent,/WhatsApp 接入另為後續計畫/);
+  assert.match(card.textContent,/不表示跨品牌 Agent 互通/);
+  assert.ok(card.querySelector('a[href="https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"]'));
+ }finally{dom.window.close()}
 });

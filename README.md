@@ -323,3 +323,8 @@ Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 
 ## 2026-12-25：醫療嵌入、即時語音與模組化模型補錄
 
 補收 12/17 原廠發布的 EmbeddingGemma for Biomedicine、Muse Realtime Voice（開發者 API）及 Granite Switch 4.2 8B Preview。區分受使用條款限制的開放權重、託管語音 API 與權重預覽。時間軸共 565 筆、62 品牌，產品功能維持 26 筆；本次僅查核新增條目。詳見 [本批查核](docs/UPDATE_2026-12-25.zh-TW.md)。
+
+
+## 2026-12-26：混元新版本、銷售專用模型與 Muse 協作
+
+新增 12/24 騰訊 Hy4.1 flash（開放權重，INT4 不另計）及原廠研究文章 12/22 的 ACT-1（12/24 新聞稿，獨立推論普遍可用仍待後續）。Meta Muse 既有 Agent 卡補 12/21 Muse Network 及共享 Spaces 事件。時間軸共 567 筆、63 品牌；產品功能維持 26 筆，Agent 卡維持 17 筆。本次僅查核這些增補。詳見 [本批查核](docs/UPDATE_2026-12-26.zh-TW.md)。

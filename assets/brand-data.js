@@ -136,6 +136,7 @@
     ]],
     ['AI21 Labs', [rule('jamba', 'Jamba', /^Jamba(?:\d+)?(?:[- ][a-z\d.]+)*$/i)]],
     ['Perplexity', [rule('pplx-decider', 'Decider 決策模型', /^Decider(?: Flash)? v\d+(?:\.\d+)*$/i), rule('sonar', 'Sonar', /^Sonar(?: (?:Pro|API|Deep|Research|Reasoning))*$/i)]],
+    ['Actively AI', [rule('act', 'ACT 銷售專用', /^ACT-\d+(?:\.\d+)*$/i)]],
     ['Prime Intellect', [rule('intellect', 'INTELLECT', /^INTELLECT-\d+(?:\.\d+)*$/i)]],
     ['NVIDIA', [rule('nemotron-labs-cascade', 'Nemotron Labs Cascade', /^Nemotron-Labs Cascade-/i), rule('nemotron-labs-dory', 'Nemotron Labs Dory', /^Nemotron-Labs Dory/i), rule('nemotron-decision', 'Nemotron Decision', /^Nemotron \d+(?:\.\d+)* Decision \d+B$/i), rule('nemotron-bolt', 'Nemotron Bolt', /^Nemotron-3\.5-Bolt-E2B$/i), rule('nemotron-parse', 'Nemotron 文件解析', /^Nemotron-3\.5-Parse$/i), rule('nemotron-embed', 'Nemotron Embed', /^Nemotron-3\.5-Embed-/i), rule('nemotron-rerank', 'Nemotron Rerank', /^Nemotron-3\.5-Rerank-/i), rule('nemotron-labs-image', 'Nemotron Labs 影像', /^Nemotron-Labs-Image-/i), rule('nemotron', 'Nemotron', /^(?:Llama Nemotron Reasoning Family|Llama-\d+(?:\.\d+)*-Nemotron-[a-z\d-]+|Nemotron \d+(?:\.\d+)*(?: [a-z\d]+)*)$/i)]],
     ['StepFun', [rule('step', 'Step', /^Step \d+(?:\.\d+)*(?: Preview)?$/i)]],
