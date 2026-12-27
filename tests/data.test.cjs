@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-12-26');
-  assert.equal(updates.additions.length,359);
-  assert.equal(new Set(updates.additions.map(D.key)).size,359);
+  assert.equal(updates.checkedAt,'2026-12-27');
+  assert.equal(updates.additions.length,361);
+  assert.equal(new Set(updates.additions.map(D.key)).size,361);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,359);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,361);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -822,4 +822,19 @@ test('December 26 official model additions preserve dates, access boundaries and
  assert.equal(B.family(act[0]).id,'act');assert.match(act[0].note,/不視為 API 已全面可用/);
  assert.ok(act[0].sources.includes('https://research.actively.ai/act-1'));
  assert.equal(updates.additions.filter(r=>r.model==='Muse Network').length,0);
+});
+
+test('December 27 additions and weight correction keep original dates, types and provenance',()=>{
+ const ling=updates.additions.filter(r=>r.vendor==='InclusionAI'&&r.model==='Ling-3.3-flash');
+ assert.equal(ling.length,1);assert.equal(ling[0].date,'2026-12-26');
+ assert.ok(D.tags(ling[0]).includes('OW'));assert.ok(D.types(ling[0]).includes('multimodal'));
+ assert.match(ling[0].note,/MIT FP8/);assert.ok(ling[0].sources.includes('https://huggingface.co/inclusionAI/Ling-3.3-flash'));
+ assert.ok(!D.types(ling[0]).includes('video'));
+ const old=updates.additions.filter(r=>r.vendor==='InclusionAI'&&r.model==='Ling-3.2-flash');
+ assert.equal(old.length,1);assert.equal(old[0].date,'2026-11-05');assert.ok(D.tags(old[0]).includes('OW'));
+ const robot=updates.additions.filter(r=>r.vendor==='Light Origins'&&r.model==='LightManip-0');
+ assert.equal(robot.length,1);assert.equal(robot[0].date,'2026-12-24');
+ assert.ok(!D.tags(robot[0]).includes('OW'));assert.match(robot[0].note,/早期測試/);
+ assert.equal(require('../assets/brand-data.js').family(robot[0]).id,'lightmanip');
+ assert.equal(require('../assets/brand-data.js').family(ling[0]).id,'ant-ling');
 });
