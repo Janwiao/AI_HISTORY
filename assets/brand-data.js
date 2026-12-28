@@ -21,7 +21,7 @@
     ['Baseten', [rule('baseten-decision', 'Base Labs 決策模型', /^(?:bison|groundhog)-\d+$/i)]],
     ['Black Forest Labs', [rule('flux-image', 'FLUX 影像', /^FLUX 3\.1 Image$/i), rule('flux-video', 'FLUX 影片', /^FLUX 3\.1 Video$/i)]],
     ['AssemblyAI', [rule('assemblyai-tts', 'AssemblyAI 語音合成', /^AssemblyAI-TTS-\d+(?:\.\d+)*$/i), rule('assemblyai-stt', 'AssemblyAI 語音轉寫', /^AssemblyAI-STT-\d+(?:\.\d+)*(?:-Realtime(?:-Agent)?)?$/i)]],
-    ['Tether', [rule('transcribepsy', 'QVAC 語音轉寫', /^TranscribePsy2-(?:0\.6B|250M-EU-sub)$/i)]],
+    ['Tether', [rule('visionpsy', 'QVAC 視覺語言', /^VisionPsy2-(?:490|850)M$/i), rule('transcribepsy', 'QVAC 語音轉寫', /^TranscribePsy2-(?:0\.6B|250M-EU-sub)$/i)]],
     ['Reson8', [rule('rumble', 'Rumble 語音轉寫', /^Rumble-\d+(?:-Flash)?$/i)]],
     ['Shanghai AI Lab', [rule('sage-science', 'Sage 科學研究支線', /^Sage-S\d+(?:\.\d+)*-Flash$/i)]],
     ['OVHcloud', [rule('olala', 'Olala', /^Olala-v\d+\.\d+-(?:mini-\d+A\d+B|translate|summarize)$/i)]],
@@ -46,7 +46,7 @@
     ['Ideogram', [rule('ideogram-image', 'Ideogram 影像', /^Ideogram \d+(?:\.\d+)*$/i)]],
     ['SenseTime', [rule('sensenova-u', 'SenseNova U 影像', /^SenseNova-U\d+(?:\.\d+)*-\d+B-MoT$/i), rule('sensenova-loop', 'SenseNova Loop', /^SenseNova-Loop-\d+B(?:-Preview)?$/i), rule('sensenova', 'SenseNova', /^SenseNova \d+(?:\.\d+)*(?: Flash)?$/i)]],
     ['Thinking Machines Lab', [rule('inkling', 'Inkling', /^Inkling(?: \d+)?(?:[- ](?:Small|Mini(?: Base)?))?$/i)]],
-    ['Tencent', [rule('hy-3d', 'Hy3D 三維資產', /^Hy3D (?:PolyGen (?:Flash )?)?\d+(?:\.\d+)*(?: flash)?$/i), rule('hy-image', 'Hy Image 影像', /^Hy Image \d+(?:\.\d+)*$/i), rule('hy-mt', '混元翻譯 Hy-MT', /^Hy-MT\d+(?:\.\d+)*-(?:1\.8B|7B|30B-A3B)$/i), rule('wepocket', 'WePocket 端側多模態', /^WePocketModel\d+\.\d+-[24]B$/i), rule('wemm-ecom', 'WeMM 電商理解', /^WeMM-Ecom-(?:0\.8B|2B|4B|9B|35B-A3B)$/i), rule('wemm-video', 'WeMM 影片理解', /^WeMM-Video-(?:2B|4B|9B|35B-A3B)$/i), rule('wevis-forensics', 'WeVis 影片鑑識', /^WeVisForensics$/i), rule('tencent-hy', 'Hy', /^Hy\d+(?:\.\d+)*(?: Preview| Flash)?$/i)]],
+    ['Tencent', [rule('hy-world', 'Hy World 世界模型', /^Hy World \d+(?:\.\d+)*$/i), rule('hy-3d', 'Hy3D 三維資產', /^Hy3D (?:PolyGen (?:Flash )?)?\d+(?:\.\d+)*(?: flash)?$/i), rule('hy-image', 'Hy Image 影像', /^Hy Image \d+(?:\.\d+)*$/i), rule('hy-mt', '混元翻譯 Hy-MT', /^Hy-MT\d+(?:\.\d+)*-(?:1\.8B|7B|30B-A3B)$/i), rule('wepocket', 'WePocket 端側多模態', /^WePocketModel\d+\.\d+-[24]B$/i), rule('wemm-ecom', 'WeMM 電商理解', /^WeMM-Ecom-(?:0\.8B|2B|4B|9B|35B-A3B)$/i), rule('wemm-video', 'WeMM 影片理解', /^WeMM-Video-(?:2B|4B|9B|35B-A3B)$/i), rule('wevis-forensics', 'WeVis 影片鑑識', /^WeVisForensics$/i), rule('tencent-hy', 'Hy', /^Hy\d+(?:\.\d+)*(?: Preview| Flash)?$/i)]],
     ['Meituan', [rule('longcat-avatar', 'LongCat 數位人影片', /^LongCat-Video-Avatar \d+(?:\.\d+)*$/i), rule('longcat', 'LongCat', /^LongCat-\d+(?:\.\d+)*(?:-Preview)?$/i)]],
     ['OpenAI', [
       rule('gpt-ada', 'GPT Ada 邀請預覽', /^GPT-Ada$/i),
@@ -97,6 +97,7 @@
     ]],
     ['Moonshot AI', [rule('kimi', 'Kimi', /^Kimi(?:[- ]K\d+(?:\.\d+)*(?: [a-z\d]+)*|-thinking-preview)$/i)]],
     ['Alibaba', [
+      rule('happyshrimp', 'HappyShrimp 音樂生成', /^HappyShrimp \d+(?:\.\d+)*$/i),
       rule('happywan', 'HappyWan 影片', /^HappyWan(?: Prime)?$/i),
       rule('alibaba-decision', 'Alibaba 決策模型', /^decision-model(?:-preview)?$/i),
       rule('qwen-image', 'Qwen Image', /^Qwen-Image(?:[- ][a-z\d.]+)*$/i),

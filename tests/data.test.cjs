@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-12-27');
-  assert.equal(updates.additions.length,361);
-  assert.equal(new Set(updates.additions.map(D.key)).size,361);
+  assert.equal(updates.checkedAt,'2026-12-28');
+  assert.equal(updates.additions.length,365);
+  assert.equal(new Set(updates.additions.map(D.key)).size,365);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,361);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,365);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -769,7 +769,7 @@ test('December 22 uses original launch dates and separates Voyager from GPT-Ada'
 
 test('Kimi Flash and Eleven v4 retain model dates, capability and release scope',()=>{
  const map=Object.fromEntries(updates.additions.map(r=>[r.model,r]));
- const kimi=map['Kimi K3.2 Flash'];assert.equal(kimi.date,'2026-12-22');assert.match(kimi.note,/12\/21/);assert.match(kimi.note,/後續計畫/);assert.ok(!D.types(kimi).includes('video'));assert.ok(D.types(kimi).includes('multimodal'));
+ const kimi=map['Kimi K3.2 Flash'];assert.equal(kimi.date,'2026-12-22');assert.match(kimi.note,/12\/21/);assert.match(kimi.note,/後續計畫/);assert.match(kimi.note,/12\/25 OpenRouter 已上架/);assert.ok(!D.types(kimi).includes('video'));assert.ok(D.types(kimi).includes('multimodal'));
  for(const name of ['Eleven v4','Eleven v4 Turbo']){assert.equal(map[name].date,'2026-09-28');assert.deepEqual(D.types(map[name]),['voice']);}
  assert.ok(!map['Claude 3D Builds']);
 });
@@ -838,3 +838,21 @@ test('December 27 additions and weight correction keep original dates, types and
  assert.equal(require('../assets/brand-data.js').family(robot[0]).id,'lightmanip');
  assert.equal(require('../assets/brand-data.js').family(ling[0]).id,'ant-ling');
 });
+
+
+test('December 28 music, compact vision and world-model records preserve release scope',()=>{
+ const B=require('../assets/brand-data.js');
+ for(const [name,date,types,id] of [
+ ['HappyShrimp 2.0','2026-12-25',['music'],'happyshrimp'],
+ ['VisionPsy2-850M','2026-12-03',['multimodal','general'],'visionpsy'],
+ ['VisionPsy2-490M','2026-12-03',['multimodal','general'],'visionpsy'],
+ ['Hy World 3','2026-12-21',['world','multimodal','3d'],'hy-world']]){
+  const matches=updates.additions.filter(r=>r.model===name);
+  assert.equal(matches.length,1);const r=matches[0];assert.equal(r.date,date);
+  assert.deepEqual(D.types(r),types);assert.equal(B.family(r).id,id);
+  assert.ok(r.sources.every(s=>new URL(s).protocol==='https:'));
+  assert.equal(D.tags(r).includes('OW'),name.startsWith('VisionPsy2'));
+ }
+ assert.match(updates.additions.find(r=>r.model==='Hy World 3').note,/研究里程碑/);
+ assert.match(updates.additions.find(r=>r.model==='HappyShrimp 2.0').note,/北京區域/);
+ });
