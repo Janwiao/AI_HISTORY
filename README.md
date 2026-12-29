@@ -337,3 +337,7 @@ Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 
 ## 2026-12-28：音樂、端側視覺及三維世界模型補錄
 
 新增 HappyShrimp 2.0（12/25 阿里雲北京 API）、QVAC VisionPsy2-850M／490M（12/3 原廠公告及開放權重）與 Hy World 3（12/21 技術報告研究里程碑）。既有 Kimi K3.2 Flash 補記 12/25 OpenRouter 上架，不重複計數。共 573 筆、64 品牌；產品功能 26 筆、Agent 卡 17 筆不變。本次只查核上述資料。詳見 [本批查核](docs/UPDATE_2026-12-28.zh-TW.md)。
+
+## 2026-12-29：文件解析、互動世界、具身操作及權重狀態
+
+新增 DT-OCR-1.0（12/21 首發、12/28 開放權重）、HappyOyster 1.5 Adventure（12/22 原廠 API）、Lento 1.0（12/23 原廠開放權重公告）；既有 GLM-5.4、MAGI-2、Duo-1.2 補記權重與授權條件，VisionPsy2-490M 補記多語言限制。共 576 筆、65 品牌；產品功能 26 筆、Agent 卡 17 筆不變。本次只查核上述資料。詳見 [本批查核](docs/UPDATE_2026-12-29.zh-TW.md)。

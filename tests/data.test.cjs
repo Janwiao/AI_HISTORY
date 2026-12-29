@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-12-28');
-  assert.equal(updates.additions.length,365);
-  assert.equal(new Set(updates.additions.map(D.key)).size,365);
+  assert.equal(updates.checkedAt,'2026-12-29');
+  assert.equal(updates.additions.length,368);
+  assert.equal(new Set(updates.additions.map(D.key)).size,368);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,365);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,368);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -411,7 +411,7 @@ test('Nov 24 distinguishes public access, regional/product rollout and native mo
  const up=updates.additions;
  const by=m=>up.find(r=>r.model===m);
  const glm=by('GLM-5.4'), sol=by('GPT-6.2 Sol');
- assert.equal(glm.date,'2026-11-23');assert.match(glm.note,/公共 API 尚未推出/);assert.ok(!D.tags(glm).includes('OW'));
+ assert.equal(glm.date,'2026-11-23');assert.match(glm.note,/公共 API 尚未推出/);assert.ok(D.tags(glm).includes('OW'));
  assert.equal(sol.date,'2026-11-17');assert.match(sol.note,/11\/23.*Chat 分頁.*不改 Work／Codex 模型/);
  for(const m of ['LingSante-3.1-flash','LingSante-3.1-air-VL']){
    const r=by(m);assert.equal(r.date,'2026-11-23');assert.ok(D.types(r).includes('science'));assert.ok(D.tags(r).includes('OW'));assert.equal(B.family(r).id,'lingsante');
@@ -856,3 +856,27 @@ test('December 28 music, compact vision and world-model records preserve release
  assert.match(updates.additions.find(r=>r.model==='Hy World 3').note,/研究里程碑/);
  assert.match(updates.additions.find(r=>r.model==='HappyShrimp 2.0').note,/北京區域/);
  });
+
+test('December 29 new models and access corrections retain release identity and provenance',()=>{
+ const B=require('../assets/brand-data.js');
+ const row=name=>updates.additions.find(r=>r.model===name);
+ for(const [name,date,family,open] of [
+  ['HappyOyster 1.5 Adventure','2026-12-22','happyoyster',false],
+  ['DT-OCR-1.0','2026-12-21','dt-ocr',true],
+  ['Lento 1.0','2026-12-23','lento',true]]){
+   assert.equal(updates.additions.filter(r=>r.model===name).length,1);
+   const r=row(name);assert.equal(r.date,date);assert.equal(B.family(r).id,family);
+   assert.equal(D.tags(r).includes('OW'),open);
+   assert.ok(r.sources.length>=2 && r.sources.every(s=>new URL(s).protocol==='https:'));
+ }
+ assert.deepEqual(D.types(row('HappyOyster 1.5 Adventure')),['world','multimodal']);
+ assert.match(row('DT-OCR-1.0').note,/12\/28.*公開權重/);
+ assert.match(row('Lento 1.0').note,/12\/11/);
+ assert.match(row('VisionPsy2-490M').note,/非拉丁多語言用途建議選 850M/);
+ assert.match(row('GLM-5.4').note,/12\/23.*開放權重.*非 MIT/);
+ assert.match(row('MAGI-2').note,/482B.*非商用.*書面授權/);
+ assert.equal(row('MAGI-2').date,'2026-11-24');
+ assert.equal(row('Duo-1.2').date,'2026-11-13');
+ assert.match(row('Duo-1.2').note,/12\/28.*MiniMax H3 Community License/);
+ assert.ok(!updates.additions.some(r=>/GLM-5\.4-BF16|Duo-1\.2-distill/.test(r.model)));
+});
