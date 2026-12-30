@@ -341,3 +341,7 @@ Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 
 ## 2026-12-29：文件解析、互動世界、具身操作及權重狀態
 
 新增 DT-OCR-1.0（12/21 首發、12/28 開放權重）、HappyOyster 1.5 Adventure（12/22 原廠 API）、Lento 1.0（12/23 原廠開放權重公告）；既有 GLM-5.4、MAGI-2、Duo-1.2 補記權重與授權條件，VisionPsy2-490M 補記多語言限制。共 576 筆、65 品牌；產品功能 26 筆、Agent 卡 17 筆不變。本次只查核上述資料。詳見 [本批查核](docs/UPDATE_2026-12-29.zh-TW.md)。
+
+## 2026-12-30：影片、語音模型與 iOS 預覽
+
+補收 Picsart Firegoat 1.0／Turbo（12/23）與 Zyphra ZONOS3-Mini（11/9）／Small（12/22）；Kimi K3.2 Flash 補 12/29 原廠 API 可用資訊，Ideogram 4.6 補 Layerize 端點。Codex Cloud iPhone／iPad 預覽另列產品功能。共 580 個模型／版本節點、67 品牌、27 張功能卡、17 張 Agent 卡。查核範圍限本批，詳見 [本批查核](docs/UPDATE_2026-12-30.zh-TW.md)。

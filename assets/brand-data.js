@@ -5,6 +5,8 @@
   const OTHER = { id: 'other', label: '其他／未分類' };
   const rule = (id, label, pattern) => ({ id, label, pattern });
   const catalogs = new Map([
+    ['Zyphra', [rule('zonos3', 'ZONOS3 語音', /^ZONOS3-(?:Mini|Small)$/i)]],
+    ['Picsart', [rule('firegoat', 'Firegoat 影片', /^Firegoat \d+(?:\.\d+)*(?: Turbo)?$/i)]],
     ['Suno', [rule('suno-music', 'Suno 音樂生成', /^Suno v\d+(?:\.\d+)*(?:-wild|-mini)?$/i)]],
     ['Stability AI', [rule('stable-audio', 'Stable Audio', /^Stable Audio 3\.0 (?:Small-Music|Small SFX|Medium|Large)$/i)]],
     ['Kling AI', [
@@ -170,6 +172,7 @@
     rule('voice', '語音（依原始類別）', /語音|音訊|text.to.speech|speech|audio/i)
   ];
   const specializedIds = new Set([
+    'zonos3', 'firegoat',
     'granite-embedding-vision', 'muse-realtime-voice', 'clipstral', 'voxtral', 'codestral-embed', 'mai-image', 'microsoft-decision', 'liquid-decision', 'scribe', 'gemini-transcribe', 'transcribepsy', 'gemini-decision', 'embedding-gemma', 'kanana-decide', 'gpt-cyber', 'gemini-omni', 'genie', 'grok-voice', 'glm-legal', 'cohere-rerank', 'gpt-live', 'openai-image', 'openai-voice', 'openai-embedding', 'gemini-tts',
     'gemini-live', 'lyria', 'nemotron-decision', 'google-image', 'qwen-image', 'qwen-translation', 'qwen-voice',
     'qwen-embedding', 'qwen-rerank', 'translate-gemma', 'cohere-translation', 'cohere-embedding'

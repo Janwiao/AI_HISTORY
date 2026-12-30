@@ -49,7 +49,7 @@ test('feature index supports combined use and brand filters, direct search, rese
 test('live cards describe different capabilities in the feature index', () => {
   const {window:w} = new JSDOM(read('features.html'));
   const d=w.document;
-  assert.equal(d.querySelectorAll('.entry').length,26);
+  assert.equal(d.querySelectorAll('.entry').length,27);
   const voice=d.getElementById('chatgpt-voice');
   const gemini=d.getElementById('gemini-live');
   assert.equal(voice.dataset.category,'voice');
@@ -83,8 +83,18 @@ test('cross-project collaboration, Tower and API credits are scoped product feat
  assert.ok(!modelNames.some(name=>/Claude Projects|Kimi Code Tower|OpenAI Developers/.test(name)));
  w.eval(read('assets/catalog.js'));
  assert.deepEqual([...d.querySelectorAll('.entry:not([hidden])')].map(card=>card.id),['kimi-code-tower']);
- assert.equal(d.getElementById('catalog-count').textContent,'1 / 26 筆收錄');
+ assert.equal(d.getElementById('catalog-count').textContent,'1 / 27 筆收錄');
  d.getElementById('catalog-reset').click();
- assert.equal(d.getElementById('catalog-count').textContent,'26 / 26 筆收錄');
+ assert.equal(d.getElementById('catalog-count').textContent,'27 / 27 筆收錄');
+ w.close();
+});
+
+test('Codex Cloud iOS preview does not promise native installation',()=>{
+ const {window:w}=new JSDOM(read('features.html'),{url:home+'features.html?tag=openai&category=create',runScripts:'outside-only'});
+ const d=w.document,card=d.getElementById('codex-cloud-ios-preview');
+ assert.equal(card.dataset.category,'create');
+ assert.match(card.textContent,/Plus／Pro／Business.*不支援 Android／Apple Watch.*正式建置、簽署與安裝仍需 Mac 和 Xcode/);
+ assert.ok([...card.querySelectorAll('a')].every(a=>a.protocol==='https:'&&a.rel.includes('noopener')));
+ w.eval(read('assets/catalog.js'));assert.equal(card.hidden,false);
  w.close();
 });

@@ -352,3 +352,7 @@ GPT-6 Rosalind Research 以研究專用部署版本收錄（10/30），官方系
 ## 2026-12-29：文件解析、互動世界、具身操作及權重狀態
 
 新增 DT-OCR-1.0（12/21 首發、12/28 開放權重）、HappyOyster 1.5 Adventure（12/22 原廠 API）、Lento 1.0（12/23 原廠開放權重公告）；既有 GLM-5.4、MAGI-2、Duo-1.2 補記權重與授權條件，VisionPsy2-490M 補記多語言限制。共 576 筆、65 品牌；產品功能 26 筆、Agent 卡 17 筆不變。本次只查核上述資料。詳見 [本批查核](UPDATE_2026-12-29.zh-TW.md)。
+
+## 2026-12-30：影片、語音模型與 iOS 預覽
+
+新增 Picsart Firegoat 1.0／Turbo（12/23）與 Zyphra ZONOS3-Mini（11/9）／Small（12/22）；既有 Kimi K3.2 Flash、Ideogram 4.6 更新 API 狀態，不重複計數。Codex Cloud iOS 預覽是產品功能，不代表原生 App 安裝。共 580 筆、67 品牌；功能卡 27 筆、Agent 卡 17 筆。來源日期及測試詳見 [本批查核](UPDATE_2026-12-30.zh-TW.md)。
