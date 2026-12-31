@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-12-30');
-  assert.equal(updates.additions.length,372);
-  assert.equal(new Set(updates.additions.map(D.key)).size,372);
+  assert.equal(updates.checkedAt,'2026-12-31');
+  assert.equal(updates.additions.length,379);
+  assert.equal(new Set(updates.additions.map(D.key)).size,379);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,372);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,379);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -894,4 +894,23 @@ test('December 30 preserves dates and separates speech, video and API follow-ups
  const ideogram=updates.additions.find(r=>r.model==='Ideogram 4.6');
  assert.equal(ideogram.date,'2026-11-19');assert.match(ideogram.note,/Layerize.*不重複計數/);
  assert.ok(!updates.additions.some(r=>r.model.includes('Codex Cloud')));
+});
+
+test('12/31 additions preserve release milestones, hosted scopes and open weights',()=>{
+ const rows=updates.additions;
+ const expected=[
+  ['OpenBMB','MiniCPM-o 5.5','2026-12-23','voice',true,'minicpm-o'],
+  ['Sand.ai','MAGI-2.5','2026-12-28','video',false,'magi'],
+  ['Alibaba','Qwen-Image-3.5','2026-12-30','image',false,'qwen-image'],
+  ...['ASR','ASR-Streaming','TTS','Live'].map(v=>['Alibaba','Qwen-Audio-4-'+v,'2026-12-30','voice',false,'qwen-audio'])
+ ];
+ const B=require('../assets/brand-data.js');
+ for (const [vendor,model,date,type,open,family] of expected) {
+  const row=rows.find(r=>r.vendor===vendor && r.model===model);
+  assert.ok(row,model);assert.equal(row.date,date);assert.ok(D.types(row).includes(type));assert.equal(row.tags.split('/').includes('OW'),open);assert.equal(B.family(row).id,family);
+  assert.ok(row.sources.every(s=>new URL(s).protocol==='https:'));
+ }
+ assert.match(rows.find(r=>r.model==='MiniCPM-o 5.5').note,/12\/23.*12\/29.*Apache 2\.0/);
+ assert.match(rows.find(r=>r.model==='Qwen-Image-3.5').note,/RGBA/);
+ assert.ok(!rows.some(r=>r.model==='CPM-o Desktop'));
 });

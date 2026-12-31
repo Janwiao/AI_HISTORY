@@ -345,3 +345,7 @@ Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 
 ## 2026-12-30：影片、語音模型與 iOS 預覽
 
 補收 Picsart Firegoat 1.0／Turbo（12/23）與 Zyphra ZONOS3-Mini（11/9）／Small（12/22）；Kimi K3.2 Flash 補 12/29 原廠 API 可用資訊，Ideogram 4.6 補 Layerize 端點。Codex Cloud iPhone／iPad 預覽另列產品功能。共 580 個模型／版本節點、67 品牌、27 張功能卡、17 張 Agent 卡。查核範圍限本批，詳見 [本批查核](docs/UPDATE_2026-12-30.zh-TW.md)。
+
+## 2026-12-31：透明影像、語音及全雙工模型增補
+
+新增 Qwen-Image-3.5 與 Qwen-Audio-4 四款 API（12/30）、MAGI-2.5（12/28）及 MiniCPM-o 5.5（12/23 API、12/29 權重）。共 587 個模型／版本節點、68 品牌；功能卡 27、Agent 卡 17 不變。僅核實本批，詳見 [查核與驗收](docs/UPDATE_2026-12-31.zh-TW.md)。

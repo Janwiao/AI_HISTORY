@@ -5,6 +5,7 @@
   const OTHER = { id: 'other', label: '其他／未分類' };
   const rule = (id, label, pattern) => ({ id, label, pattern });
   const catalogs = new Map([
+    ['OpenBMB', [rule('minicpm-o', 'MiniCPM-o 全模態', /^MiniCPM-o \d+(?:\.\d+)*$/i)]],
     ['Zyphra', [rule('zonos3', 'ZONOS3 語音', /^ZONOS3-(?:Mini|Small)$/i)]],
     ['Picsart', [rule('firegoat', 'Firegoat 影片', /^Firegoat \d+(?:\.\d+)*(?: Turbo)?$/i)]],
     ['Suno', [rule('suno-music', 'Suno 音樂生成', /^Suno v\d+(?:\.\d+)*(?:-wild|-mini)?$/i)]],
@@ -105,6 +106,7 @@
       rule('alibaba-decision', 'Alibaba 決策模型', /^decision-model(?:-preview)?$/i),
       rule('qwen-image', 'Qwen Image', /^Qwen-Image(?:[- ][a-z\d.]+)*$/i),
       rule('qwen-translation', 'Qwen 翻譯', /^Qwen\d+(?:\.\d+)*-LiveTranslate(?:[- ][a-z\d]+)*$/i),
+      rule('qwen-audio', 'Qwen Audio 語音', /^Qwen-Audio-\d+(?:\.\d+)*-(?:ASR(?:-Streaming)?|TTS|Live)$/i),
       rule('qwen-voice', 'Qwen 語音', /^Qwen\d+(?:\.\d+)*-(?:TTS|ASR)(?:[- ][a-z\d.]+)*$/i),
       rule('qwen-rerank', 'Qwen Reranker', /^Qwen\d+(?:\.\d+)*-Reranker(?:[- ][a-z\d.]+)*$/i),
       rule('qwen-embedding', 'Qwen Embedding', /^Qwen\d+(?:\.\d+)*-Embedding(?:[- ][a-z\d.]+)*$/i),
@@ -153,7 +155,7 @@
       rule('mai-image', 'MAI Image 影像支線', /^MAI Image \d+(?:\.\d+)*(?: Flash)?$/i),
       rule('microsoft-decision', 'Microsoft Decision', /^Microsoft-Decision-\d+(?:\.\d+)*$/i)
     ]],
-    ['Sand.ai', [rule('magi', 'MAGI 影片', /^MAGI-\d+(?: Preview)?$/i)]],
+    ['Sand.ai', [rule('magi', 'MAGI 影片', /^MAGI-\d+(?:\.\d+)*(?: Preview)?$/i)]],
     ['PrismML', [rule('ternary-bonsai', 'Ternary Bonsai 本機模型', /^Ternary Bonsai \d+(?:\.\d+)* \d+B$/i)]],
     ['Liquid AI', [rule('liquid-decision', 'Liquid d 決策模型', /^d\d+(?:\.\d+)*(?:-ultra)?$/i)]],
     ['Baidu', [rule('ernie-flash', 'ERNIE Flash', /^ERNIE \d+(?:\.\d+)* Flash (?:Base|Preview)$/i), rule('ernie', 'ERNIE', /^ERNIE (?:\d+(?:\.\d+)*(?: Open-source Family)?|X\d+)$/i)]],
@@ -172,7 +174,7 @@
     rule('voice', '語音（依原始類別）', /語音|音訊|text.to.speech|speech|audio/i)
   ];
   const specializedIds = new Set([
-    'zonos3', 'firegoat',
+    'zonos3', 'firegoat', 'qwen-audio', 'minicpm-o',
     'granite-embedding-vision', 'muse-realtime-voice', 'clipstral', 'voxtral', 'codestral-embed', 'mai-image', 'microsoft-decision', 'liquid-decision', 'scribe', 'gemini-transcribe', 'transcribepsy', 'gemini-decision', 'embedding-gemma', 'kanana-decide', 'gpt-cyber', 'gemini-omni', 'genie', 'grok-voice', 'glm-legal', 'cohere-rerank', 'gpt-live', 'openai-image', 'openai-voice', 'openai-embedding', 'gemini-tts',
     'gemini-live', 'lyria', 'nemotron-decision', 'google-image', 'qwen-image', 'qwen-translation', 'qwen-voice',
     'qwen-embedding', 'qwen-rerank', 'translate-gemma', 'cohere-translation', 'cohere-embedding'

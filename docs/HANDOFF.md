@@ -356,3 +356,7 @@ GPT-6 Rosalind Research 以研究專用部署版本收錄（10/30），官方系
 ## 2026-12-30：影片、語音模型與 iOS 預覽
 
 新增 Picsart Firegoat 1.0／Turbo（12/23）與 Zyphra ZONOS3-Mini（11/9）／Small（12/22）；既有 Kimi K3.2 Flash、Ideogram 4.6 更新 API 狀態，不重複計數。Codex Cloud iOS 預覽是產品功能，不代表原生 App 安裝。共 580 筆、67 品牌；功能卡 27 筆、Agent 卡 17 筆。來源日期及測試詳見 [本批查核](UPDATE_2026-12-30.zh-TW.md)。
+
+## 2026-12-31：透明影像、語音及全雙工模型增補
+
+新增七個具名模型／API 版本，保留 MiniCPM-o 5.5 託管與 Apache 2.0 權重日期區別。MAGI-2.5 不沿用 MAGI-2 權重授權；Qwen-Audio-4 的端點不推論不同底層權重。共 587 筆、68 品牌；功能卡 27、Agent 卡 17 不變。詳見 [本批查核](UPDATE_2026-12-31.zh-TW.md)。
