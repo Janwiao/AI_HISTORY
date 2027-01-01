@@ -349,3 +349,7 @@ Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 
 ## 2026-12-31：透明影像、語音及全雙工模型增補
 
 新增 Qwen-Image-3.5 與 Qwen-Audio-4 四款 API（12/30）、MAGI-2.5（12/28）及 MiniCPM-o 5.5（12/23 API、12/29 權重）。共 587 個模型／版本節點、68 品牌；功能卡 27、Agent 卡 17 不變。僅核實本批，詳見 [查核與驗收](docs/UPDATE_2026-12-31.zh-TW.md)。
+
+## 2027-01-01：開放權重與工具歷程補錄
+
+新增 River-1-Base（12/31）、Agnes 3.1 Flash／Pro（12/31）、Xing4.1-Flash（12/30）、LLaDA3.0-Air-Preview（12/30）與 LLaDA3.0-Live（12/28）。既有 Seed-World 補 12/29 受邀企業預覽，Qwen-Image-3.5 補 API 參數互斥；另記 Antigravity 11/9 Knowledge Work 版面。不改原始發布日或重複計數。共 593 個模型／版本節點、71 品牌，功能卡 27、Agent 卡 17 不變。僅查核本批，詳見 [本批查核](docs/UPDATE_2027-01-01.zh-TW.md)。

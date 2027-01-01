@@ -360,3 +360,7 @@ GPT-6 Rosalind Research 以研究專用部署版本收錄（10/30），官方系
 ## 2026-12-31：透明影像、語音及全雙工模型增補
 
 新增七個具名模型／API 版本，保留 MiniCPM-o 5.5 託管與 Apache 2.0 權重日期區別。MAGI-2.5 不沿用 MAGI-2 權重授權；Qwen-Audio-4 的端點不推論不同底層權重。共 587 筆、68 品牌；功能卡 27、Agent 卡 17 不變。詳見 [本批查核](UPDATE_2026-12-31.zh-TW.md)。
+
+## 2027-01-01：開放權重與工具歷程補錄
+
+新增 6 筆具名權重模型（River、Agnes 兩款、Xing、LLaDA 兩款），補既有 Seed-World、Qwen-Image-3.5 說明及 Antigravity Knowledge Work 歷程。River 與 Agnes Pro 授權不可一概當作 MIT／Apache；主幹、額外記憶表與啟用參數分開。共 593 筆、71 品牌、27 功能卡、17 Agent 卡。詳見 [本批查核](UPDATE_2027-01-01.zh-TW.md)，並非所有歷史資料重驗。

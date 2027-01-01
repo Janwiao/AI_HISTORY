@@ -95,7 +95,7 @@ test('Google Jules and Antigravity preserve separate milestones and Coding filte
   const cards=['google-jules','google-antigravity'].map(id=>d.getElementById(id));
   const dates=card=>[...card.querySelectorAll('time')].map(el=>el.dateTime);
   assert.deepEqual(dates(cards[0]),['2024-12-11','2025-05-20','2025-08-06','2026-10-29']);
-  assert.deepEqual(dates(cards[1]),['2025-11-18','2026-05-19','2026-06-18','2026-11-06','2026-12-02']);
+  assert.deepEqual(dates(cards[1]),['2025-11-18','2026-05-19','2026-06-18','2026-11-06','2026-11-09','2026-12-02']);
   for(const card of cards) assert.ok([...card.querySelectorAll('a')].every(a=>a.protocol==='https:'&&a.rel.includes('noopener')&&a.rel.includes('noreferrer')));
   for(const filter of ['coding','agent','decision','all']){
    selectCategory(d,filter);

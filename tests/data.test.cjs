@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2026-12-31');
-  assert.equal(updates.additions.length,379);
-  assert.equal(new Set(updates.additions.map(D.key)).size,379);
+  assert.equal(updates.checkedAt,'2027-01-01');
+  assert.equal(updates.additions.length,385);
+  assert.equal(new Set(updates.additions.map(D.key)).size,385);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,379);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,385);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -913,4 +913,29 @@ test('12/31 additions preserve release milestones, hosted scopes and open weight
  assert.match(rows.find(r=>r.model==='MiniCPM-o 5.5').note,/12\/23.*12\/29.*Apache 2\.0/);
  assert.match(rows.find(r=>r.model==='Qwen-Image-3.5').note,/RGBA/);
  assert.ok(!rows.some(r=>r.model==='CPM-o Desktop'));
+});
+
+test('January 1 model additions preserve dates, access conditions and family identities',()=>{
+ const B=require('../assets/brand-data.js');
+ const rows=updates.additions;
+ const row=name=>rows.find(r=>r.model===name);
+ for(const [name,date,lane] of [
+  ['River-1-Base','2026-12-31','river-base'],
+  ['Agnes 3.1 Flash','2026-12-31','agnes'],
+  ['Agnes 3.1 Pro','2026-12-31','agnes'],
+  ['Xing4.1-Flash','2026-12-30','xing'],
+  ['LLaDA3.0-Air-Preview','2026-12-30','llada'],
+  ['LLaDA3.0-Live','2026-12-28','llada-live-voice']
+ ]){
+  const r=row(name);assert.equal(rows.filter(x=>x.model===name).length,1);
+  assert.equal(r.date,date);assert.ok(D.tags(r).includes('OW'));assert.equal(B.family(r).id,lane);
+  assert.ok(r.sources.length>=2 && r.sources.every(s=>new URL(s).protocol==='https:'));
+ }
+ assert.match(row('Agnes 3.1 Flash').note,/Apache 2\.0/);
+ assert.match(row('Agnes 3.1 Pro').note,/Qwen Community License/);
+ assert.ok(D.types(row('LLaDA3.0-Live')).includes('voice'));
+ assert.equal(row('Seed-World 1.0 Preview').date,'2026-12-16');
+ assert.match(row('Seed-World 1.0 Preview').note,/12\/29.*受邀企業/);
+ assert.match(row('Qwen-Image-3.5').note,/consistent_edit.*force_rgba.*互斥/);
+ assert.ok(!rows.some(r=>r.model.includes('Knowledge Work')));
 });

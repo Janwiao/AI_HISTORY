@@ -46,10 +46,10 @@ test('UMD exposes the same small API in a browser without dependencies', () => {
   assert.equal(context.window.BrandEvolutionData.family({ vendor: 'OpenAI', model: 'GPT-4' }).id, 'gpt');
 });
 
-test('all 587 merged nodes are retained exactly once with no product injection', () => {
+test('all 593 merged nodes are retained exactly once with no product injection', () => {
   assert.equal(baseline().length, 208);
-  assert.equal(records.length, 587);
-  assert.equal(new Set(records.map(D.key)).size, 587);
+  assert.equal(records.length, 593);
+  assert.equal(new Set(records.map(D.key)).size, 593);
   const all = [];
   for (const vendor of new Set(records.map(row => row.vendor))) {
     const lanes = B.group(records, vendor);
@@ -176,7 +176,7 @@ test('Qwen preview retains Qwen family while Decision and Scribe have distinct s
  for(const [name,id] of [['Qwen4-Max-Preview','qwen'],['Gemini Decision 1','gemini-decision'],['Scribe v3','scribe'],['Scribe v3 Live','scribe']]){
   const row=updates.additions.find(r=>r.model===name);assert.equal(B.family(row).id,id);
  }
- assert.equal(new Set(records.map(r=>r.vendor)).size,68);
+ assert.equal(new Set(records.map(r=>r.vendor)).size,71);
  assert.deepEqual(B.group(records,'ElevenLabs').map(l=>l.rows.length).sort(),[1,2,2]);
 });
 

@@ -5,6 +5,9 @@
   const OTHER = { id: 'other', label: '其他／未分類' };
   const rule = (id, label, pattern) => ({ id, label, pattern });
   const catalogs = new Map([
+    ['River AI', [rule('river-base', 'River 基礎模型', /^River-\d+-Base$/i)]],
+    ['Agnes AI', [rule('agnes', 'Agnes 多模態', /^Agnes \d+(?:\.\d+)*(?: Flash| Pro)$/i)]],
+    ['China Telecom', [rule('xing', 'Xing 星辰', /^Xing\d+(?:\.\d+)*(?:-Flash)?$/i)]],
     ['OpenBMB', [rule('minicpm-o', 'MiniCPM-o 全模態', /^MiniCPM-o \d+(?:\.\d+)*$/i)]],
     ['Zyphra', [rule('zonos3', 'ZONOS3 語音', /^ZONOS3-(?:Mini|Small)$/i)]],
     ['Picsart', [rule('firegoat', 'Firegoat 影片', /^Firegoat \d+(?:\.\d+)*(?: Turbo)?$/i)]],
@@ -36,7 +39,7 @@
       rule('dr-tulu', 'DR Tulu 深度研究', /^DR Tulu 2 4B$/i),
     ]],
     ['IBM', [rule('granite-switch', 'Granite Switch 模組化模型', /^Granite Switch \d+(?:\.\d+)* \d+B(?: Preview)?$/i), rule('granite-docling', 'Granite Docling 文件解析', /^Granite Docling V\d+ \d+[MB]$/i), rule('granite-vision', 'Granite Vision 文件視覺', /^Granite Vision \d+(?:\.\d+)* \d+B$/i), rule('granite-embedding-vision', 'Granite Embedding Vision', /^Granite Embedding \d+M Vision R\d+$/i), rule('granite-llmon', 'Granite LLMON 實驗支線', /^Granite-4\.1-\d+B-LLMON-preview$/i)]],
-    ['InclusionAI', [rule('dt-ocr', 'DT-OCR 文件解析', /^DT-OCR-/i), rule('duo', 'Duo 視聽互動', /^Duo-\d+\.\d+$/i), rule('lingsante', 'LingSante 醫療健康', /^LingSante-/i), rule('ant-ling', 'Ling 多模態', /^Ling-/i), rule('ming-image-design', 'Ming 視覺設計', /^Ming-Image-\d+(?:\.\d+)*-Design(?:-Layer)?$/i), rule('ming-tts', 'Ming 語音合成', /^Ming-.*-tts-/i)]],
+    ['InclusionAI', [rule('llada-live', 'LLaDA 語音互動', /^LLaDA\d+(?:\.\d+)*-Live$/i), rule('llada', 'LLaDA 擴散語言模型', /^LLaDA\d+(?:\.\d+)*-Air-Preview$/i), rule('dt-ocr', 'DT-OCR 文件解析', /^DT-OCR-/i), rule('duo', 'Duo 視聽互動', /^Duo-\d+\.\d+$/i), rule('lingsante', 'LingSante 醫療健康', /^LingSante-/i), rule('ant-ling', 'Ling 多模態', /^Ling-/i), rule('ming-image-design', 'Ming 視覺設計', /^Ming-Image-\d+(?:\.\d+)*-Design(?:-Layer)?$/i), rule('ming-tts', 'Ming 語音合成', /^Ming-.*-tts-/i)]],
     ['Sarvam AI', [rule('sarvam', 'Sarvam', /^Sarvam-/i)]],
     ['Salesforce', [rule('sov-omni', 'SOV 語音理解', /^SOV-Omni-\d+-Mini$/i), rule('sov-transcribe', 'SOV 語音轉寫', /^SOV-Transcribe-\d+$/i)]],
     ['ElevenLabs', [rule('eleven-tts', 'Eleven 語音合成', /^Eleven v\d+(?: Turbo)?$/i), rule('eleven-sfx', 'ElevenLabs 音效生成', /^ElevenLabs SFX v\d+$/i), rule('scribe', 'Scribe 語音轉寫', /^Scribe v\d+(?:\.\d+)*(?: Live)?$/i)]],
