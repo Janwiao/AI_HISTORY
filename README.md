@@ -353,3 +353,7 @@ Agents & Tools、Skills、產業 SaaS、模型評測共用 `assets/catalog.css` 
 ## 2027-01-01：開放權重與工具歷程補錄
 
 新增 River-1-Base（12/31）、Agnes 3.1 Flash／Pro（12/31）、Xing4.1-Flash（12/30）、LLaDA3.0-Air-Preview（12/30）與 LLaDA3.0-Live（12/28）。既有 Seed-World 補 12/29 受邀企業預覽，Qwen-Image-3.5 補 API 參數互斥；另記 Antigravity 11/9 Knowledge Work 版面。不改原始發布日或重複計數。共 593 個模型／版本節點、71 品牌，功能卡 27、Agent 卡 17 不變。僅查核本批，詳見 [本批查核](docs/UPDATE_2027-01-01.zh-TW.md)。
+
+## 2027-01-02：Neo 基礎模型與資安支線補錄
+
+新增 Arcee Neo-Flash-Base／Neo-Lite-Base（1/1）及 GPT-6.2 Cyber（12/21）。Neo 為 OpenMDW-1.1 基礎權重，非後訓練聊天版本；Cyber 限核准客戶。共 596 個模型／版本節點、72 品牌，功能卡 27、Agent 卡 17 不變。非全量歷史重驗，詳見 [本批查核](docs/UPDATE_2027-01-02.zh-TW.md)。

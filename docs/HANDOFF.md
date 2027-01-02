@@ -364,3 +364,7 @@ GPT-6 Rosalind Research 以研究專用部署版本收錄（10/30），官方系
 ## 2027-01-01：開放權重與工具歷程補錄
 
 新增 6 筆具名權重模型（River、Agnes 兩款、Xing、LLaDA 兩款），補既有 Seed-World、Qwen-Image-3.5 說明及 Antigravity Knowledge Work 歷程。River 與 Agnes Pro 授權不可一概當作 MIT／Apache；主幹、額外記憶表與啟用參數分開。共 593 筆、71 品牌、27 功能卡、17 Agent 卡。詳見 [本批查核](UPDATE_2027-01-01.zh-TW.md)，並非所有歷史資料重驗。
+
+## 2027-01-02：Neo 基礎模型與資安支線補錄
+
+新增 Arcee Neo-Flash-Base／Neo-Lite-Base（1/1）及 GPT-6.2 Cyber（12/21）。Neo 為 OpenMDW-1.1 基礎權重，非後訓練聊天版本；Cyber 限核准客戶。共 596 個模型／版本節點、72 品牌，功能卡 27、Agent 卡 17 不變。非全量歷史重驗，詳見 [本批查核](UPDATE_2027-01-02.zh-TW.md)。

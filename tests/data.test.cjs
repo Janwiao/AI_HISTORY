@@ -77,9 +77,9 @@ test('Qwen sources use canonical announcements and disclose Image license', () =
 });
 
 test('October update dates and sources are explicit; revision and product identities stay separate', () => {
-  assert.equal(updates.checkedAt,'2027-01-01');
-  assert.equal(updates.additions.length,385);
-  assert.equal(new Set(updates.additions.map(D.key)).size,385);
+  assert.equal(updates.checkedAt,'2027-01-02');
+  assert.equal(updates.additions.length,388);
+  assert.equal(new Set(updates.additions.map(D.key)).size,388);
   const dates = {'GPT-6.1 Terra':'2026-10-26','Claude Haiku 5.5':'2026-10-07','DeepSeek-V4.1-Flash-1017':'2026-10-17','Grok Voice 3.0':'2026-10-14','Rerank 5 Pro':'2026-10-21','Rerank 5 Fast':'2026-10-21','GLM-Legal':'2026-10-13','North Small Translate 1.0':'2026-09-09','GLM-5.3-Flash':'2026-08-27'};
   for (const [model,date] of Object.entries(dates)) {
     const row=updates.additions.find(r=>r.model===model);
@@ -130,7 +130,7 @@ test('dated Luna revision stays in named Luna lane',()=>{assert.equal(require('.
 
 test('Legal availability follow-up preserves beta date and does not infer identity or API rollout',()=>{
  const row=updates.additions.find(r=>r.model==='GLM-Legal');
- assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,385);
+ assert.equal(row.date,'2026-10-13');assert.equal(updates.additions.length,388);
  assert.match(row.note,/10\/29/);assert.match(row.note,/GLM-5.3-flashX-Legal/);
  assert.match(row.note,/未明說/);assert.match(row.note,/不推論 API 已全面開放/);
  assert.ok(row.sources.includes('https://autoclaw.z.ai/blog/model/GLM-5.3-flashX-Legal/'));
@@ -938,4 +938,19 @@ test('January 1 model additions preserve dates, access conditions and family ide
  assert.match(row('Seed-World 1.0 Preview').note,/12\/29.*受邀企業/);
  assert.match(row('Qwen-Image-3.5').note,/consistent_edit.*force_rgba.*互斥/);
  assert.ok(!rows.some(r=>r.model.includes('Knowledge Work')));
+});
+
+test('January 2 adds two Neo base models and a distinct restricted Cyber model',()=>{
+ const B=require('../assets/brand-data.js');
+ for(const [name,params] of [['Neo-Flash-Base','426B'],['Neo-Lite-Base','206B']]){
+  const row=updates.additions.find(r=>r.model===name);
+  assert.equal(row.vendor,'Arcee AI');assert.equal(row.date,'2027-01-01');
+  assert.equal(B.family(row).id,'arcee-neo');assert.ok(row.tags.includes('OW'));
+  assert.ok(row.note.includes(params));assert.match(row.note,/OpenMDW-1\.1/);
+  assert.equal(row.sources.length,3);
+ }
+ const cyber=updates.additions.find(r=>r.model==='GPT-6.2 Cyber');
+ assert.equal(cyber.date,'2026-12-21');assert.deepEqual(D.types(cyber),['cyber']);
+ assert.equal(B.family(cyber).id,'gpt-cyber');assert.match(cyber.note,/Daybreak Red.*非一般 Pro/);
+ assert.equal(updates.additions.filter(r=>r.model==='GPT-6 Cyber').length,1);
 });

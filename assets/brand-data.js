@@ -5,6 +5,7 @@
   const OTHER = { id: 'other', label: '其他／未分類' };
   const rule = (id, label, pattern) => ({ id, label, pattern });
   const catalogs = new Map([
+    ['Arcee AI', [rule('arcee-neo', 'Neo 基礎模型', /^Neo-(?:Flash|Lite)-Base$/i)]],
     ['River AI', [rule('river-base', 'River 基礎模型', /^River-\d+-Base$/i)]],
     ['Agnes AI', [rule('agnes', 'Agnes 多模態', /^Agnes \d+(?:\.\d+)*(?: Flash| Pro)$/i)]],
     ['China Telecom', [rule('xing', 'Xing 星辰', /^Xing\d+(?:\.\d+)*(?:-Flash)?$/i)]],
